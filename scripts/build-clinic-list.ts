@@ -45,8 +45,13 @@ if (!CRAWL_DIR || !fs.existsSync(CRAWL_DIR)) {
   process.exit(1);
 }
 
-const JUNK = /\b(demo|test|testing facility|sandbox|training|dummy|fake|deactivated|inactive|do not use|template|copy of|not currently in use|not in use|do not book)\b/i;
-const JUNK_GROUP = /\b(demo|sandbox|test|training|template)\b/i;
+const JUNK = /\b(demo|test|testing facility|sandbox|training|dummy|fake|deactivated|inactive|do not use|template|copy of|copy|not currently in use|not in use|do not book)\b/i;
+const JUNK_GROUP = /(\b(demo|sandbox|test|training|template)\b|boot ?camp|imaad's group|jordan's scheduled care)/i;
+// Placeholder addresses/cities used by vendor training accounts.
+// Groups that are vendor demo accounts despite a normal-looking title
+// (gid 5 "Atlanta Area Locations" holds "Millennium Lab Demo" and unrelated sites).
+const EXCLUDED_GROUPS = new Set([5]);
+const JUNK_PLACE = /(\btest\b|snowman|memory ln|immediateville|north pole|yellow (dr|ln)|tencare ave|^1234 st\b)/i;
 const GENERIC_GROUP = /(area locations|all locations|^locations?$|clockwise|^group\b|^\s*$|^urgent care$|^home$)/i;
 const CARE_WORD =
   /(urgent|care|clinic|medical|\bmed\b|health|express|doctor|immediate|hospital|\bvet|animal|\bpet|\blab|physician|\bmd\b|afc|\ber\b|emergency|walk)/i;
@@ -64,6 +69,7 @@ function cleanBrand(title: string): string {
   return cleanName(title)
     .replace(/\s*[-–—]\s*[A-Z]{2}$/, "") // "NextCare - NC"
     .replace(/\s*[-–—]\s*(demo|old|new)$/i, "")
+    .replace(/\s*[-–—]\s*DRX\d+$/i, "") // franchise codes
     .trim();
 }
 
@@ -127,7 +133,11 @@ async function main() {
       bump("deactivated/test/demo name");
       continue;
     }
-    const realGroups = list.filter((o) => !JUNK_GROUP.test(o.g.title));
+    if (JUNK_PLACE.test(`${h.address_1} ${h.city}`) || /^\D*(\d)\1{2}\D*\1{3}\D*\1{4}\D*$/.test(stripTags(h.phone_number))) {
+      bump("placeholder address (training account)");
+      continue;
+    }
+    const realGroups = list.filter((o) => !JUNK_GROUP.test(o.g.title) && !EXCLUDED_GROUPS.has(o.g.gid));
     if (!realGroups.length) {
       bump("only in demo/test groups");
       continue;
@@ -156,6 +166,8 @@ async function main() {
     const home = named[0] ?? realGroups.sort((a, b) => b.g.hospitals.length - a.g.hospitals.length || a.g.gid - b.g.gid)[0];
     let brandName = named[0] ? cleanBrand(named[0].g.title) : null;
     let name = cleanName(rawName);
+    // "CUMMING URGENT CARE" → "Cumming Urgent Care"
+    if (name === name.toUpperCase() && /[A-Z]{4}/.test(name)) name = titleCaseCity(name.toLowerCase()).replace(/\b(Afc|Md|Er|Llc|Pc)\b/g, (m) => m.toUpperCase());
     // A "Brand - Location" clinic name usually carries the consumer-facing
     // brand; prefer it unless the group's brand is already part of it.
     const prefix = / [-–—] /.test(name) ? name.split(/ [-–—] /)[0].trim() : null;
@@ -295,7 +307,7 @@ async function main() {
   // Minimal set of groups whose pages cover every published ClockwiseMD clinic.
   const need = new Set(published.filter((c) => c.source === "clockwise").map((c) => Number(c.sourceId)));
   const groupsFor = groups
-    .filter((g) => !JUNK_GROUP.test(g.title))
+    .filter((g) => !JUNK_GROUP.test(g.title) && !EXCLUDED_GROUPS.has(g.gid))
     .map((g) => ({ gid: g.gid, ids: new Set(g.hospitals.map((h) => Number(h.hospital_id))) }));
   const active: number[] = [];
   const left = new Set(need);

@@ -22,7 +22,7 @@ const OCC = /\b(occupational|occ ?med|occ ?health|worksite|employer services|wor
 const ER = /\b(emergency room|emergency department|freestanding emergency|emergency center|emergency care center|emergency hospital)\b/i;
 const ER_ACRONYM = /(\bER\b|\bED\b|E\.R\.)/;
 const OTHER =
-  /\b(covid|testing site|test site|vaccin\w*|flu shot|imaging|radiology|x-?ray only|physical therapy|chiropract\w*|dental|dentist|orthodont\w*|pharmacy|dermatology|primary care only|telehealth|virtual|dmv|optometr\w*|eye care|hearing|ob\/?gyn|mammograph\w*|infusion|sleep center|weight loss|med ?spa|tattoo)\b/i;
+  /\b(covid|testing|testing site|test site|vaccin\w*|flu shot|imaging|radiology|x-?ray only|physical therapy|chiropract\w*|dental|dentist|orthodont\w*|pharmacy|dermatology|primary care only|telehealth|telemedicine|virtual|video visits?|anywhere care|dmv|optometr\w*|eye care|hearing|ob\/?gyn|mammograph\w*|infusion|sleep center|weight loss|med ?spa|tattoo)\b/i;
 const URGENT = /\b(urgent|walk-?in|immediate care|express ?care|care ?now|prompt care|quick ?care|after ?hours|convenient care|minor (emergency|injury)|fast ?med|afc|medexpress|next ?care|ready ?care|first choice|patient first)\b/i;
 
 /**
