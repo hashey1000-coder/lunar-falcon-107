@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "urgentcare-waits",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "dev", "-p", "5462"],
+      "port": 5462
+    }
+  ]
+}

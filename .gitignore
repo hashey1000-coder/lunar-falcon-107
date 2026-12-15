@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+/coverage
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files
+.env*
+
+# database + local directory report
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/directory-all.json
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# generated before each build
+public/search-index.json

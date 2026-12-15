@@ -1,0 +1,191 @@
+name: Scrape & Deploy
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  # Never cancel a running scrape: the DB cache is saved only when it finishes.
+  cancel-in-progress: false
+
+jobs:
+  scrape-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --prefer-offline --no-audit --no-fund
+
+      # Reuse Next's compiler/webpack cache across runs so the build does less
+      # work each time (the pages still re-render with fresh wait data).
+      - name: Cache Next build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.*', 'tailwind.config.*', 'tsconfig.json') }}
+          restore-keys: |
+            next-${{ hashFiles('package-lock.json') }}-
+
+      - name: Ensure data directory
+        run: mkdir -p data
+
+      - name: Restore database
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/ucwaits.db
+            data/ucwaits.db-wal
+            data/ucwaits.db-shm
+          key: db-${{ github.run_id }}
+          restore-keys: db-
+
+      - name: Run scrapers
+        run: npx tsx scripts/scrape.ts
+
+      - name: Save database
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/ucwaits.db
+            data/ucwaits.db-wal
+            data/ucwaits.db-shm
+          key: db-${{ github.run_id }}
+
+      - name: Build static site
+        run: npm run build
+
+      # The cPanel host's firewall intermittently blocks individual GitHub
+      # runner IPs. Retrying from the same runner never helps (same IP), so an
+      # unreachable host skips the deploy with a warning instead of failing:
+      # the scrape is already cached and the next run (30 min) deploys it. The
+      # "Deploy staleness guard" below still fails loudly if no deploy has
+      # landed for 3h+, so a real outage can't go silent.
+      - name: Setup SSH
+        id: ssh
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+        run: |
+          set -euo pipefail
+          SSH_PORT="${CPANEL_SSH_PORT:-2239}"
+
+          mkdir -p ~/.ssh
+          printf '%s\n' "$CPANEL_SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -H "$CPANEL_HOST" >> ~/.ssh/known_hosts 2>/dev/null && grep -q . ~/.ssh/known_hosts; then
+              echo "reachable=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "ssh-keyscan attempt $i/3 failed" >&2
+            [ "$i" -lt 3 ] && sleep 20
+          done
+          echo "reachable=false" >> "$GITHUB_OUTPUT"
+          echo "::warning title=Deploy skipped::cPanel host unreachable from this runner's IP; the next scheduled run will deploy."
+
+      - name: Restore last-deploy timestamp
+        if: steps.ssh.outputs.reachable != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .last-deploy
+          key: last-deploy-${{ github.run_id }}
+          restore-keys: last-deploy-
+
+      - name: Deploy staleness guard
+        if: steps.ssh.outputs.reachable != 'true'
+        run: |
+          if [ ! -s .last-deploy ]; then
+            echo "::warning::No last-deploy timestamp recorded yet; not failing."
+            exit 0
+          fi
+          AGE_MIN=$(( ( $(date +%s) - $(cat .last-deploy) ) / 60 ))
+          echo "Last successful deploy was ${AGE_MIN} min ago."
+          if [ "$AGE_MIN" -ge 180 ]; then
+            echo "::error title=Site not deployed for ${AGE_MIN} min::cPanel host has been unreachable for 3h+; this is no longer a one-off runner IP block."
+            exit 1
+          fi
+
+      # Runner images sometimes ship stale apt lists that don't know about
+      # lftp, so refresh the index on every attempt (install alone can't fix it).
+      - name: Install lftp
+        if: steps.ssh.outputs.reachable == 'true'
+        run: |
+          for i in 1 2 3; do
+            command -v lftp >/dev/null && break
+            sudo apt-get update -qq || true
+            sudo apt-get install -y -qq --no-install-recommends lftp && break
+            echo "lftp install attempt $i/3 failed; retrying in 20s..." >&2
+            sleep 20
+          done
+          command -v lftp >/dev/null || { echo "lftp install failed after 3 attempts" >&2; exit 1; }
+
+      - name: Deploy to cPanel
+        if: steps.ssh.outputs.reachable == 'true'
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
+          CPANEL_TARGET_DIR: ${{ secrets.CPANEL_TARGET_DIR }}
+        run: |
+          set -euo pipefail
+          SSH_PORT="${CPANEL_SSH_PORT:-2239}"
+          TARGET="${CPANEL_TARGET_DIR}"
+
+          # The site is a few thousand small files; scp would upload them one at a time, so
+          # thousands of sequential SFTP round-trips would dominate the deploy. lftp mirror
+          # reuses one connection and transfers 10 files in parallel, cutting the
+          # upload from minutes to seconds. No --delete, so (like scp) it only
+          # adds/overwrites and never removes — retired pages stay tombstoned via
+          # .htaccess. fail-exit makes a partial upload fail the job loudly
+          # instead of half-deploying to the live site. Retried up to 3 times so
+          # an intermittently slow/rate-limited cPanel host doesn't fail the run.
+          attempt=1
+          until [ "$attempt" -gt 3 ]; do
+            echo "Deploy attempt $attempt/3..."
+            if lftp -c "
+              set cmd:fail-exit yes;
+              set net:max-retries 2;
+              set net:timeout 20;
+              set net:connection-limit 10;
+              set mirror:parallel-transfer-count 10;
+              set sftp:auto-confirm yes;
+              set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -p $SSH_PORT';
+              open -u '$CPANEL_USER,' 'sftp://$CPANEL_HOST';
+              mirror -R out/ '$TARGET/';
+              bye
+            "; then
+              echo "Deploy succeeded on attempt $attempt."
+              break
+            fi
+            if [ "$attempt" -ge 3 ]; then
+              echo "Deploy failed after 3 attempts." >&2
+              exit 1
+            fi
+            echo "Attempt $attempt failed; retrying in 15s..." >&2
+            sleep 15
+            attempt=$((attempt + 1))
+          done
+
+      - name: Record deploy timestamp
+        if: steps.ssh.outputs.reachable == 'true'
+        run: date +%s > .last-deploy
+
+      - name: Save last-deploy timestamp
+        if: steps.ssh.outputs.reachable == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .last-deploy
+          key: last-deploy-${{ github.run_id }}

@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * Identity: warm paper background, deep ink text, violet brand with an amber
+ * accent. Display type is Bricolage Grotesque, body is Public Sans.
+ */
+@theme inline {
+  --color-paper: #faf8f5;
+  --color-ink: #1a1530;
+  --color-brand: #5b21b6;
+  --color-brand-dark: #4c1d95;
+  --color-brand-soft: #ede9fe;
+  --color-accent: #f59e0b;
+  --color-accent-soft: #fef3c7;
+  --color-line: #e7e2da;
+  --font-sans: var(--font-public-sans);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+.link {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration-color: var(--color-brand);
+}
+
+/* Guide article content */
+.guide-content h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.guide-content h2:first-child {
+  margin-top: 0;
+}
+.guide-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.guide-content p {
+  color: #3f3a52;
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+.guide-content strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.guide-content a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.guide-content ul,
+.guide-content ol {
+  margin: 0.5rem 0 1.25rem;
+  padding-left: 1.5rem;
+}
+.guide-content ul {
+  list-style-type: disc;
+}
+.guide-content ol {
+  list-style-type: decimal;
+}
+.guide-content li {
+  color: #3f3a52;
+  line-height: 1.7;
+  margin-bottom: 0.4rem;
+}
