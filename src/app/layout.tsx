@@ -11,7 +11,7 @@ const body = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_NAME}: urgent care wait times near you, updated every 30 minutes`,
+    default: `${SITE_NAME}: live urgent care wait times near you`,
     template: `%s | ${SITE_NAME}`,
   },
   description:

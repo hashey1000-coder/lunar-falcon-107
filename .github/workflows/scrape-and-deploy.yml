@@ -142,7 +142,9 @@ jobs:
         run: |
           set -euo pipefail
           SSH_PORT="${CPANEL_SSH_PORT:-2239}"
-          TARGET="${CPANEL_TARGET_DIR}"
+          # Docroot for urgentwaits.com on the cPanel account (~/urgentwaits.com/);
+          # the CPANEL_TARGET_DIR secret overrides it.
+          TARGET="${CPANEL_TARGET_DIR:-urgentwaits.com}"
 
           # The site is a few thousand small files; scp would upload them one at a time, so
           # thousands of sequential SFTP round-trips would dominate the deploy. lftp mirror

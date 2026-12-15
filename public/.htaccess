@@ -8,8 +8,8 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # ── Canonical host (apex) ────────────────────────────────────────────────────
-RewriteCond %{HTTP_HOST} ^www\.liveurgentcarewaits\.com$ [NC]
-RewriteRule ^ https://liveurgentcarewaits.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.urgentwaits\.com$ [NC]
+RewriteRule ^ https://urgentwaits.com%{REQUEST_URI} [R=301,L]
 
 # ── Custom 404 ───────────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html

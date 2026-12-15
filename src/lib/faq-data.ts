@@ -52,6 +52,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Is this an official site?",
     answer:
-      "No. Live Urgent Care Waits is an independent site. We aren't affiliated with any clinic, with Experity/ClockwiseMD or with CityMD, and nothing here is medical advice.",
+      "No. UrgentWaits is an independent site. We aren't affiliated with any clinic, with Experity/ClockwiseMD or with CityMD, and nothing here is medical advice.",
   },
 ];

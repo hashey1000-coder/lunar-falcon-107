@@ -1,8 +1,8 @@
-# Live Urgent Care Waits
+# UrgentWaits
 
 Live urgent care wait estimates for US clinics, taken from each clinic's own online check-in system, plus a separate emergency-vet section. Next.js 16 static export (`out/`), SQLite (`data/ucwaits.db`, not committed).
 
-Site URL: `https://liveurgentcarewaits.com` (set in `src/lib/site.ts`). Not deployed; no git remote yet.
+Site URL: `https://urgentwaits.com` (set in `src/lib/site.ts`). Not deployed; no git remote yet.
 
 ## Sources
 
@@ -28,4 +28,4 @@ Re-crawling group IDs (~1..1600) is a manual, occasional job; the 30-minute scra
 
 ## Deploy
 
-`.github/workflows/scrape-and-deploy.yml`: every 30 minutes, restore the DB from the Actions cache, scrape, build, lftp SFTP mirror `out/` to cPanel. Needs secrets `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_SSH_KEY`, `CPANEL_SSH_PORT`, `CPANEL_TARGET_DIR`. It won't run until the repo has a GitHub remote.
+`.github/workflows/scrape-and-deploy.yml`: every 30 minutes, restore the DB from the Actions cache, scrape, build, lftp SFTP mirror `out/` to cPanel. Needs secrets `CPANEL_HOST`, `CPANEL_USER`, `CPANEL_SSH_KEY`, `CPANEL_SSH_PORT`, optional `CPANEL_TARGET_DIR` (defaults to `urgentwaits.com`, i.e. `~/urgentwaits.com/`). It won't run until the repo has a GitHub remote.
