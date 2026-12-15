@@ -224,10 +224,33 @@ export function isExcludedDepartment(org: Pick<OmwOrg, "excludeDepartments">, na
   return (org.excludeDepartments ?? []).some((x) => x.toLowerCase() === name.toLowerCase());
 }
 
-export const URGENT_NAME = /(urgent|walk-?in|express ?care|immediate care|quick ?care|convenient care|care ?today|same[- ]day|after[- ]?hours|prompt ?care|careNow|care now)/i;
+export const URGENT_NAME = /(urgent|med-?stop|walk-?in|express ?care|immediate care|quick ?care|convenient care|care ?today|same[- ]day|after[- ]?hours|prompt ?care|careNow|care now)/i;
+
+/** Minutes in MyChart's own style: "25 minutes", "1h", "1h 35min". */
+function fmtOmwMinutes(m: number): string {
+  if (m < 60) return `${m} minutes`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return r ? `${h}h ${r}min` : `${h}h`;
+}
+
+/**
+ * The wait text MyChart shows. Most orgs send it ready-made in
+ * WaitTimeDisplayString; some (format 0, e.g. Providence) send only WaitTime /
+ * WaitTimeLower and MyChart renders them in the browser, so we render them the
+ * same way: "80 - 95 minutes", "1h 20min - 1h 35min", "25 minutes".
+ */
+export function omwDisplayText(d: OmwDepartment): string | null {
+  const given = (d.WaitTimeDisplayString ?? "").replace(/\s+/g, " ").trim();
+  if (given) return given;
+  if (d.WaitTimeFormat !== 0 || typeof d.WaitTime !== "number") return null;
+  const hi = d.WaitTime, lo = typeof d.WaitTimeLower === "number" ? d.WaitTimeLower : null;
+  if (lo === null || lo >= hi) return fmtOmwMinutes(hi);
+  if (hi < 60) return `${lo} - ${hi} minutes`;
+  return `${fmtOmwMinutes(lo)} - ${fmtOmwMinutes(hi)}`;
+}
 
 /** The department's wait is actually displayed by MyChart right now. */
-export const showsWait = (d: OmwDepartment) => d.CanShowWaitInfo && d.WaitTimeFormat !== 3 && !!(d.WaitTimeDisplayString ?? "").trim();
+export const showsWait = (d: OmwDepartment) => d.CanShowWaitInfo && d.WaitTimeFormat !== 3 && !!omwDisplayText(d);
 
 /**
  * Departments for one org's urgent-care reasons, keyed by departmentKey.
@@ -276,7 +299,7 @@ export interface OmwState {
 /** Interpret one department's live fields. */
 export function readOmwState(d: OmwDepartment): OmwState {
   const hours = omwHoursText(d);
-  const text = (d.WaitTimeDisplayString ?? "").replace(/\s+/g, " ").trim() || null;
+  const text = omwDisplayText(d);
   if (!d.IsOpenNow && !d.IsAlwaysOpen) return { status: "closed", low: null, high: null, text: null, hours };
   // MyChart only renders the wait when CanShowWaitInfo is set.
   if (!d.CanShowWaitInfo) return { status: "hidden", low: null, high: null, text: null, hours };

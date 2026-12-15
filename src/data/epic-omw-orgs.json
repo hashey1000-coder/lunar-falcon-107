@@ -651,6 +651,152 @@
     }
    ],
    "edRfvs": []
+  },
+  {
+   "key": "ochsner",
+   "name": "Ochsner Health",
+   "base": "https://my.ochsner.org/PRD",
+   "urgentRfvs": [
+    {
+     "categoryValue": "23",
+     "title": "Urgent Care - Illness/Injury",
+     "departments": 30,
+     "withWait": 30
+    }
+   ],
+   "edRfvs": [],
+   "note": "Includes Pelican Urgent Care and Ochsner Lafayette General urgent cares."
+  },
+  {
+   "key": "clevelandclinic",
+   "name": "Cleveland Clinic",
+   "base": "https://mychart.clevelandclinic.org",
+   "urgentRfvs": [
+    {
+     "categoryValue": "311251",
+     "title": "Express Care",
+     "departments": 19,
+     "withWait": 19
+    },
+    {
+     "categoryValue": "311252",
+     "title": "Urgent Care",
+     "departments": 0,
+     "withWait": 0
+    }
+   ],
+   "edRfvs": [],
+   "note": "Express Care clinics (walk-in). Urgent Care reason not yet sized."
+  },
+  {
+   "key": "providence-orca",
+   "name": "Providence",
+   "base": "https://mychartor.providence.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "4",
+     "title": "New Problem",
+     "departments": 29,
+     "withWait": 26,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": [],
+   "note": "Generic reason: only urgent/walk-in departments kept. Many waits come as format 0 (WaitTime/WaitTimeLower, rendered client-side)."
+  },
+  {
+   "key": "providence-wa",
+   "name": "Providence",
+   "base": "https://mychartwa.providence.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "4",
+     "title": "New Problem",
+     "departments": 16,
+     "withWait": 16,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": [],
+   "excludeDepartments": [
+    "Providence Medical Group Nw Wa Behavioral Health Walk In Clinic"
+   ],
+   "brands": [
+    {
+     "match": "^Swedish",
+     "name": "Swedish"
+    },
+    {
+     "match": "^Kadlec",
+     "name": "Kadlec"
+    },
+    {
+     "match": ".",
+     "name": "Providence"
+    }
+   ],
+   "note": "Shared with Swedish and Kadlec. Behavioral health walk-in and EDs excluded."
+  },
+  {
+   "key": "lcmc",
+   "name": "LCMC Health",
+   "base": "https://patientportal.lcmchealth.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "1",
+     "title": "Office Visit",
+     "departments": 7,
+     "withWait": 7,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "stlukes-idaho",
+   "name": "St. Luke's Health System",
+   "base": "https://mychart.slhs.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "26",
+     "title": "Schedule an Appointment",
+     "departments": 6,
+     "withWait": 6,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "uwmedicine",
+   "name": "UW Medicine",
+   "base": "https://mychart.uwmedicine.org/prod01",
+   "urgentRfvs": [
+    {
+     "categoryValue": "21",
+     "title": "New UW Medicine Patient Visit",
+     "departments": 6,
+     "withWait": 5,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "emory",
+   "name": "Emory Healthcare",
+   "base": "https://mychart.emoryhealthcare.org/MyChart-PRD",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 22,
+     "withWait": 3,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": [],
+   "note": "Urgent Visit reason mostly lists hospital EDs and telemedicine; only the Med-Stop urgent cares are kept (requireUrgentName)."
   }
  ],
  "noTimeWait": [
@@ -1011,6 +1157,26 @@
    "name": "WakeMed",
    "base": "https://mychart.wakemed.org/MyChart-PRD",
    "reason": "Only an \"Emergency Department Visit\" reason (departments not probed)"
+  },
+  {
+   "name": "AdventHealth",
+   "base": "https://mychart.adventhealth.com/mychartprd",
+   "reason": "Urgent Visit reason, 73 departments, CanShowWaitInfo off for all (checked 2026-12-15)"
+  },
+  {
+   "name": "Vanderbilt University Medical Center",
+   "base": "https://myhealthatvanderbilt.com/MyChartPRD",
+   "reason": "Sick Visit / In Clinic, 25 departments, no wait shown"
+  },
+  {
+   "name": "CHI Health",
+   "base": "https://mychart.chihealth.com/prd",
+   "reason": "New Problem Visit, 20 departments, no wait shown"
+  },
+  {
+   "name": "Northwestern Medicine",
+   "base": "https://mynm.nm.org/MyChart",
+   "reason": "In-Office Reservation, 28 departments, no wait shown"
   }
  ],
  "edOnly": [
@@ -1134,106 +1300,7 @@
    "reason": "HTTP 406 on the On My Way page; not retried"
   }
  ],
- "needsPost": [
-  {
-   "name": "Ochsner Health",
-   "base": "https://my.ochsner.org/PRD",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "23:Urgent Care - Illness/Injury"
-   ]
-  },
-  {
-   "name": "AdventHealth",
-   "base": "https://mychart.adventhealth.com/mychartprd",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "11:Urgent Visit"
-   ]
-  },
-  {
-   "name": "Emory Healthcare",
-   "base": "https://mychart.emoryhealthcare.org/MyChart-PRD",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "11:Urgent Visit"
-   ]
-  },
-  {
-   "name": "Vanderbilt University Medical Center",
-   "base": "https://myhealthatvanderbilt.com/MyChartPRD",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "2109999100:Sick Visit / In Clinic"
-   ]
-  },
-  {
-   "name": "Cleveland Clinic",
-   "base": "https://mychart.clevelandclinic.org",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "311252:Urgent Care",
-    "311251:Express Care"
-   ]
-  },
-  {
-   "name": "CHI Health",
-   "base": "https://mychart.chihealth.com/prd",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "4:New Problem Visit (generic; would need requireUrgentName)"
-   ]
-  },
-  {
-   "name": "UW Medicine",
-   "base": "https://mychart.uwmedicine.org/prod01",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "21:New UW Medicine Patient Visit",
-    "22:Current UW Medicine Patient Visit (generic)"
-   ]
-  },
-  {
-   "name": "Providence (Oregon/California)",
-   "base": "https://mychartor.providence.org/mychart",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "4:New Problem (generic; Swedish/Providence urgent cares advertise On My Way waits)"
-   ]
-  },
-  {
-   "name": "Providence (Washington/Swedish)",
-   "base": "https://mychartwa.providence.org/mychart",
-   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
-   "urgentRfvs": [
-    "4:New Problem (generic)"
-   ]
-  },
-  {
-   "name": "Northwestern Medicine",
-   "base": "https://mynm.nm.org/MyChart",
-   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
-   "urgentRfvs": [
-    "106:In-Office Reservation (generic)"
-   ]
-  },
-  {
-   "name": "LCMC Health",
-   "base": "https://patientportal.lcmchealth.org/MyChart",
-   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
-   "urgentRfvs": [
-    "1:Office Visit (generic)"
-   ]
-  },
-  {
-   "name": "St. Luke's Health System (Idaho)",
-   "base": "https://mychart.slhs.org/MyChart",
-   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
-   "urgentRfvs": [
-    "26:Schedule an Appointment (generic)"
-   ]
-  }
- ],
+ "needsPost": [],
  "error15": [
   {
    "name": "UC Davis Health",

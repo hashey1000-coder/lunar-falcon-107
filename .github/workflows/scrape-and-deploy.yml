@@ -50,7 +50,7 @@ jobs:
           restore-keys: db-
 
       - name: Run scrapers
-        run: npx tsx scripts/scrape.ts
+        run: npm run scrape
 
       - name: Save database
         uses: actions/cache/save@v4

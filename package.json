@@ -8,9 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "scrape": "tsx scripts/scrape.ts",
+    "scrape": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/scrape.ts",
     "build-clinics": "tsx scripts/build-clinic-list.ts",
-    "build-epic-clinics": "tsx scripts/build-epic-list.ts",
+    "build-epic-clinics": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/build-epic-list.ts",
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
