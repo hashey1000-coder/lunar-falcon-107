@@ -225,9 +225,20 @@ async function main() {
     seen.set(k2, c);
   }
   let clinics = [...new Set(seen.values())];
-  const noWaitAtCrawl = clinics.filter((c) => !c.hadWait);
-  clinics = clinics.filter((c) => c.hadWait);
+  // Clinics already in the directory stay, even if they weren't posting a wait
+  // at crawl time: dropping them would make live pages vanish on a rebuild.
+  const prevDirPath = path.join(process.cwd(), "src/data/clinics-us.json");
+  const prevCw = new Set(
+    fs.existsSync(prevDirPath)
+      ? (JSON.parse(fs.readFileSync(prevDirPath, "utf8")) as DirectoryClinic[]).filter((c) => c.source === "clockwise").map((c) => c.id)
+      : [],
+  );
+  const noWaitAtCrawl = clinics.filter((c) => !c.hadWait && !prevCw.has(c.id));
+  for (const c of clinics) if (!c.hadWait && prevCw.has(c.id)) bump("kept: listed before, no wait at crawl time");
+  clinics = clinics.filter((c) => c.hadWait || prevCw.has(c.id));
   for (let i = 0; i < noWaitAtCrawl.length; i++) bump("no numeric wait at crawl time");
+  const nowIds = new Set(clinics.map((c) => c.id));
+  for (const id of prevCw) if (!nowIds.has(id)) console.warn(`  previously listed ClockwiseMD clinic ${id} not kept (gone from the crawl or now excluded)`);
 
   // CityMD
   let cityMdCount = 0;

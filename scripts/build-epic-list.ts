@@ -104,6 +104,16 @@ async function main() {
       // Like the ClockwiseMD rule: wait display on and a wait posted now
       // (or closed right now, when no wait is expected).
       if (!d.CanShowWaitInfo || d.WaitTimeFormat === 3 || (d.IsOpenNow && !showsWait(d))) {
+        // Already listed: keep it. Clinics hide or pause their wait during the
+        // day; dropping them on a rebuild would make live pages vanish. The
+        // scrape shows them as "no wait posted" until the wait comes back.
+        const prevRow = prevEpic.get(`epic-${org.key}-${key}`);
+        if (prevRow) {
+          out.push(prevRow);
+          bump("kept: listed before, no wait posted right now");
+          added++;
+          continue;
+        }
         bump("no wait displayed");
         continue;
       }
@@ -155,6 +165,15 @@ async function main() {
         weeklyHours: null,
       });
       added++;
+    }
+    // Previously listed departments MyChart no longer lists at all: dropped,
+    // but named so a human can check whether the clinic really closed.
+    const seenIds = new Set([...depts.keys()].map((k) => `epic-${org.key}-${k}`));
+    for (const c of prevEpic.values()) {
+      if (c.id.startsWith(`epic-${org.key}-`) && !seenIds.has(c.id)) {
+        bump("no longer listed by MyChart");
+        console.warn(`  ${org.name}: "${c.name}" is no longer on On My Way — dropped`);
+      }
     }
     perOrg.push({ org: org.name, listed: depts.size, added });
     console.log(`  ${org.name}: ${depts.size} urgent-care departments → ${added} added`);
