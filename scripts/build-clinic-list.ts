@@ -45,7 +45,7 @@ if (!CRAWL_DIR || !fs.existsSync(CRAWL_DIR)) {
   process.exit(1);
 }
 
-const JUNK = /\b(demo|test|testing facility|sandbox|training|dummy|fake|deactivated|inactive|do not use|template|copy of)\b/i;
+const JUNK = /\b(demo|test|testing facility|sandbox|training|dummy|fake|deactivated|inactive|do not use|template|copy of|not currently in use|not in use|do not book)\b/i;
 const JUNK_GROUP = /\b(demo|sandbox|test|training|template)\b/i;
 const GENERIC_GROUP = /(area locations|all locations|^locations?$|clockwise|^group\b|^\s*$|^urgent care$|^home$)/i;
 const CARE_WORD =
@@ -165,8 +165,11 @@ async function main() {
     if (brandName && !CARE_WORD.test(name) && !name.toLowerCase().includes(brandName.toLowerCase())) {
       name = `${brandName} – ${name}`;
     }
-    const city = titleCaseCity(stripTags(h.city));
+    // No brand and a bare place name ("Baybrook"): say what it is rather than
+    // inventing a brand.
     const category = classify(name, home.g.title);
+    if (!brandName && !CARE_WORD.test(name)) name = `${category === "vet" ? "Animal hospital" : "Urgent care"} – ${name}`;
+    const city = titleCaseCity(stripTags(h.city));
     const street = [stripTags(h.address_1), stripTags(h.address_2)].filter(Boolean).join(", ");
     all.push({
       id: `cw-${hid}`,

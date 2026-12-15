@@ -105,7 +105,9 @@ export function readState(h: HspInfo): ClockwiseState {
     low: status === "open" && range ? range[0] : null,
     high: status === "open" && range ? range[1] : null,
     queue: parseCount(h.current_queue_length),
-    hours: hours || null,
+    // Some clinics report "Closed" hours while actively posting a queue
+    // (hours not configured); don't print "Closed" next to a live wait.
+    hours: hours && !(status === "open" && /^closed$/i.test(hours)) ? hours : null,
   };
 }
 
