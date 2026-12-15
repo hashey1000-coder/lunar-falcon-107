@@ -35,6 +35,12 @@ export interface OmwOrg {
   edRfvs: { categoryValue: string; title: string; departments: number; withWait: number }[];
   /** Department names to leave out (e.g. EDs listed under an urgent care reason). */
   excludeDepartments?: string[];
+  /**
+   * Shared MyChart instances that list more than one system's clinics: the
+   * first entry whose case-insensitive regex matches the department name sets
+   * the clinic's brand (default: the org name).
+   */
+  brands?: { match: string; name: string }[];
   note?: string;
 }
 
@@ -241,6 +247,10 @@ export function collectDepartments(org: OmwOrg, lists: { rfv: OmwOrg["urgentRfvs
   }
   return out;
 }
+
+/** Brand for one department (see OmwOrg.brands). */
+export const omwBrand = (org: Pick<OmwOrg, "name" | "brands">, deptName: string) =>
+  org.brands?.find((b) => new RegExp(b.match, "i").test(deptName))?.name ?? org.name;
 
 /** Stable clinic id part for a department (the encrypted ID changes per session). */
 export const departmentKey = (d: Pick<OmwDepartment, "Name">) => slugify(d.Name);

@@ -16,10 +16,11 @@ The metrics are never ranked together: tables split by metric and "shortest" lis
 
 ### Epic On My Way notes
 
-- `src/data/epic-omw-orgs.json` is the discovery result: `orgs` (scraped; urgent-care reasons by stable `CategoryValue`, ED reasons recorded but never published), `noTimeWait` (urgent care listed but only "N patients currently waiting" or nothing), `noPublicWait` (urgent care reason but `CanShowWaitInfo` off, or no urgent reason), `edOnly`, `blocked` (403 — not retried). Reason-for-visit `Id`s are per-session, so they are looked up on every GET.
+- `src/data/epic-omw-orgs.json` is the discovery result: `orgs` (scraped; urgent-care reasons by stable `CategoryValue`, ED reasons recorded but never published), `noTimeWait` (urgent care listed but only "N patients currently waiting" or nothing), `noPublicWait` (urgent care reason but `CanShowWaitInfo` off, or no urgent reason), `edOnly`, `error15` (On My Way not enabled: redirects to `/Home/Error?code=15`), `needsPost` (urgent reason seen on the GET but departments not probed yet — next discovery run starts here), `noOmw` (not MyChart, MyChart host not found, or the On My Way page errors), `unreachable` (TCP connect timeout), `sharedWithExisting` (same instance as a listed org), `blocked` (403/406/429 — not retried). Reason-for-visit `Id`s are per-session, so they are looked up on every GET.
+- Shared MyChart instances that list another system's clinics set `brands` (department-name regex → brand), e.g. Hendricks' instance also lists St. Elizabeth Physicians (SEP) urgent cares.
 - Department `ID`s are encrypted per session too; clinics are keyed by org key + slugified department name.
 - EDs (`IsEDDep`), labs, imaging and virtual queues are dropped; `WaitTimeFormat` 3 ("patients currently waiting") is not a time and isn't published.
-- Discovery was a polite one-off probe (≥3 s between requests per host, stop on 403/429). Many large systems were not found at guessed MyChart hostnames, so the list is not exhaustive.
+- Discovery was a polite probe (at most 2 requests per host, ≥3 s apart, stop on 403/429). Many large systems were not found at guessed MyChart hostnames, so the list is not exhaustive.
 
 ## Scripts
 

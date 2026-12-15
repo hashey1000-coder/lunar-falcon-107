@@ -1,7 +1,22 @@
 {
  "generated": "2026-12-15",
- "about": "Epic MyChart On My Way organisations checked for urgent care waits. orgs = scraped (urgent-care reasons only; EDs recorded in edRfvs, never published). departments/withWait are counts at discovery time (withWait = MyChart displaying a wait). Reason-for-visit Ids are per-session, so reasons are matched by CategoryValue.",
+ "about": "Epic MyChart On My Way organisations checked for urgent care waits. orgs = scraped (urgent-care reasons only; EDs recorded in edRfvs, never published). departments/withWait are counts at discovery time (withWait = MyChart displaying a wait). Reason-for-visit Ids are per-session, so reasons are matched by CategoryValue. Other buckets: noTimeWait, noPublicWait, edOnly, error15 (On My Way not enabled), needsPost (urgent reason seen but departments not yet probed), noOmw (no MyChart / On My Way page errors / host not found), unreachable (connect timeout), sharedWithExisting, blocked (403/406/429 — not retried). Probing rule: at most 2 requests per host, >=3 s apart.",
  "orgs": [
+  {
+   "key": "advocate",
+   "name": "Advocate Health",
+   "base": "https://livewell.aah.org/chart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "1400000020",
+     "title": "Urgent Care",
+     "departments": 72,
+     "withWait": 64
+    }
+   ],
+   "edRfvs": [],
+   "note": "LiveWell (Aurora Health Care, Wisconsin). \"Orthopedic Urgent Care\" left out."
+  },
   {
    "key": "ahn",
    "name": "Allegheny Health Network",
@@ -68,6 +83,37 @@
    "note": "Generic \"New Problem/Sick Visit\" reason that mixes EDs and urgent cares: only departments named urgent/walk-in care are kept."
   },
   {
+   "key": "baptistmemorial",
+   "name": "Baptist Memorial Health Care",
+   "base": "https://mychart.baptistonecare.org/prd",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Walk-In Visit",
+     "departments": 48,
+     "withWait": 9,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": [],
+   "note": "Baptist OneCare. \"Walk-In Visit\" mostly lists primary care offices: only departments named urgent/convenient care are kept (NEA Baptist, Jonesboro AR)."
+  },
+  {
+   "key": "bjc",
+   "name": "BJC HealthCare",
+   "base": "https://www.mypatientchart.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "38",
+     "title": "BJC Medical Group Convenient Care",
+     "departments": 11,
+     "withWait": 10
+    }
+   ],
+   "edRfvs": [],
+   "note": "\"Washington University Children's After Hours\" (31) not probed."
+  },
+  {
    "key": "bsmh",
    "name": "Bon Secours Mercy Health",
    "base": "https://mychart.bonsecours.com/mychart",
@@ -111,6 +157,21 @@
    "note": "Same instance as mychart.spectrumhealth.org. \"Lab Walk-In\" reason left out."
   },
   {
+   "key": "froedtert",
+   "name": "Froedtert ThedaCare Health",
+   "base": "https://mychart.froedtertsouth.com/mychartFS",
+   "urgentRfvs": [
+    {
+     "categoryValue": "36",
+     "title": "Urgent Care",
+     "departments": 7,
+     "withWait": 7
+    }
+   ],
+   "edRfvs": [],
+   "note": "\"Ortho Now\", \"Fast Care\", \"Spine Now\" not probed / left out."
+  },
+  {
    "key": "gundersen",
    "name": "Gundersen Health System",
    "base": "https://mychart.gundersenhealth.org/mychart",
@@ -134,6 +195,60 @@
      "categoryValue": "551783",
      "title": "Find Urgent Care",
      "departments": 4,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "hendricks",
+   "name": "Hendricks Regional Health and St. Elizabeth Healthcare",
+   "base": "https://mychart.hendricks.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "4",
+     "title": "Sick Visit",
+     "departments": 9,
+     "withWait": 9
+    }
+   ],
+   "edRfvs": [],
+   "note": "Shared MyChart: Hendricks Immediate Care (IN) and SEP (St. Elizabeth Physicians) Urgent Care (northern KY); brand set per department name.",
+   "brands": [
+    {
+     "match": "^SEP\\b",
+     "name": "St. Elizabeth Healthcare"
+    },
+    {
+     "match": ".",
+     "name": "Hendricks Regional Health"
+    }
+   ]
+  },
+  {
+   "key": "jeffersonlv",
+   "name": "Jefferson Health (Lehigh Valley)",
+   "base": "https://my.lvhn.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "24",
+     "title": "I want to Save My Spot at JeffExpress",
+     "departments": 29,
+     "withWait": 1
+    }
+   ],
+   "edRfvs": [],
+   "note": "JeffExpress / LVHN ExpressCARE; only 1 of 29 had CanShowWaitInfo on at discovery. \"I'm Here at JeffExpress\" (53) is the same list."
+  },
+  {
+   "key": "leehealth",
+   "name": "Lee Health",
+   "base": "https://mychart.leememorial.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "22",
+     "title": "CONVENIENT CARE VISIT",
+     "departments": 5,
      "withWait": 4
     }
    ],
@@ -166,6 +281,21 @@
     }
    ],
    "edRfvs": []
+  },
+  {
+   "key": "osf",
+   "name": "OSF HealthCare",
+   "base": "https://www.osfmychart.org/osfmychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "15",
+     "title": "Urgent Care",
+     "departments": 41,
+     "withWait": 40
+    }
+   ],
+   "edRfvs": [],
+   "note": "PromptCare and OnCall Urgent Care. Physicals/drug-screen/flu reasons left out."
   },
   {
    "key": "parkview",
@@ -233,6 +363,20 @@
      "title": "Urgent Care In-Person Visit",
      "departments": 16,
      "withWait": 16
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "rrh",
+   "name": "Rochester Regional Health",
+   "base": "https://mycare.rochesterregional.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "27",
+     "title": "Find Urgent Care",
+     "departments": 13,
+     "withWait": 13
     }
    ],
    "edRfvs": []
@@ -322,6 +466,21 @@
    "note": "\"Same Day Video Visit\" (virtual) left out."
   },
   {
+   "key": "stcharles",
+   "name": "St. Charles Health System",
+   "base": "https://mychart.stcharleshealthcare.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 4,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": [],
+   "note": "Oregon."
+  },
+  {
    "key": "summa",
    "name": "Summa Health",
    "base": "https://mychart.summahealth.org/mychart",
@@ -357,6 +516,21 @@
    ]
   },
   {
+   "key": "tidalhealth",
+   "name": "TidalHealth",
+   "base": "https://mychart.tidalhealth.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "40",
+     "title": "TidalHealth Urgent Care - Illness",
+     "departments": 7,
+     "withWait": 7
+    }
+   ],
+   "edRfvs": [],
+   "note": "Other TidalHealth Urgent Care reasons are visit types at the same clinics; telemedicine left out."
+  },
+  {
    "key": "uchealth",
    "name": "UCHealth",
    "base": "https://mychart.uchealth.org/mychart",
@@ -370,6 +544,21 @@
    ],
    "edRfvs": [],
    "note": "Colorado."
+  },
+  {
+   "key": "ucla",
+   "name": "UCLA Health",
+   "base": "https://my.uclahealth.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "140000000006",
+     "title": "Walk In",
+     "departments": 12,
+     "withWait": 12
+    }
+   ],
+   "edRfvs": [],
+   "note": "Immediate Care plus a few walk-in Primary & Specialty Care offices."
   },
   {
    "key": "unc",
@@ -386,15 +575,15 @@
    "edRfvs": []
   },
   {
-   "key": "urmc",
-   "name": "UR Medicine",
-   "base": "https://mychart.urmc.rochester.edu/mychart",
+   "key": "uiowa",
+   "name": "University of Iowa Health Care",
+   "base": "https://mychart.uihealthcare.org/mychart",
    "urgentRfvs": [
     {
-     "categoryValue": "104",
-     "title": "Urgent Visit",
-     "departments": 15,
-     "withWait": 15
+     "categoryValue": "100577",
+     "title": "Quick Care/Urgent Care Visit",
+     "departments": 9,
+     "withWait": 8
     }
    ],
    "edRfvs": []
@@ -430,6 +619,35 @@
      "title": "Urgent Office Visit",
      "departments": 8,
      "withWait": 8
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "uofl",
+   "name": "UofL Health",
+   "base": "https://mychart.uoflhealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 7,
+     "withWait": 7
+    }
+   ],
+   "edRfvs": [],
+   "note": "Urgent Care Plus clinics (UofL Physicians MyChart)."
+  },
+  {
+   "key": "urmc",
+   "name": "UR Medicine",
+   "base": "https://mychart.urmc.rochester.edu/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "104",
+     "title": "Urgent Visit",
+     "departments": 15,
+     "withWait": 15
     }
    ],
    "edRfvs": []
@@ -542,6 +760,32 @@
      "categoryValue": "11014090",
      "title": "Find Urgent Care",
      "departments": 1,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "Riverside Health System (VA)",
+   "base": "https://mychart.riversideonline.com/MyChart",
+   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "32",
+     "title": "Urgent Care Visit",
+     "departments": 5,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "CommonSpirit (patientportal.commonspirit.org)",
+   "base": "https://patientportal.commonspirit.org/Mychart",
+   "reason": "13 urgent cares: \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "97",
+     "title": "Find Urgent Care",
+     "departments": 13,
      "withWait": 0
     }
    ]
@@ -697,6 +941,76 @@
    "name": "Inova",
    "base": "https://mychart.inova.org/mychart",
    "reason": "On Demand Video Visits only"
+  },
+  {
+   "name": "Intermountain Health (SCL Health instance)",
+   "base": "https://mychart.sclhealth.org/mychart",
+   "reason": "Urgent Care/Walk-in: 27 departments (MT/CO walk-ins, UT InstaCare), CanShowWaitInfo off"
+  },
+  {
+   "name": "Scripps Health",
+   "base": "https://myscripps.org/mychart",
+   "reason": "Urgent Care Visit lists 3 EDs, waits off; \"Scripps HealthExpress\" (18) not probed (request budget)"
+  },
+  {
+   "name": "Memorial Healthcare System (FL)",
+   "base": "https://mychart.mhs.net/mychart",
+   "reason": "Memorial Urgent Care Center, 3 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Columbus Regional Health (IN)",
+   "base": "https://mychart.crh.org/mychart",
+   "reason": "Urgent Visit, 1 PromptMed clinic, CanShowWaitInfo off"
+  },
+  {
+   "name": "Mary Washington Healthcare",
+   "base": "https://mychart.mwhc.com/mychart",
+   "reason": "Urgent Care, 3 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "SSM Health",
+   "base": "https://mychart.ssmhc.com/mychart",
+   "reason": "Urgent Visit, 38 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Hartford HealthCare",
+   "base": "https://mychartplus.org/MyChart",
+   "reason": "Urgent Care, 11 departments, CanShowWaitInfo off; \"Walk In Care\" (82799) not probed (request budget)"
+  },
+  {
+   "name": "WellSpan Health",
+   "base": "https://my.wellspan.org/MyWellSpan",
+   "reason": "Illness/Injury, 14 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Ohio State Wexner Medical Center",
+   "base": "https://mychart.osu.edu/osumc",
+   "reason": "Find Care Now, 35 non-ED departments (+14 EDs), CanShowWaitInfo off"
+  },
+  {
+   "name": "Saint Luke's Health System (Kansas City)",
+   "base": "https://mysaintlukes.corp.saint-lukes.org/MyChartPRD",
+   "reason": "Urgent Care, 3 departments, CanShowWaitInfo off; \"Convenient Clinics\" (109) not probed (request budget)"
+  },
+  {
+   "name": "Geisinger",
+   "base": "https://mychart.mycarecompass.org/mychart",
+   "reason": "Only an \"Emergency Room Visit\" reason (departments not probed)"
+  },
+  {
+   "name": "Premier Health",
+   "base": "https://mychart.premierhealthpartners.org/mychart",
+   "reason": "Only an \"Emergency\" reason (departments not probed)"
+  },
+  {
+   "name": "Sharp HealthCare",
+   "base": "https://app.sharp.com/sharpapp",
+   "reason": "Only an \"Emergency visit\" reason (departments not probed)"
+  },
+  {
+   "name": "WakeMed",
+   "base": "https://mychart.wakemed.org/MyChart-PRD",
+   "reason": "Only an \"Emergency Department Visit\" reason (departments not probed)"
   }
  ],
  "edOnly": [
@@ -803,6 +1117,439 @@
    "name": "Novant Health",
    "base": "https://novanthealth.org/MyChart",
    "reason": "HTTP 403 on the On My Way page; not retried"
+  },
+  {
+   "name": "Sutter Health",
+   "base": "https://mho.sutterhealth.org/myhealth",
+   "reason": "Redirects to www.sutterhealth.org which returned HTTP 429; not retried"
+  },
+  {
+   "name": "Piedmont Healthcare",
+   "base": "https://mychart.piedmont.org/mychart",
+   "reason": "HTTP 403 on the On My Way page (2026-12-15; previously error 15); not retried"
+  },
+  {
+   "name": "Nebraska Medicine",
+   "base": "https://www.onechartpatient.com/mychart",
+   "reason": "HTTP 406 on the On My Way page; not retried"
+  }
+ ],
+ "needsPost": [
+  {
+   "name": "Ochsner Health",
+   "base": "https://my.ochsner.org/PRD",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "23:Urgent Care - Illness/Injury"
+   ]
+  },
+  {
+   "name": "AdventHealth",
+   "base": "https://mychart.adventhealth.com/mychartprd",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "11:Urgent Visit"
+   ]
+  },
+  {
+   "name": "Emory Healthcare",
+   "base": "https://mychart.emoryhealthcare.org/MyChart-PRD",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "11:Urgent Visit"
+   ]
+  },
+  {
+   "name": "Vanderbilt University Medical Center",
+   "base": "https://myhealthatvanderbilt.com/MyChartPRD",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "2109999100:Sick Visit / In Clinic"
+   ]
+  },
+  {
+   "name": "Cleveland Clinic",
+   "base": "https://mychart.clevelandclinic.org",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "311252:Urgent Care",
+    "311251:Express Care"
+   ]
+  },
+  {
+   "name": "CHI Health",
+   "base": "https://mychart.chihealth.com/prd",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "4:New Problem Visit (generic; would need requireUrgentName)"
+   ]
+  },
+  {
+   "name": "UW Medicine",
+   "base": "https://mychart.uwmedicine.org/prod01",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "21:New UW Medicine Patient Visit",
+    "22:Current UW Medicine Patient Visit (generic)"
+   ]
+  },
+  {
+   "name": "Providence (Oregon/California)",
+   "base": "https://mychartor.providence.org/mychart",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "4:New Problem (generic; Swedish/Providence urgent cares advertise On My Way waits)"
+   ]
+  },
+  {
+   "name": "Providence (Washington/Swedish)",
+   "base": "https://mychartwa.providence.org/mychart",
+   "reason": "On My Way GET shows the reason(s) below, but the 2-request probe budget for the host was spent on a wrong-path first try, so departments/waits were not checked. Next run: 1 GET + 1 POST.",
+   "urgentRfvs": [
+    "4:New Problem (generic)"
+   ]
+  },
+  {
+   "name": "Northwestern Medicine",
+   "base": "https://mynm.nm.org/MyChart",
+   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
+   "urgentRfvs": [
+    "106:In-Office Reservation (generic)"
+   ]
+  },
+  {
+   "name": "LCMC Health",
+   "base": "https://patientportal.lcmchealth.org/MyChart",
+   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
+   "urgentRfvs": [
+    "1:Office Visit (generic)"
+   ]
+  },
+  {
+   "name": "St. Luke's Health System (Idaho)",
+   "base": "https://mychart.slhs.org/MyChart",
+   "reason": "On My Way GET shows only the generic reason below; not followed up (2nd request spent). Next run: 1 GET + 1 POST with requireUrgentName.",
+   "urgentRfvs": [
+    "26:Schedule an Appointment (generic)"
+   ]
+  }
+ ],
+ "error15": [
+  {
+   "name": "UC Davis Health",
+   "base": "https://mychart.ucdavis.edu/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Montefiore",
+   "base": "https://mychart.montefiore.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "ChristianaCare",
+   "base": "https://mychart.christianacare.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "VCU Health",
+   "base": "https://mychart.vcuhealth.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "MUSC Health",
+   "base": "https://mychart.musc.edu/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Erlanger",
+   "base": "https://mychart.erlanger.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "University Hospitals (Cleveland)",
+   "base": "https://mychart.uhhospitals.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Nationwide Children's",
+   "base": "https://mychart.nationwidechildrens.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Baylor Scott & White",
+   "base": "https://mychart.bswhealth.com/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Texas Children's",
+   "base": "https://mychart.texaschildrens.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "UW Health (Madison)",
+   "base": "https://mychart.uwhealth.org/mychart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "MultiCare",
+   "base": "https://mychart.multicare.org/mymulticare",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "SIH (Southern Illinois Healthcare)",
+   "base": "https://mychart.sih.net/mychartprd",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "UF Health",
+   "base": "https://mychart.shands.org/MyChartPRD",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "PeaceHealth",
+   "base": "https://my.peacehealth.org/MyPeaceHealth",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "OHSU",
+   "base": "https://mychartweb.ohsu.edu/MyChart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  },
+  {
+   "name": "Denver Health",
+   "base": "https://mychart.denverhealth.org/MyChart",
+   "reason": "On My Way redirects to /Home/Error?code=15 (feature not enabled)"
+  }
+ ],
+ "noOmw": [
+  {
+   "name": "NYU Langone Health",
+   "base": "https://mychart.nyulmc.org/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "ECU Health",
+   "base": "https://mychart.ecuhealth.org/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "Grady Health System",
+   "base": "https://mychart.gradyhealth.org/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "UT Southwestern",
+   "base": "https://mychart.utsouthwestern.edu/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "Memorial Hermann",
+   "base": "https://mychart.memorialhermann.org/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "Essentia Health",
+   "base": "https://www.essentiamychart.org/MyChart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "Virginia Mason Franciscan Health",
+   "base": "https://mychart.catholichealth.net/prd",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "UVA Health",
+   "base": "https://mychart.healthsystem.virginia.edu/mychart",
+   "reason": "On My Way page returns HTTP 500"
+  },
+  {
+   "name": "Ascension Wisconsin",
+   "base": "https://wimychart.ascension.org/mychart",
+   "reason": "HTTP 404 (app path unconfirmed)"
+  },
+  {
+   "name": "Stanford Health Care",
+   "base": "https://myhealth.stanfordhealthcare.org",
+   "reason": "Custom MyHealth SPA; /scheduling/onmyway redirects to the home page"
+  },
+  {
+   "name": "Methodist Health System (Omaha)",
+   "reason": "Not Epic MyChart (Methodist My Care, iqhealth)"
+  },
+  {
+   "name": "Marshfield Clinic Health System",
+   "reason": "Not Epic MyChart (iqhealth portal)"
+  },
+  {
+   "name": "Billings Clinic",
+   "reason": "Not Epic MyChart (Oracle Health PatientConnect)"
+  },
+  {
+   "name": "UT Medical Center (Knoxville)",
+   "reason": "Not Epic MyChart (HealtheLife)"
+  },
+  {
+   "name": "Memorial Health (Springfield IL)",
+   "reason": "Not Epic MyChart (HealtheLife / FollowMyHealth)"
+  },
+  {
+   "name": "Northside Hospital (GA)",
+   "reason": "MyOneChart portal; no MyChart host found"
+  },
+  {
+   "name": "Banner Health",
+   "reason": "No MyChart host (Patient Account, formerly MyBanner)"
+  },
+  {
+   "name": "IU Health",
+   "reason": "My IU Health portal; mychart.iuhealth.org connect timeout"
+  },
+  {
+   "name": "Mercy (St. Louis)",
+   "reason": "MyMercy portal, not MyChart; mychart.mercy.net connect timeout"
+  },
+  {
+   "name": "Mayo Clinic Health System",
+   "reason": "Mayo Patient Online Services, no MyChart host"
+  },
+  {
+   "name": "Kaiser Permanente",
+   "reason": "kp.org portal; not probed"
+  },
+  {
+   "name": "BayCare",
+   "reason": "myBayCare portal; mychart.baycare.org reset the connection"
+  },
+  {
+   "name": "HealthPartners / Park Nicollet",
+   "reason": "MyChart behind HealthPartners SSO; base URL not found"
+  },
+  {
+   "name": "Northwell Health / Nuvance",
+   "reason": "Epic rollout in progress; no MyChart host found (Nuvance MyChart redirects to northwell.edu)"
+  },
+  {
+   "name": "Michigan Medicine",
+   "reason": "MyUofMHealth; MyChart base URL not found"
+  },
+  {
+   "name": "Carle Health",
+   "reason": "MyCarle; base URL not found"
+  },
+  {
+   "name": "Avera Health",
+   "reason": "Moved to Epic 2026-05; new MyChart host not found"
+  },
+  {
+   "name": "Cedars-Sinai",
+   "reason": "My CS-Link; base URL not found"
+  },
+  {
+   "name": "Baptist Health South Florida",
+   "reason": "MyChart base URL not found (baptisthealth.com is Baptist Health KY)"
+  },
+  {
+   "name": "Tahoe Forest Health System",
+   "reason": "Offers On My Way; MyChart host not found (mychart.tfhd.com connect timeout)"
+  },
+  {
+   "name": "GW Medical Faculty Associates / Capital Medical Group",
+   "reason": "On My Way page moved to capitalmedicalgroup.com; host not found"
+  },
+  {
+   "name": "Lovelace Health System",
+   "reason": "MyChart host not found (mychart.lovelace.com connect timeout)"
+  }
+ ],
+ "unreachable": [
+  {
+   "name": "Yale New Haven Health",
+   "base": "https://mychart.ynhhs.org/MyChart-PRD",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Brown University Health (Lifespan)",
+   "base": "https://my.lifespan.org/mychartprd",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Cone Health",
+   "base": "https://mychart.conehealth.com/MyChart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Ballad Health",
+   "base": "https://mychart.balladhealth.org/mychart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Kettering Health",
+   "base": "https://mychart.ketteringhealth.org/MyChartPRD",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Presbyterian Healthcare Services",
+   "base": "https://mychart.phs.org/MyChart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Legacy Health",
+   "base": "https://myhealth.lhs.org/myhealth",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Guthrie",
+   "base": "https://e.guthrie.org/mychart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Owensboro Health",
+   "base": "https://mychart.omhs.org/MyChart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "Saint Francis Healthcare System (Cape Girardeau MO)",
+   "base": "https://mychart.sfmc.net/MyChart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  },
+  {
+   "name": "UnityPoint Health",
+   "base": "https://chart.myunitypoint.org/mychart",
+   "reason": "TCP connect timeout (10 s) from our host; no HTTP response"
+  }
+ ],
+ "sharedWithExisting": [
+  {
+   "name": "MercyOne",
+   "reason": "Uses mychart.trinity-health.org (Trinity Health, noTimeWait)"
+  },
+  {
+   "name": "Saint Alphonsus",
+   "reason": "Uses mychart.trinity-health.org (Trinity Health, noTimeWait)"
+  },
+  {
+   "name": "Loyola Medicine",
+   "reason": "Trinity Health instance"
+  },
+  {
+   "name": "Atrium Health Wake Forest Baptist",
+   "reason": "Uses my.atriumhealth.org (atrium, scraped)"
+  },
+  {
+   "name": "Swedish",
+   "reason": "Providence Washington instance (needsPost)"
+  },
+  {
+   "name": "Bellin Health",
+   "reason": "Emplify Health with Gundersen (gundersen, scraped)"
+  },
+  {
+   "name": "ThedaCare",
+   "reason": "Froedtert ThedaCare (froedtert, scraped)"
+  },
+  {
+   "name": "Jefferson / Einstein",
+   "reason": "mychart.jefferson.edu noPublicWait; Lehigh Valley instance scraped as jeffersonlv"
   }
  ]
 }

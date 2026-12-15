@@ -24,6 +24,7 @@ import {
   parseOmwAddress,
   omwPageUrl,
   omwPhone,
+  omwBrand,
   collectDepartments,
   showsWait,
   OmwHttpError,
@@ -125,8 +126,9 @@ async function main() {
         dupes.push(`${d.Name} (${org.name}) ≈ ${near?.name ?? sk}`);
         continue;
       }
+      const brand = omwBrand(org, d.Name);
       let name = titleCase(d.Name);
-      if (!CARE_WORD.test(name)) name = `${org.name} – ${name}`;
+      if (!CARE_WORD.test(name)) name = `${brand} – ${name}`;
       const tzTitle = d.TimeZone?.CacheTimeZone?.Title ?? "";
       const city = titleCase(a.city);
       const id = `epic-${org.key}-${key}`;
@@ -138,7 +140,7 @@ async function main() {
         name,
         slug: prevEpic.get(id)?.slug ?? "",
         category: "urgent_care",
-        brand: { name: org.name, slug: slugify(org.name) },
+        brand: { name: brand, slug: slugify(brand) },
         address: a.street,
         city,
         citySlug: slugify(city),
