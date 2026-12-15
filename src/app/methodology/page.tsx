@@ -58,7 +58,9 @@ export default function MethodologyPage() {
       </ul>
       <p>
         We show ranges as published. On My Way figures are shown in the health system&apos;s own words: &ldquo;20 minutes or
-        less&rdquo; is shown as that, not as &ldquo;20 min&rdquo;. For sorting only, we use the middle of a range (for
+        less&rdquo; is shown as that, not as &ldquo;20 min&rdquo;. A few health systems send their On My Way wait as plain
+        minutes (a lower and an upper figure) and let MyChart word it on screen; for those we write the same range out the
+        way MyChart does, for example &ldquo;1h 15min - 1h 30min&rdquo;. For sorting only, we use the middle of a range (for
         &ldquo;20 minutes or less&rdquo;, the middle of 0 to 20). Clinics with different kinds of figures are always listed in
         separate tables, and &ldquo;shortest wait&rdquo; is worked out separately for each kind.
       </p>
