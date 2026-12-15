@@ -18,6 +18,7 @@ export default function HomePage() {
   const updated = getLatestScrapeTime();
   const shortestCw = posting.filter((c) => c.source === "clockwise").sort(byWait).slice(0, 12);
   const shortestCityMd = posting.filter((c) => c.source === "citymd").sort(byWait).slice(0, 6);
+  const shortestEpic = posting.filter((c) => c.source === "epic").sort(byWait).slice(0, 8);
   const states = statesWithClinics().map((s) => ({ s, n: getClinicsByState(s.code).length, p: getClinicsByState(s.code).filter(hasWait).length }));
   const topCities = [...getCities()].sort((a, b) => b.count - a.count).slice(0, 18);
 
@@ -85,6 +86,21 @@ export default function HomePage() {
           </p>
           <div className="mt-6">
             <ClinicTable clinics={shortestCityMd} showState />
+          </div>
+        </section>
+      )}
+
+      {shortestEpic.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">Health system urgent cares: shortest waits in MyChart On My Way</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            Many hospital systems show their urgent care waits on Epic&apos;s MyChart &ldquo;On My Way&rdquo; page. Each system
+            words its figure its own way (&ldquo;20 minutes or less&rdquo;, &ldquo;55min - 1h 25min&rdquo;), so we show it as
+            published and list it separately from the estimates above.{" "}
+            <Link href="/data-sources/" className="link">Which health systems</Link>
+          </p>
+          <div className="mt-6">
+            <ClinicTable clinics={shortestEpic} showState />
           </div>
         </section>
       )}

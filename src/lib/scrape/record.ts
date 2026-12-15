@@ -14,6 +14,8 @@ export interface Reading {
   waitHigh: number | null;
   queueLength: number | null;
   hoursText: string | null;
+  /** The wait as the source words it, when that differs from plain minutes. */
+  waitText?: string | null;
 }
 
 export interface Recorder {
@@ -27,14 +29,15 @@ function localHour(tz: string, at: Date): number {
 
 export function makeRecorder(db: Database.Database): Recorder {
   const ins = db.prepare(
-    `INSERT INTO wait_readings (clinic_id, metric, status, wait_low, wait_high, queue_length, hours_text, scraped_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO wait_readings (clinic_id, metric, status, wait_low, wait_high, queue_length, hours_text, wait_text, scraped_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
   const latest = db.prepare(
-    `INSERT INTO latest (clinic_id, metric, status, wait_low, wait_high, queue_length, hours_text, scraped_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO latest (clinic_id, metric, status, wait_low, wait_high, queue_length, hours_text, wait_text, scraped_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(clinic_id) DO UPDATE SET metric = excluded.metric, status = excluded.status, wait_low = excluded.wait_low,
-       wait_high = excluded.wait_high, queue_length = excluded.queue_length, hours_text = excluded.hours_text, scraped_at = excluded.scraped_at`
+       wait_high = excluded.wait_high, queue_length = excluded.queue_length, hours_text = excluded.hours_text,
+       wait_text = excluded.wait_text, scraped_at = excluded.scraped_at`
   );
   const hourly = db.prepare(
     `INSERT INTO hourly_stats (clinic_id, hour, n, sum_mid) VALUES (?, ?, 1, ?)
@@ -55,10 +58,11 @@ export function makeRecorder(db: Database.Database): Recorder {
         waitHigh = null;
       }
       const q = r.queueLength !== null && r.queueLength >= 0 && r.queueLength <= MAX_QUEUE ? Math.round(r.queueLength) : null;
+      const text = status === "open" ? (r.waitText ?? null) : null;
       const now = new Date();
       const ts = now.toISOString().replace("T", " ").slice(0, 19);
-      ins.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, ts);
-      latest.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, ts);
+      ins.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
+      latest.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
       if (status === "open" && (waitLow !== null || waitHigh !== null)) {
         const mid = ((waitLow ?? waitHigh)! + (waitHigh ?? waitLow)!) / 2;
         hourly.run(r.clinicId, localHour(tz, now), mid);

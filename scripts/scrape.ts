@@ -2,7 +2,10 @@
  * One scrape round:
  *  - every ACTIVE ClockwiseMD group page (src/data/active-groups.json),
  *    sequentially, at most one request per second to clockwisemd.com;
- *  - CityMD's two JSON endpoints.
+ *  - CityMD's two JSON endpoints;
+ *  - each health system's Epic MyChart "On My Way" page (src/data/epic-omw-orgs.json):
+ *    one GET plus one POST per urgent-care reason for visit, sequential, at
+ *    most one request per second overall.
  * Records one reading per clinic, then prunes raw history to 14 days.
  */
 import { getDb } from "../src/lib/db";
@@ -10,7 +13,9 @@ import { seed } from "./seed";
 import { makeRecorder } from "../src/lib/scrape/record";
 import { fetchGroup, readState } from "../src/lib/scrape/clockwise";
 import { fetchCityMdLocations, fetchCityMdWaits, cityMdStatus, todaysHours, CITYMD_TZ } from "../src/lib/scrape/citymd";
+import { openOmw, fetchOmwDepartments, collectDepartments, readOmwState, OmwHttpError, type OmwOrg } from "../src/lib/scrape/epic";
 import activeGroups from "../src/data/active-groups.json";
+import epicOrgs from "../src/data/epic-omw-orgs.json";
 
 const MIN_INTERVAL_MS = 1000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -26,6 +31,7 @@ async function main() {
   const clinics = db.prepare("SELECT id, source, source_id, tz FROM clinics").all() as { id: string; source: string; source_id: string; tz: string }[];
   const cw = new Map(clinics.filter((c) => c.source === "clockwise").map((c) => [c.source_id, c]));
   const cmd = new Map(clinics.filter((c) => c.source === "citymd").map((c) => [c.source_id, c]));
+  const epic = new Map(clinics.filter((c) => c.source === "epic").map((c) => [c.source_id, c]));
   const logRun = db.prepare("INSERT INTO scrape_runs (source, ok, readings, message) VALUES (?, ?, ?, ?)");
 
   // ── ClockwiseMD ────────────────────────────────────────────────────────────
@@ -72,7 +78,9 @@ async function main() {
   const missing = cw.size - done.size;
   const cwMsg = [...(missing ? [`${missing} clinics not found on their group page`] : []), ...errors].slice(0, 5).join("; ") || null;
   logRun.run("clockwise", errors.length < groupList.length / 2 ? 1 : 0, cwReadings, cwMsg);
-  console.log(`  [ClockwiseMD] ${groupList.length} groups → ${cwReadings} readings${missing ? `, ${missing} missing` : ""}`);
+  console.log(
+    `  [ClockwiseMD] ${groupList.length} groups → ${cwReadings} readings${missing ? `, ${missing} missing` : ""} (${Math.round((Date.now() - t0) / 1000)}s)`
+  );
   for (const e of errors.slice(0, 8)) console.log(`      ${e}`);
 
   // ── CityMD ─────────────────────────────────────────────────────────────────
@@ -106,6 +114,62 @@ async function main() {
   } catch (e) {
     logRun.run("citymd", 0, 0, (e as Error).message);
     console.log(`  [CityMD] FAILED: ${(e as Error).message}`);
+  }
+
+  // ── Epic MyChart On My Way ───────────────────────────────────────────────
+  {
+    const te = Date.now();
+    const orgs = (epicOrgs as { orgs: OmwOrg[] }).orgs.filter((o) => o.urgentRfvs.length);
+    const epicErrors: string[] = [];
+    const seen = new Set<string>();
+    let n = 0;
+    let requests = 0;
+    let lastE = 0;
+    const paced = async <T>(fn: () => Promise<T>): Promise<T> => {
+      const wait = lastE + MIN_INTERVAL_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      lastE = Date.now();
+      requests++;
+      return fn();
+    };
+    for (const org of orgs) {
+      try {
+        const sess = await paced(() => openOmw(org.base));
+        const lists: Parameters<typeof collectDepartments>[1] = [];
+        for (const r of org.urgentRfvs) {
+          const rfv = sess.rfvs.find((x) => x.categoryValue === r.categoryValue) ?? sess.rfvs.find((x) => x.title === r.title);
+          if (!rfv) {
+            epicErrors.push(`${org.key}: reason "${r.title}" not offered`);
+            continue;
+          }
+          lists.push({ rfv: r, depts: await paced(() => fetchOmwDepartments(sess, rfv.id, org.displayGroupIds)) });
+        }
+        const tx = db.transaction(() => {
+          for (const [key, d] of collectDepartments(org, lists)) {
+            const c = epic.get(`${org.key}:${key}`);
+            if (!c || seen.has(c.id)) continue;
+            const st = readOmwState(d);
+            const res = rec.record(
+              { clinicId: c.id, metric: "epic_omw", status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: st.hours, waitText: st.text },
+              c.tz
+            );
+            if (res.inserted) {
+              seen.add(c.id);
+              n++;
+            } else if (res.reason) epicErrors.push(`${c.id}: ${res.reason}`);
+          }
+        });
+        tx();
+      } catch (e) {
+        // 403/429 or anything else: skip this org for the round, never retry.
+        epicErrors.push(`${org.key}: ${e instanceof OmwHttpError ? `HTTP ${e.status}` : (e as Error).message}`);
+      }
+    }
+    const missingE = epic.size - seen.size;
+    const msg = [...(missingE ? [`${missingE} clinics not in their org's list`] : []), ...epicErrors].slice(0, 5).join("; ") || null;
+    logRun.run("epic", epicErrors.length < orgs.length / 2 ? 1 : 0, n, msg);
+    console.log(`  [Epic On My Way] ${orgs.length} orgs, ${requests} requests → ${n} readings${missingE ? `, ${missingE} missing` : ""} (${Math.round((Date.now() - te) / 1000)}s)`);
+    for (const e of epicErrors.slice(0, 8)) console.log(`      ${e}`);
   }
 
   const pruned = db.prepare("DELETE FROM wait_readings WHERE scraped_at < datetime('now', '-14 days')").run();

@@ -53,8 +53,11 @@ export function rangeText(low: number | null, high: number | null): string {
 /**
  * Wait text as the source itself words it. CityMD's site shows any posted
  * value under 5 minutes as "< 5 min" (its feed uses 1), so we do the same.
+ * When the source published its own wording (`text`), that is shown verbatim.
  */
-export function waitText(metric: string | null | undefined, low: number | null, high: number | null): string {
+export function waitText(metric: string | null | undefined, low: number | null, high: number | null, text?: string | null): string {
+  // Epic On My Way: show the health system's own wording ("20 minutes or less").
+  if (text) return text;
   if (metric === "citymd_walkin" && high !== null && high < 5) return "< 5 min";
   return rangeText(low, high);
 }

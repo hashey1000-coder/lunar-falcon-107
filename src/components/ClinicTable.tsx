@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { byWait, hasWait, type ClinicWithWait } from "@/lib/data/clinics";
-import { METRICS, type MetricType } from "@/lib/metrics";
+import { METRICS, METRIC_ORDER, metricForSource } from "@/lib/metrics";
 import { WaitValue } from "./WaitValue";
 
 type Row = ClinicWithWait & { distance_mi?: number };
@@ -61,9 +61,9 @@ export function ClinicTable({
   showDistance?: boolean;
   sort?: boolean;
 }) {
-  const groups = (["clockwise_range", "citymd_walkin"] as MetricType[])
+  const groups = METRIC_ORDER
     .map((m) => {
-      const rows = clinics.filter((c) => (c.source === "citymd" ? "citymd_walkin" : "clockwise_range") === m);
+      const rows = clinics.filter((c) => metricForSource(c.source) === m);
       return { m, rows: sort ? [...rows].sort(byWait) : rows };
     })
     .filter((g) => g.rows.length);
@@ -72,7 +72,7 @@ export function ClinicTable({
     <div className="space-y-6">
       {groups.map(({ m, rows }) => (
         <div key={m}>
-          {groups.length > 1 || m === "citymd_walkin" ? (
+          {groups.length > 1 || m !== "clockwise_range" ? (
             <h3 className="text-base font-semibold mb-2">
               {METRICS[m].short}{" "}
               <span className="text-ink/50 font-normal text-sm">
@@ -92,6 +92,12 @@ export function ClinicTable({
         {groups.some((g) => g.m === "citymd_walkin") && (
           <>
             <strong>{METRICS.citymd_walkin.short}:</strong> a single figure from CityMD&apos;s website, listed separately.{" "}
+          </>
+        )}
+        {groups.some((g) => g.m === "epic_omw") && (
+          <>
+            <strong>{METRICS.epic_omw.short}:</strong> the health system&apos;s own MyChart figure, worded as it publishes it
+            (&ldquo;20 minutes or less&rdquo; means exactly that), listed separately.{" "}
           </>
         )}
         <Link href="/methodology/" className="link">How to read these numbers</Link>

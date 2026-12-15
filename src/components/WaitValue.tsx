@@ -30,7 +30,7 @@ export function WaitValue({ c, size = "sm", label = true }: { c: ClinicWithWait;
     <span>
       <span className="inline-flex items-center gap-2">
         <span className={`inline-block ${big ? "w-3 h-3" : "w-2 h-2"} rounded-full ${SEVERITY_DOT[sev]}`} aria-hidden="true" />
-        <span className={`${big ? "font-display text-5xl" : "text-base"} font-bold text-ink tabular-nums`}>{waitText(c.metric, c.wait_low, c.wait_high)}</span>
+        <span className={`${big ? "font-display text-5xl" : "text-base"} font-bold text-ink tabular-nums`}>{waitText(c.metric, c.wait_low, c.wait_high, c.wait_text)}</span>
       </span>
       {label && <span className={`block ${big ? "text-sm mt-1" : "text-xs"} text-ink/55`}>{metricShort(c.metric)}</span>}
     </span>

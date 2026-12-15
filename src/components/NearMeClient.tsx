@@ -15,6 +15,7 @@ function waitLabel(e: ClinicEntry): string {
     if (e.x === "closed") return "Closed";
     return "No wait posted";
   }
+  if (e.t) return e.t;
   const [lo, hi] = e.w;
   if (e.m === "c" && hi !== null && hi < 5) return "< 5 min";
   if (lo === null || hi === null || lo === hi) return `${hi ?? lo} min`;
@@ -93,7 +94,7 @@ export function NearMeClient({ kind = "u" }: { kind?: "u" | "v" }) {
                 </Link>
                 <span className="text-right whitespace-nowrap">
                   <span className={`text-sm font-semibold ${r.w ? "text-ink" : "text-ink/50"}`}>{waitLabel(r)}</span>
-                  {r.w && <span className="block text-[11px] text-ink/50">{r.m === "c" ? "CityMD posted wait" : "estimated wait"}</span>}
+                  {r.w && <span className="block text-[11px] text-ink/50">{r.m === "c" ? "CityMD posted wait" : r.m === "e" ? "MyChart On My Way" : "estimated wait"}</span>}
                 </span>
               </li>
             ))}

@@ -6,6 +6,9 @@
  * CRAWL_DIR. CityMD's location list is fetched live (one request).
  *
  *   npx tsx scripts/build-clinic-list.ts /path/to/groups
+ *
+ * Epic On My Way rows (source "epic") are kept as they are; rebuild them with
+ * `npm run build-epic-clinics` afterwards to re-check duplicates.
  */
 import fs from "fs";
 import path from "path";
@@ -17,7 +20,7 @@ import { fetchCityMdLocations, parseCityMdAddress, DAYS } from "../src/lib/scrap
 
 export interface DirectoryClinic {
   id: string;
-  source: "clockwise" | "citymd";
+  source: "clockwise" | "citymd" | "epic";
   sourceId: string;
   /** ClockwiseMD group whose page carries this clinic in the scrape. */
   gid: number | null;
@@ -288,8 +291,14 @@ async function main() {
 
   const published = clinics.filter((c) => PUBLISHED_CATEGORIES.includes(c.category));
 
+  // Epic On My Way rows come from scripts/build-epic-list.ts: keep them and their slugs.
+  const dirPath = path.join(process.cwd(), "src/data/clinics-us.json");
+  const epicRows = fs.existsSync(dirPath)
+    ? (JSON.parse(fs.readFileSync(dirPath, "utf8")) as DirectoryClinic[]).filter((c) => c.source === "epic")
+    : [];
+
   // Slugs: name + city + state, unique.
-  const used = new Set<string>();
+  const used = new Set<string>(epicRows.map((c) => c.slug));
   for (const c of published.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name) || Number(a.sourceId) - Number(b.sourceId))) {
     const n = slugify(c.name);
     const base = n.includes(c.citySlug) ? `${n}-${c.state.toLowerCase()}` : `${n}-${c.citySlug}-${c.state.toLowerCase()}`;
@@ -331,15 +340,15 @@ async function main() {
   for (const gid of active) for (const id of groupsFor.find((g) => g.gid === gid)!.ids) if (!carrier.has(id)) carrier.set(id, gid);
   for (const c of published) if (c.source === "clockwise") c.gid = carrier.get(Number(c.sourceId)) ?? c.gid;
 
-  const outClinics: DirectoryClinic[] = published
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map(({ hadWait, ...c }) => (void hadWait, c));
+  const outClinics: DirectoryClinic[] = [...published.map(({ hadWait, ...c }) => (void hadWait, c)), ...epicRows].sort((a, b) =>
+    a.slug.localeCompare(b.slug)
+  );
   fs.writeFileSync(path.join(process.cwd(), "src/data/clinics-us.json"), JSON.stringify(outClinics, null, 1) + "\n");
   fs.writeFileSync(path.join(process.cwd(), "src/data/active-groups.json"), JSON.stringify(active.sort((a, b) => a - b)) + "\n");
 
   const byState = new Map<string, number>();
   for (const c of outClinics.filter((c) => c.category === "urgent_care")) byState.set(c.state, (byState.get(c.state) ?? 0) + 1);
-  console.log(`\nPublished: ${outClinics.length} clinics (${outClinics.filter((c) => c.category === "urgent_care").length} urgent care, ${outClinics.filter((c) => c.category === "vet").length} vet; CityMD ${cityMdCount})`);
+  console.log(`\nPublished: ${outClinics.length} clinics incl. ${epicRows.length} kept Epic On My Way rows (${outClinics.filter((c) => c.category === "urgent_care").length} urgent care, ${outClinics.filter((c) => c.category === "vet").length} vet; CityMD ${cityMdCount})`);
   console.log(`Active groups to scrape: ${active.length}`);
   console.log("Urgent care by state:", [...byState.entries()].sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} ${n}`).join(", "));
   console.log("Dropped:", drop);

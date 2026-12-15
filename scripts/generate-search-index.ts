@@ -16,8 +16,8 @@ const clinics = getAllClinics().map((c) => ({
   la: Math.round(c.lat * 1e5) / 1e5,
   lo: Math.round(c.lng * 1e5) / 1e5,
   k: c.category === "vet" ? "v" : "u",
-  m: c.metric === "citymd_walkin" ? "c" : "w",
-  ...(hasWait(c) ? { w: [c.wait_low, c.wait_high] } : { x: c.fresh ? c.status : "nodata" }),
+  m: c.source === "citymd" ? "c" : c.source === "epic" ? "e" : "w",
+  ...(hasWait(c) ? { w: [c.wait_low, c.wait_high], ...(c.wait_text ? { t: c.wait_text } : {}) } : { x: c.fresh ? c.status : "nodata" }),
 }));
 const cities = getCities().map((c) => ({ n: c.name, st: c.state, p: `/urgent-care/${STATE_BY_CODE[c.state].slug}/${c.slug}/`, k: c.count }));
 const out = path.join(process.cwd(), "public", "search-index.json");

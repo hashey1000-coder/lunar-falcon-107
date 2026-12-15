@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Where do the wait times come from?",
     answer:
-      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD publishes a walk-in wait on its own website. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
+      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD publishes a walk-in wait on its own website, and many hospital systems show their urgent care waits on their Epic MyChart \"On My Way\" page. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
   },
   {
     question: "Will I be seen in the time shown?",
@@ -30,9 +30,9 @@ export const FAQ_ITEMS: FAQItem[] = [
       "Urgent care is for problems that need care today but aren't life-threatening, like a sore throat, a sprain or a cut that needs stitches. Chest pain, trouble breathing, stroke symptoms, severe bleeding or a serious injury need an emergency room. If it could be an emergency, call 911.",
   },
   {
-    question: "Why are CityMD waits shown separately?",
+    question: "Why are CityMD and MyChart On My Way waits shown separately?",
     answer:
-      "CityMD publishes a single number of minutes for walk-ins, while ClockwiseMD clinics publish an estimated range. They're different measures, so we never rank them against each other.",
+      "CityMD publishes a single number of minutes for walk-ins, ClockwiseMD clinics publish an estimated range, and health systems using MyChart On My Way word their figure their own way (for example \"20 minutes or less\"). They're different measures, so we never rank them against each other and we show each one as published.",
   },
   {
     question: "How often is the data updated?",
@@ -52,6 +52,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Is this an official site?",
     answer:
-      "No. UrgentWaits is an independent site. We aren't affiliated with any clinic, with Experity/ClockwiseMD or with CityMD, and nothing here is medical advice.",
+      "No. UrgentWaits is an independent site. We aren't affiliated with any clinic, with Experity/ClockwiseMD, CityMD or Epic (MyChart), and nothing here is medical advice.",
   },
 ];

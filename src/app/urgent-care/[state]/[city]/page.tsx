@@ -7,7 +7,7 @@ import { byCategory, byWait, getCities, getCity, getClinicsInCity, hasWait, near
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime, waitText } from "@/lib/utils";
-import { METRICS, type MetricType } from "@/lib/metrics";
+import { METRICS, METRIC_ORDER, type MetricType } from "@/lib/metrics";
 
 export function generateStaticParams() {
   return getCities().map((c) => ({ state: STATE_BY_CODE[c.state].slug, city: c.slug }));
@@ -45,7 +45,7 @@ export default async function CityPage({ params }: { params: Params }) {
   );
   const posting = clinics.filter(hasWait);
   // Best per metric: different measures are never ranked against each other.
-  const bests = (["clockwise_range", "citymd_walkin"] as MetricType[])
+  const bests = METRIC_ORDER
     .map((m) => posting.filter((x) => x.metric === m).sort(byWait)[0])
     .filter(Boolean);
   const latest = clinics.reduce<string | null>((m, x) => (x.scraped_at && (!m || x.scraped_at > m) ? x.scraped_at : m), null);
@@ -76,7 +76,7 @@ export default async function CityPage({ params }: { params: Params }) {
                 <span key={b.metric}>
                   {i === 0 ? "; the shortest was " : "; the shortest "}
                   {i > 0 && <>{METRICS[b.metric as MetricType].phrase} was </>}
-                  <strong className="text-ink">{waitText(b.metric, b.wait_low, b.wait_high)}</strong> at{" "}
+                  <strong className="text-ink">{waitText(b.metric, b.wait_low, b.wait_high, b.wait_text)}</strong> at{" "}
                   <Link href={`/clinics/${b.slug}/`} className="link">
                     {b.name}
                   </Link>

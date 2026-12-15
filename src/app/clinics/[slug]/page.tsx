@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { pageAlternates, SITE_URL } from "@/lib/site";
 import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
-import { metricLong, METRICS, type MetricType } from "@/lib/metrics";
+import { metricForSource, metricLong, METRICS, type MetricType } from "@/lib/metrics";
 import { CATEGORY_LABEL } from "@/lib/categories";
 import { formatUsTime, hostOf, waitText, telHref } from "@/lib/utils";
 import { WaitValue, statusText } from "@/components/WaitValue";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const c = getClinicBySlug(slug);
   if (!c) return { title: "Clinic not found" };
   const vet = c.category === "vet";
-  const now = hasWait(c) ? ` Latest: ${waitText(c.metric, c.wait_low, c.wait_high)}.` : "";
+  const now = hasWait(c) ? ` Latest: ${waitText(c.metric, c.wait_low, c.wait_high, c.wait_text)}.` : "";
   return {
     title: `${c.name} wait time (${c.city}, ${c.state})`,
     description: `Live ${vet ? "emergency vet" : "urgent care"} wait estimate for ${c.name} in ${c.city}, ${c.state}, updated every 30 minutes, with hours, address, phone and online check-in.${now}`,
@@ -39,7 +39,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
   if (!c) notFound();
   const state = STATE_BY_CODE[c.state];
   const vet = c.category === "vet";
-  const metric = (c.metric ?? (c.source === "citymd" ? "citymd_walkin" : "clockwise_range")) as MetricType;
+  const metric = (c.metric ?? metricForSource(c.source)) as MetricType;
   const readings24 = getClinicReadings(c.id, 24);
   const readings7d = getClinicReadings(c.id, 168);
   const hourly = getHourly(c.id);
@@ -49,6 +49,12 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
   const live = hasWait(c);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([c.name, c.address, c.city, c.state, c.zip].filter(Boolean).join(", "))}`;
   const isClockwise = c.source === "clockwise";
+  const isEpic = c.source === "epic";
+  const sourceLabel = isClockwise
+    ? "ClockwiseMD check-in listing"
+    : isEpic
+      ? `${c.brand_name ?? "health system"}'s MyChart On My Way listing`
+      : "CityMD location listing";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,7 +126,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
           <div className="flex flex-col gap-2 md:w-60">
             {c.checkin_url && (
               <a href={c.checkin_url} rel="noopener nofollow" className="rounded-full bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brand-dark">
-                {isClockwise ? "Check in online" : "Visit CityMD's page"}
+                {isClockwise ? "Check in online" : isEpic ? "Open On My Way (MyChart)" : "Visit CityMD's page"}
               </a>
             )}
             {c.phone && (
@@ -150,7 +156,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
           </div>
           <div>
             <dt className="text-ink/55">Source</dt>
-            <dd className="font-semibold">{METRICS[metric].source}</dd>
+            <dd className="font-semibold">{isEpic && c.brand_name ? `${c.brand_name} MyChart On My Way (Epic)` : METRICS[metric].source}</dd>
           </div>
         </dl>
         <p className="mt-5 text-xs text-ink/55">
@@ -221,7 +227,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
             )}
             {c.checkin_url && (
               <div>
-                <dt className="text-ink/55">{isClockwise ? "Online check-in" : "Clinic page"}</dt>
+                <dt className="text-ink/55">{isClockwise ? "Online check-in" : isEpic ? "MyChart On My Way" : "Clinic page"}</dt>
                 <dd>
                   <a href={c.checkin_url} rel="noopener nofollow" className="link">
                     {hostOf(c.checkin_url)}
@@ -230,7 +236,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
               </div>
             )}
             <p className="text-xs text-ink/55">
-              Details as published in the clinic&apos;s {isClockwise ? "ClockwiseMD check-in listing" : "CityMD location listing"}. Call ahead to
+              Details as published in the clinic&apos;s {sourceLabel}. Call ahead to
               confirm hours and services.
             </p>
           </dl>

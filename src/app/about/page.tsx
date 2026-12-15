@@ -16,7 +16,7 @@ export default function AboutPage() {
       <h2>Who runs this site</h2>
       <p>
         {SITE_NAME} is an independent, automated project. It isn&apos;t affiliated with any clinic or health system, with
-        Experity (the maker of ClockwiseMD) or with CityMD. No clinicians review the content, and nothing here is medical
+        Experity (the maker of ClockwiseMD), CityMD or Epic (the maker of MyChart). No clinicians review the content, and nothing here is medical
         advice.
       </p>
       <h2>What we don&apos;t do</h2>

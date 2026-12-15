@@ -10,6 +10,7 @@
     "lint": "eslint",
     "scrape": "tsx scripts/scrape.ts",
     "build-clinics": "tsx scripts/build-clinic-list.ts",
+    "build-epic-clinics": "tsx scripts/build-epic-list.ts",
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {

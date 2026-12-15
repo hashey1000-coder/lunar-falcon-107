@@ -24,7 +24,7 @@ export interface Clinic {
   tz: string;
   checkin_url: string | null;
   website: string | null;
-  /** JSON: { mon: "8:00AM - 8:00PM", … } where the source publishes a week (CityMD). */
+  /** JSON: { monday: "8:00AM - 8:00PM", … } where the source publishes a week (CityMD). */
   weekly_hours: string | null;
 }
 
@@ -37,6 +37,7 @@ export interface ClinicWithWait extends Clinic {
   wait_high: number | null;
   queue_length: number | null;
   hours_text: string | null;
+  wait_text: string | null;
   scraped_at: string | null;
   /** 1 when the latest reading is recent enough to show as current. */
   fresh: number;
@@ -51,6 +52,7 @@ export interface WaitReading {
   wait_high: number | null;
   queue_length: number | null;
   hours_text: string | null;
+  wait_text: string | null;
   scraped_at: string;
 }
 
@@ -64,7 +66,7 @@ export function getAllClinics(): ClinicWithWait[] {
   _all = getDb()
     .prepare(
       `SELECT c.*, b.name AS brand_name, b.slug AS brand_slug,
-              l.metric, l.status, l.wait_low, l.wait_high, l.queue_length, l.hours_text, l.scraped_at,
+              l.metric, l.status, l.wait_low, l.wait_high, l.queue_length, l.hours_text, l.wait_text, l.scraped_at,
               CASE WHEN l.scraped_at > datetime('now', '${FRESH_WINDOW}') THEN 1 ELSE 0 END AS fresh
        FROM clinics c
        LEFT JOIN brands b ON b.id = c.brand_id

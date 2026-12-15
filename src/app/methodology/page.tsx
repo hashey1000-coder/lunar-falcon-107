@@ -31,10 +31,20 @@ export default function MethodologyPage() {
         sites that also use the system are left out. We also list CityMD&apos;s urgent care locations in New York and New
         Jersey, which publish their own walk-in wait.
       </p>
+      <p>
+        We also list health-system urgent care and walk-in clinics whose hospital system shows waits on its public Epic
+        MyChart &ldquo;On My Way&rdquo; page. We checked the On My Way pages of a long list of US health systems and kept
+        those offering an urgent care or walk-in reason for visit. Within those, we keep clinics with a US address and map
+        coordinates whose wait MyChart was actually displaying when we built the directory, and we leave out emergency
+        departments, labs, imaging and virtual visits. A clinic that also appears in another source is listed once. The
+        systems are credited on the <Link href="/data-sources/">data sources</Link> page.
+      </p>
       <h2>How estimates are collected</h2>
       <p>
         About every 30 minutes a script requests each clinic group&apos;s public page in turn, no faster than one request per
-        second, plus CityMD&apos;s two public location and wait-time files. For each clinic it records the published wait,
+        second, plus CityMD&apos;s two public location and wait-time files, plus each health system&apos;s On My Way page
+        (one page load and one request per urgent care reason for visit, one at a time, no faster than one request per
+        second). For each clinic it records the published wait,
         the number of patients in line where available, today&apos;s hours as published, and whether the clinic is open,
         closed or not posting a wait. Pages on this site are then rebuilt.
       </p>
@@ -47,8 +57,10 @@ export default function MethodologyPage() {
         ))}
       </ul>
       <p>
-        We show ranges as published. For sorting only, we use the middle of a range. Clinics with different kinds of figures
-        are always listed in separate tables.
+        We show ranges as published. On My Way figures are shown in the health system&apos;s own words: &ldquo;20 minutes or
+        less&rdquo; is shown as that, not as &ldquo;20 min&rdquo;. For sorting only, we use the middle of a range (for
+        &ldquo;20 minutes or less&rdquo;, the middle of 0 to 20). Clinics with different kinds of figures are always listed in
+        separate tables, and &ldquo;shortest wait&rdquo; is worked out separately for each kind.
       </p>
       <h2>Checks</h2>
       <ul>

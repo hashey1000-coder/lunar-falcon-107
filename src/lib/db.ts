@@ -100,4 +100,10 @@ function initSchema(db: Database.Database) {
     CREATE INDEX IF NOT EXISTS idx_readings_clinic_time ON wait_readings(clinic_id, scraped_at);
     CREATE INDEX IF NOT EXISTS idx_readings_time ON wait_readings(scraped_at);
   `);
+  // wait_text: the wait exactly as the source words it (Epic On My Way:
+  // "20 minutes or less", "55min - 1h 25min"). Added after launch.
+  for (const t of ["wait_readings", "latest"]) {
+    const cols = db.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[];
+    if (!cols.some((c) => c.name === "wait_text")) db.exec(`ALTER TABLE ${t} ADD COLUMN wait_text TEXT`);
+  }
 }

@@ -32,7 +32,7 @@ export function ClinicHistory({ readings, tz, showQueue }: { readings: WaitReadi
               <tr key={r.id}>
                 <td className="py-2 text-ink/70">{clock(r.scraped_at, tz)}</td>
                 <td className="py-2 pl-3 text-right font-medium tabular-nums">
-                  {r.status === "open" ? waitText(r.metric, r.wait_low, r.wait_high) : <span className="text-ink/45 font-normal">{STATUS[r.status] ?? "—"}</span>}
+                  {r.status === "open" ? waitText(r.metric, r.wait_low, r.wait_high, r.wait_text) : <span className="text-ink/45 font-normal">{STATUS[r.status] ?? "—"}</span>}
                 </td>
                 {showQueue && <td className="py-2 pl-3 text-right text-ink/70 tabular-nums">{r.status === "open" ? (r.queue_length ?? "—") : "—"}</td>}
               </tr>

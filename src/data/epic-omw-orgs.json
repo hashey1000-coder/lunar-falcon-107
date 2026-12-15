@@ -1,0 +1,808 @@
+{
+ "generated": "2026-12-15",
+ "about": "Epic MyChart On My Way organisations checked for urgent care waits. orgs = scraped (urgent-care reasons only; EDs recorded in edRfvs, never published). departments/withWait are counts at discovery time (withWait = MyChart displaying a wait). Reason-for-visit Ids are per-session, so reasons are matched by CategoryValue.",
+ "orgs": [
+  {
+   "key": "ahn",
+   "name": "Allegheny Health Network",
+   "base": "https://mychart.ahn.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "8",
+     "title": "Urgent Care ( Pittsburgh Region )",
+     "departments": 11,
+     "withWait": 9
+    },
+    {
+     "categoryValue": "11",
+     "title": "Urgent Care ( Erie Region )",
+     "departments": 2,
+     "withWait": 2
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "9",
+     "title": "Emergency Department ( Pittsburgh Region )",
+     "departments": 12,
+     "withWait": 12
+    },
+    {
+     "categoryValue": "12",
+     "title": "Emergency Department ( Erie Region )",
+     "departments": 2,
+     "withWait": 2
+    }
+   ]
+  },
+  {
+   "key": "allina",
+   "name": "Allina Health",
+   "base": "https://mychart.allinahealth.org/mychart",
+   "displayGroupIds": "735000,60002,128000,129000,134000,604001,604019,74002,76004,71008,71002,72000,74001,75000,76000,608000,287001,287011,654000,756000,65032,89323,327000,332000,334000,333000,343000,499000,498000,535000,580000,578001,578002,605000",
+   "urgentRfvs": [
+    {
+     "categoryValue": "55",
+     "title": "Urgent Care",
+     "departments": 16,
+     "withWait": 14
+    }
+   ],
+   "edRfvs": [],
+   "note": "Display groups copied from the \"Compare all urgent care wait times\" link on allinahealth.org."
+  },
+  {
+   "key": "atrium",
+   "name": "Atrium Health",
+   "base": "https://my.atriumhealth.org/MyAtriumHealth",
+   "urgentRfvs": [
+    {
+     "categoryValue": "1",
+     "title": "New Problem/Sick Visit",
+     "departments": 4,
+     "withWait": 1,
+     "requireUrgentName": true
+    }
+   ],
+   "edRfvs": [],
+   "note": "Generic \"New Problem/Sick Visit\" reason that mixes EDs and urgent cares: only departments named urgent/walk-in care are kept."
+  },
+  {
+   "key": "bsmh",
+   "name": "Bon Secours Mercy Health",
+   "base": "https://mychart.bonsecours.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "2101460003",
+     "title": "Urgent Care",
+     "departments": 31,
+     "withWait": 31
+    },
+    {
+     "categoryValue": "9",
+     "title": "Walk In ",
+     "departments": 18,
+     "withWait": 2
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "8",
+     "title": "Emergency Department Visit",
+     "departments": 56,
+     "withWait": 0
+    }
+   ],
+   "note": "Same instance as mychart.rsfh.com (Roper St. Francis link). Clinics are Mercy Health (OH/KY) and Bon Secours."
+  },
+  {
+   "key": "corewell",
+   "name": "Corewell Health",
+   "base": "https://mychart.corewellhealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "86",
+     "title": "Urgent Care & Walk-In Clinics",
+     "departments": 5,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": [],
+   "note": "Same instance as mychart.spectrumhealth.org. \"Lab Walk-In\" reason left out."
+  },
+  {
+   "key": "gundersen",
+   "name": "Gundersen Health System",
+   "base": "https://mychart.gundersenhealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "57",
+     "title": "Urgent Visit",
+     "departments": 10,
+     "withWait": 5
+    }
+   ],
+   "edRfvs": [],
+   "note": "Emplify Health. The urgent reason also lists EDs (IsEDDep); those are dropped."
+  },
+  {
+   "key": "hph",
+   "name": "Hawaii Pacific Health",
+   "base": "https://mychart.hawaiipacifichealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "551783",
+     "title": "Find Urgent Care",
+     "departments": 4,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "nghs",
+   "name": "Northeast Georgia Health System",
+   "base": "https://mychart.nghs.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "26",
+     "title": "Urgent Care Visit",
+     "departments": 14,
+     "withWait": 14
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "norton",
+   "name": "Norton Healthcare",
+   "base": "https://mychart.nortonhealthcare.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "600",
+     "title": "Norton Immediate Care ",
+     "departments": 18,
+     "withWait": 18
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "parkview",
+   "name": "Parkview Health",
+   "base": "https://mychart.parkview.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "12",
+     "title": "Walk-In Clinic",
+     "departments": 15,
+     "withWait": 12
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "41",
+     "title": "Emergency Care",
+     "departments": 15,
+     "withWait": 15
+    }
+   ]
+  },
+  {
+   "key": "pennstate",
+   "name": "Penn State Health",
+   "base": "https://mychart.pennstatehealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent care",
+     "departments": 5,
+     "withWait": 5
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "13",
+     "title": "Emergency",
+     "departments": 6,
+     "withWait": 6
+    }
+   ]
+  },
+  {
+   "key": "promedica",
+   "name": "ProMedica",
+   "base": "https://mychart.promedica.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "27",
+     "title": "Find Urgent Care",
+     "departments": 4,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "renown",
+   "name": "Renown Health",
+   "base": "https://mychart.renown.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "22109903",
+     "title": "Urgent Care In-Person Visit",
+     "departments": 16,
+     "withWait": 16
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "rush",
+   "name": "Rush",
+   "base": "https://mychart.rush.edu/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "235",
+     "title": "New Patient Urgent Care Visit",
+     "departments": 8,
+     "withWait": 8
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "saintfrancis",
+   "name": "Saint Francis Health System",
+   "base": "https://mychart.saintfrancis.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "8",
+     "title": "Warren Clinic Urgent Care Visit",
+     "departments": 16,
+     "withWait": 15
+    },
+    {
+     "categoryValue": "50",
+     "title": "Urgent Care Visit - Stillwater Medical",
+     "departments": 3,
+     "withWait": 1
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "36",
+     "title": "Emergency Room Visit",
+     "departments": 11,
+     "withWait": 0
+    }
+   ],
+   "note": "\"Orthopedic Urgent Care Visit\" left out."
+  },
+  {
+   "key": "sanford",
+   "name": "Sanford Health",
+   "base": "https://www.mysanfordchart.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "98",
+     "title": "Acute/Urgent Care Visit",
+     "departments": 21,
+     "withWait": 18
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "sentara",
+   "name": "Sentara Health",
+   "base": "https://mychart.sentara.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "72",
+     "title": "Urgent Care",
+     "departments": 19,
+     "withWait": 19
+    },
+    {
+     "categoryValue": "73",
+     "title": "Walk-In Clinic",
+     "departments": 10,
+     "withWait": 9
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "63",
+     "title": "Emergency Care",
+     "departments": 17,
+     "withWait": 17
+    }
+   ],
+   "note": "\"Same Day Video Visit\" (virtual) left out."
+  },
+  {
+   "key": "summa",
+   "name": "Summa Health",
+   "base": "https://mychart.summahealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "117",
+     "title": "Urgent Care Walk-In",
+     "departments": 4,
+     "withWait": 4
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "kuhealth",
+   "name": "The University of Kansas Health System",
+   "base": "https://mychart.kansashealthsystem.com/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "55",
+     "title": "Urgent care and convenient care",
+     "departments": 10,
+     "withWait": 1
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "54",
+     "title": "Emergency care",
+     "departments": 2,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "key": "uchealth",
+   "name": "UCHealth",
+   "base": "https://mychart.uchealth.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "2109000552",
+     "title": "Find urgent care",
+     "departments": 25,
+     "withWait": 19
+    }
+   ],
+   "edRfvs": [],
+   "note": "Colorado."
+  },
+  {
+   "key": "unc",
+   "name": "UNC Health",
+   "base": "https://www.myuncchart.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "30",
+     "title": "Urgent",
+     "departments": 42,
+     "withWait": 19
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "urmc",
+   "name": "UR Medicine",
+   "base": "https://mychart.urmc.rochester.edu/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "104",
+     "title": "Urgent Visit",
+     "departments": 15,
+     "withWait": 15
+    }
+   ],
+   "edRfvs": []
+  },
+  {
+   "key": "umhsparrow",
+   "name": "University of Michigan Health-Sparrow",
+   "base": "https://mychart.sparrow.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "18",
+     "title": "General Visit (Urgent/Walk-In Care)",
+     "departments": 7,
+     "withWait": 7
+    }
+   ],
+   "edRfvs": [
+    {
+     "categoryValue": "15",
+     "title": "Emergency Services",
+     "departments": 6,
+     "withWait": 6
+    }
+   ]
+  },
+  {
+   "key": "uofuhealth",
+   "name": "University of Utah Health",
+   "base": "https://mychart.med.utah.edu/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "110",
+     "title": "Urgent Office Visit",
+     "departments": 8,
+     "withWait": 8
+    }
+   ],
+   "edRfvs": []
+  }
+ ],
+ "noTimeWait": [
+  {
+   "name": "Methodist Le Bonheur Healthcare",
+   "base": "https://mychart.methodisthealth.org/mychart",
+   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 4,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "Akron Children's",
+   "base": "https://mychart.akronchildrens.org/mychart",
+   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "50",
+     "title": "Urgent Care",
+     "departments": 5,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "Mount Sinai",
+   "base": "https://mychart.mountsinai.org/mychart",
+   "reason": "1 clinic shows \"N patients currently waiting\", others nothing",
+   "urgentRfvs": [
+    {
+     "categoryValue": "16",
+     "title": "Urgent Care Visit",
+     "departments": 3,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "Trinity Health",
+   "base": "https://mychart.trinity-health.org/mychart",
+   "reason": "Urgent Visit: 44 non-ED departments with waits computed but CanShowWaitInfo off (68 EDs in the same list)",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 44,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "CoxHealth",
+   "base": "https://mychart.coxhealth.com/mychart",
+   "reason": "urgent cares show \"N patients currently waiting\" (WaitTimeFormat 3) or nothing",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Care Visit",
+     "departments": 10,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "University Health (San Antonio)",
+   "base": "https://mychart.universityhealth.com/mychart",
+   "reason": "ExpressMed clinics show \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "166",
+     "title": "Find Care Now",
+     "departments": 6,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "CHRISTUS Health",
+   "base": "https://mychart.christushealth.org/mychart",
+   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "41",
+     "title": "Find Urgent Care",
+     "departments": 12,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "MaineHealth",
+   "base": "https://mychart.mainehealth.org/mychart",
+   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "urgentRfvs": [
+    {
+     "categoryValue": "1404002",
+     "title": "Find Walk In Care",
+     "departments": 8,
+     "withWait": 0
+    },
+    {
+     "categoryValue": "11014090",
+     "title": "Find Urgent Care",
+     "departments": 1,
+     "withWait": 0
+    }
+   ]
+  }
+ ],
+ "noPublicWait": [
+  {
+   "name": "El Camino Health",
+   "base": "https://mycare.elcaminohealth.org/mychart",
+   "reason": "Urgent Care reason, 4 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Carilion Clinic",
+   "base": "https://mychart.carilionclinic.org/mychart",
+   "reason": "Urgent Care Visit, 7 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Children's Hospital Colorado",
+   "base": "https://mychart.childrenscolorado.org/mychart",
+   "reason": "Urgent Care Visit lists 2 EDs only, waits off"
+  },
+  {
+   "name": "Children's Mercy Kansas City",
+   "base": "https://mychart.childrensmercy.org/mychart",
+   "reason": "Urgent Care + Express Care, 5 departments, waits off"
+  },
+  {
+   "name": "Children's Minnesota",
+   "base": "https://mychart.childrensmn.org/mychart",
+   "reason": "Walk In, 8 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Confluence Health",
+   "base": "https://mychart.confluencehealth.org/mychart",
+   "reason": "Find Care Now, 4 departments, waits off"
+  },
+  {
+   "name": "Cook Children's",
+   "base": "https://mychart.cookchildrens.org/mychart",
+   "reason": "Urgent Care, 7 departments, waits off"
+  },
+  {
+   "name": "FMOL Health",
+   "base": "https://mychart.fmolhs.org/mychart",
+   "reason": "Urgent Visit/Walk In, 49 departments (17 EDs), waits off"
+  },
+  {
+   "name": "Hackensack Meridian Health",
+   "base": "https://mychart.hmhn.org/mychart",
+   "reason": "Urgent Care, 41 departments, waits off"
+  },
+  {
+   "name": "HonorHealth",
+   "base": "https://mychart.honorhealth.com/mychart",
+   "reason": "Urgent Care Visit, 22 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Houston Methodist",
+   "base": "https://mychart.houstonmethodist.org/mychart",
+   "reason": "Same Day Clinics, 13 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Jefferson Health",
+   "base": "https://mychart.jefferson.edu/mychart",
+   "reason": "Urgent Visit, 5 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "MetroHealth",
+   "base": "https://mychart.metrohealth.org/mychart",
+   "reason": "Express Care + walk-in clinics, 8 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Salem Health",
+   "base": "https://mychart.salemhealth.org/mychart",
+   "reason": "1 urgent care, CanShowWaitInfo off"
+  },
+  {
+   "name": "Tampa General",
+   "base": "https://mychart.tgh.org/mychart",
+   "reason": "\"I have an Urgent Issue\", 22 departments, waits off"
+  },
+  {
+   "name": "UC San Diego Health",
+   "base": "https://mychart.ucsd.edu/ucsd",
+   "reason": "Urgent/Express Care, 8 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "UK HealthCare",
+   "base": "https://mychart.uky.edu/mychart",
+   "reason": "Urgent Visit, 12 departments, waits off"
+  },
+  {
+   "name": "Wellstar",
+   "base": "https://mychart.wellstar.org/mychart",
+   "reason": "Urgent Care Visit, 29 departments, CanShowWaitInfo off (EDs: 10)"
+  },
+  {
+   "name": "Mass General Brigham",
+   "base": "https://patientgateway.massgeneralbrigham.org/MyChart-prd",
+   "reason": "Urgent Care Injury/Illness, 27 departments, CanShowWaitInfo off"
+  },
+  {
+   "name": "Texas Health Resources",
+   "base": "https://mychart.texashealth.org/mychart",
+   "reason": "\"Illness or Injury\": 30 Texas Health Breeze Urgent Cares, waits off"
+  },
+  {
+   "name": "Stormont Vail Health",
+   "base": "https://mychart.stormontvail.org/mychart",
+   "reason": "\"Office Visit\": 4 Express Care clinics, waits off"
+  },
+  {
+   "name": "Prisma Health",
+   "base": "https://mychart.prismahealth.org/mychart",
+   "reason": "\"Sick Visit\": 1 CareToday clinic, waits off"
+  },
+  {
+   "name": "Duke Health",
+   "base": "https://www.dukemychart.org/Home",
+   "reason": "Duke Urgent Care reason, waits off"
+  },
+  {
+   "name": "Baptist Health (KY/IN)",
+   "base": "https://mychart.baptisthealth.com/MyChart",
+   "reason": "Urgent Visit, 23 departments; CanShowWaitInfo on but WaitTimeFormat 0 and no display string, so MyChart shows no wait"
+  },
+  {
+   "name": "Asante",
+   "base": "https://mychart.asante.org/MyChart-AHS",
+   "reason": "Only a \"Lab Walk In\" reason"
+  },
+  {
+   "name": "Cincinnati Children's",
+   "base": "https://mychart.cincinnatichildrens.org/mychart",
+   "reason": "Lab/X-ray reasons only"
+  },
+  {
+   "name": "Henry Ford Health (hfhs.org)",
+   "base": "https://mychart.hfhs.org/mychart",
+   "reason": "Lab Visit only"
+  },
+  {
+   "name": "Atlantic Health",
+   "base": "https://mychart.atlantichealth.org/mychart",
+   "reason": "Office visit reasons only (not probed further)"
+  },
+  {
+   "name": "Fairview / M Health Fairview",
+   "base": "https://mychart.fairview.org/mychart",
+   "reason": "Symptom-based reasons only (not probed further)"
+  },
+  {
+   "name": "Inova",
+   "base": "https://mychart.inova.org/mychart",
+   "reason": "On Demand Video Visits only"
+  }
+ ],
+ "edOnly": [
+  {
+   "name": "Henry Ford Health",
+   "base": "https://mychart.hf.org/MyChart",
+   "edRfvs": [
+    {
+     "categoryValue": "160",
+     "title": "Emergent Visit",
+     "departments": 4,
+     "withWait": 4
+    }
+   ]
+  },
+  {
+   "name": "OhioHealth",
+   "base": "https://mychart.ohiohealth.com/mychart",
+   "edRfvs": [
+    {
+     "categoryValue": "20",
+     "title": "Emergency Department",
+     "departments": 24,
+     "withWait": 0
+    }
+   ]
+  },
+  {
+   "name": "Orlando Health",
+   "base": "https://mychart.orlandohealth.com/mychart",
+   "edRfvs": [
+    {
+     "categoryValue": "42",
+     "title": "Emergency Visit",
+     "departments": 4,
+     "withWait": 4
+    }
+   ]
+  },
+  {
+   "name": "TriHealth",
+   "base": "https://mychart.trihealth.com/mychart",
+   "edRfvs": [
+    {
+     "categoryValue": "24",
+     "title": "EMERGENCY DEPARTMENT VISIT",
+     "departments": 6,
+     "withWait": 6
+    }
+   ]
+  },
+  {
+   "name": "UAB Medicine",
+   "base": "https://mychart.uabmedicine.org/mychart",
+   "edRfvs": [
+    {
+     "categoryValue": "13",
+     "title": "Emergency",
+     "departments": 7,
+     "withWait": 7
+    }
+   ]
+  },
+  {
+   "name": "Arkansas Children's",
+   "base": "https://mychart.archildrens.org/mychart",
+   "edRfvs": [
+    {
+     "categoryValue": "115",
+     "title": "Emergency Visit",
+     "departments": 2,
+     "withWait": 2
+    }
+   ]
+  },
+  {
+   "name": "Greater Baltimore Medical Center",
+   "base": "https://haiku.gbmc.org/MyChart",
+   "edRfvs": [
+    {
+     "title": "ER Visit",
+     "departments": 2
+    }
+   ]
+  }
+ ],
+ "blocked": [
+  {
+   "name": "St. Luke's University Health Network",
+   "base": "https://mychart.slhn.org/mychart",
+   "reason": "HTTP 403 on the On My Way page; not retried"
+  },
+  {
+   "name": "University of Maryland Medical System",
+   "base": "https://mychart.umms.org/mychart",
+   "reason": "HTTP 403 on the On My Way page; not retried"
+  },
+  {
+   "name": "John Muir Health",
+   "base": "https://mychart.johnmuirhealth.com/mychart",
+   "reason": "HTTP 403 on the On My Way page; not retried"
+  },
+  {
+   "name": "Novant Health",
+   "base": "https://novanthealth.org/MyChart",
+   "reason": "HTTP 403 on the On My Way page; not retried"
+  }
+ ]
+}
