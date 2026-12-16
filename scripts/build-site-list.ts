@@ -367,12 +367,29 @@ async function main() {
     return { source: label, rows, ok: true, note };
   }
 
+  /** A page that comes back truncated (seen once on Exer: 31 of 67) must not
+   *  unlist half a chain: if a source now yields under half its previous rows,
+   *  keep the previous rows and say so. */
+  const guardShrink = async (p: Promise<Result>, pred: (c: Row) => boolean): Promise<Result> => {
+    const r = await p;
+    const prevRows = keepPrev(pred);
+    if (r.ok && prevRows.length >= 6 && r.rows.length < prevRows.length / 2) {
+      return { ...r, rows: prevRows, ok: false, note: [...r.note, `only ${r.rows.length} rows read (had ${prevRows.length}): keeping the previous rows`] };
+    }
+    return r;
+  };
   const results = await Promise.all([
     chains(),
-    pmp(),
-    exer(),
-    site("osu", "Ohio State Wexner Medical Center", "Ohio State Wexner Medical Center", fetchOsuLocations, (l) => l.name),
-    site("nationwide", "Nationwide Children's Hospital", "Nationwide Children's Hospital", fetchNchLocations, (l) => nchName(l.name)),
+    guardShrink(pmp(), (c) => c.source === "pmp"),
+    guardShrink(exer(), (c) => c.source === "exer"),
+    guardShrink(
+      site("osu", "Ohio State Wexner Medical Center", "Ohio State Wexner Medical Center", fetchOsuLocations, (l) => l.name),
+      (c) => c.source === "osu",
+    ),
+    guardShrink(
+      site("nationwide", "Nationwide Children's Hospital", "Nationwide Children's Hospital", fetchNchLocations, (l) => nchName(l.name)),
+      (c) => c.source === "nationwide",
+    ),
   ]);
 
   // Previously listed rows a source no longer lists: dropped, but named.
@@ -386,7 +403,10 @@ async function main() {
   else c.slug = "";
   for (const c of mine.filter((x) => !x.slug).sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name))) {
     const n = slugify(c.name);
-    const base = n.includes(c.citySlug) ? `${n}-${c.state.toLowerCase()}` : `${n}-${c.citySlug}-${c.state.toLowerCase()}`;
+    const st = c.state.toLowerCase();
+    // "Fast Pace Health – Columbia, TN" already ends in the city and state;
+    // "Fast Pace Health – Jackson North, TN" ends in the state alone.
+    const base = n.endsWith(`-${c.citySlug}-${st}`) ? n : n.endsWith(`-${st}`) ? n : n.includes(c.citySlug) ? `${n}-${st}` : `${n}-${c.citySlug}-${st}`;
     let s = base;
     for (let i = 2; used.has(s); i++) s = `${base}-${i}`;
     used.add(s);

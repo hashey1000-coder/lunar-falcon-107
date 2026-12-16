@@ -173,10 +173,9 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
         </dl>
         <p className="mt-5 text-xs text-ink/55">
           {isCount
-            ? "A head count published by the clinic, not a wait time: visits take different lengths of time, and patients with appointments or more serious symptoms may be seen first. "
-            : ""}
-          An estimate published by the clinic, not a promise. Clinics can see patients out of order (for example people with
-          appointments or more serious symptoms), and the wait can change quickly. We update this page about every 30 minutes.
+            ? "A head count published by the clinic, not a wait time: visits take different lengths of time, and patients with appointments or more serious symptoms may be seen first. The line can change quickly. "
+            : "An estimate published by the clinic, not a promise. Clinics can see patients out of order (for example people with appointments or more serious symptoms), and the wait can change quickly. "}
+          We update this page about every 30 minutes.
         </p>
       </section>
 

@@ -67,10 +67,13 @@ export default async function CityPage({ params }: { params: Params }) {
         </h1>
         <p className="mt-3 text-ink/70 max-w-3xl">
           {clinics.length === 1 ? "One urgent care clinic" : `${clinics.length} urgent care clinics`} in {c.name} publish
-          {clinics.length === 1 ? "es" : ""} a live wait estimate through {clinics.length === 1 ? "its" : "their"} check-in
-          system. When we last checked ({formatUsTime(latest, tz)}),{" "}
+          {clinics.length === 1 ? "es" : ""} a live wait estimate (or how many patients are in line) through{" "}
+          {clinics.length === 1 ? "its" : "their"} check-in system or website. When we last checked ({formatUsTime(latest, tz)}),{" "}
           {posting.length === 0 ? (
-            <>none {clinics.length === 1 ? "was" : "were"} posting a wait (they may be closed).</>
+            <>
+              none {clinics.length === 1 ? "was" : "were"} posting a{" "}
+              {clinics.every((x) => isCountMetric(clinicMetric(x))) ? "patient count" : "wait"} (they may be closed).
+            </>
           ) : (
             <>
               {posting.length} {posting.length === 1 ? "was" : "were"} posting{" "}
@@ -122,10 +125,10 @@ export default async function CityPage({ params }: { params: Params }) {
         <h2 className="text-xl font-bold text-ink">About these wait times</h2>
         <p>
           Each figure comes from the clinic&apos;s own online check-in system or its own website and is refreshed on this
-          page about every 30 minutes. Where a clinic publishes how many patients are in line rather than a time, that
-          head count is listed separately and isn&apos;t a wait estimate. It is the clinic&apos;s guess for someone checking in now, not a guaranteed time: patients with
-          appointments or more serious symptoms can be seen first. Checking in online, where the clinic offers it, usually
-          holds your place in line.
+          page about every 30 minutes. A wait is the clinic&apos;s guess for someone checking in now, not a guaranteed time:
+          patients with appointments or more serious symptoms can be seen first. Where a clinic publishes how many patients
+          are in line rather than a time, that head count is listed separately and isn&apos;t a wait estimate. Checking in
+          online, where the clinic offers it, usually holds your place in line.
         </p>
         <p>
           <Link href="/guides/urgent-care-vs-emergency-room/" className="link">

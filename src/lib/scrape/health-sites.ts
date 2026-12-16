@@ -67,12 +67,19 @@ export interface PostedState {
  *   "2 hrs 20 mins – 2 hrs 40 mins"   → 140–160
  *   "More than 90 minutes"            → 90–90
  *   "Less than 15 minutes"            → 0–15
+ *   "Average Wait Time: 01:28-01:38"  → 88–98 (Nationwide Children's, h:mm)
  *   "Closed – Opens 9 a.m. today", "The location is currently closed. …" → closed
  */
 export function readPostedWait(raw: string | null | undefined): PostedState {
   const text = (raw ?? "").replace(/\s+/g, " ").replace(/\s*\*+\s*$/, "").trim();
   if (!text) return { status: "unavailable", low: null, high: null, text: null };
   if (/\bclosed\b|not (currently )?accepting|opens? (at|today|tomorrow)/i.test(text)) return { status: "closed", low: null, high: null, text: null };
+  const hm = text.match(/(\d{1,2}):(\d{2})(?:\s*[-–—]\s*(\d{1,2}):(\d{2}))?\s*$/);
+  if (hm) {
+    const a = Number(hm[1]) * 60 + Number(hm[2]);
+    const b = hm[3] ? Number(hm[3]) * 60 + Number(hm[4]) : a;
+    return { status: "open", low: Math.min(a, b), high: Math.max(a, b), text };
+  }
   const lt = text.match(/^(?:less than|under|fewer than|up to)\s+(.+)$/i) ?? text.match(/^(.+?)\s+or (?:less|fewer)$/i);
   if (lt) {
     const v = parseDuration(lt[1]);
@@ -169,10 +176,13 @@ export async function fetchNchLocations(): Promise<SiteLocation[]> {
 export function parseNchPage(html: string): SiteLocation[] {
   const out: SiteLocation[] = [];
   // Each card: <h4><a href="/locations/…">Name</a></h4> … address … maps link
-  // with @lat,lng … tel: … <h5>Urgent Care Wait Time</h5> <p …>text</p>
-  const re = /<h4>\s*<a href="(\/locations\/[^"]+)">([^<]+)<\/a>\s*<\/h4>([\s\S]*?)Urgent Care Wait Time<\/h5>\s*<p[^>]*>([\s\S]*?)<\/p>/g;
+  // with @lat,lng … tel: … <h5>Urgent Care Wait Time</h5> <p …>text</p>, and
+  // while open "<p>Average Wait Time*</p> <div …>01:28-01:38</div>".
+  const re = /<h4>\s*<a href="(\/locations\/[^"]+)">([^<]+)<\/a>\s*<\/h4>([\s\S]*?)Urgent Care Wait Time<\/h5>\s*<p[^>]*>([\s\S]*?)<\/p>\s*(?:<div[^>]*>([^<]*)<\/div>)?/g;
   for (const m of html.matchAll(re)) {
-    const [, path, rawName, body, waitHtml] = m;
+    const [, path, rawName, body, pHtml, figure] = m;
+    const label = stripTags(pHtml).replace(/\s*\*+\s*$/, "");
+    const waitHtml = figure?.trim() ? `${label}: ${figure.trim()}` : pHtml;
     const addrBlock = body.match(/<span class="show-for-sr"><\/span>([\s\S]*?)<a href="https:\/\/www\.google\.com\/maps\/place\/[^"]*@(-?\d+\.\d+),(-?\d+\.\d+)"/);
     const lines = (addrBlock?.[1] ?? "").split(/<br\s*\/?>/i).map((l) => stripTags(l)).filter(Boolean);
     const last = lines[lines.length - 1]?.match(/^(.*?),\s*([A-Z]{2})\s+(\d{5})/);

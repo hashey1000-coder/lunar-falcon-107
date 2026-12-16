@@ -140,6 +140,15 @@ async function main() {
   const drop: Record<string, number> = {};
   const bump = (k: string) => (drop[k] = (drop[k] ?? 0) + 1);
   const all: (DirectoryClinic & { hadWait: boolean })[] = [];
+  // Clinics already in the directory stay, even if they weren't posting a wait
+  // (or had wait display switched off) at crawl time: clinics toggle both
+  // during the day, and dropping them would make live pages vanish.
+  const prevDirPath = path.join(process.cwd(), "src/data/clinics-us.json");
+  const prevCw = new Set(
+    fs.existsSync(prevDirPath)
+      ? (JSON.parse(fs.readFileSync(prevDirPath, "utf8")) as DirectoryClinic[]).filter(builtHere).map((c) => c.id)
+      : [],
+  );
 
   for (const [hid, list] of occ) {
     const h = list[0].h;
@@ -169,7 +178,8 @@ async function main() {
     }
     const hadWait = list.some((o) => o.h["show_wait_time?"] && parseWaitRange(o.h.current_wait) !== null);
     const showsWait = list.some((o) => o.h["show_wait_time?"]);
-    if (!showsWait) {
+    if (!showsWait && prevCw.has(`cw-${hid}`)) bump("kept: listed before, wait display off at crawl time");
+    if (!showsWait && !prevCw.has(`cw-${hid}`)) {
       bump("wait display switched off");
       continue;
     }
@@ -237,14 +247,6 @@ async function main() {
     seen.set(k2, c);
   }
   let clinics = [...new Set(seen.values())];
-  // Clinics already in the directory stay, even if they weren't posting a wait
-  // at crawl time: dropping them would make live pages vanish on a rebuild.
-  const prevDirPath = path.join(process.cwd(), "src/data/clinics-us.json");
-  const prevCw = new Set(
-    fs.existsSync(prevDirPath)
-      ? (JSON.parse(fs.readFileSync(prevDirPath, "utf8")) as DirectoryClinic[]).filter(builtHere).map((c) => c.id)
-      : [],
-  );
   const noWaitAtCrawl = clinics.filter((c) => !c.hadWait && !prevCw.has(c.id));
   for (const c of clinics) if (!c.hadWait && prevCw.has(c.id)) bump("kept: listed before, no wait at crawl time");
   clinics = clinics.filter((c) => c.hadWait || prevCw.has(c.id));

@@ -1,7 +1,9 @@
 name: Refresh clinic directory
 
-# Weekly: re-crawl ClockwiseMD's group pages and re-check every Epic On My Way
-# org, then commit src/data/clinics-us.json if it changed. Runs in the US
+# Weekly: re-crawl ClockwiseMD's group pages, re-check every Epic On My Way
+# org and re-read the chain/health-system location lists (Fast Pace, PM
+# Pediatric Care, Exer, Ohio State, Nationwide Children's), then commit the
+# directory if it changed. Runs in the US
 # afternoon (20:00 UTC = 3 pm Eastern / noon Pacific in winter) so clinics are
 # open and posting waits. Clinics already listed are never dropped for not
 # posting a wait; only clinics their source no longer lists go (named in the log).
@@ -22,7 +24,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +35,9 @@ jobs:
 
       - run: npm ci --prefer-offline --no-audit --no-fund
 
-      # ~1,600 group pages, one every 2 s: about 70 minutes.
+      # Group ids run to ~6,350 (Dec 2026); the crawl stops after 150 404s in a
+      # row, so ~6,500 pages at one every 2 s (+ ~0.1 s each): about 230 minutes.
+      # Jobs are capped at 360 minutes; 300 leaves room for the other steps.
       - name: Crawl ClockwiseMD groups
         run: npm run crawl-clockwise -- "$RUNNER_TEMP/clockwise-groups"
 
@@ -43,15 +47,19 @@ jobs:
       - name: Re-check Epic On My Way orgs
         run: npm run build-epic-clinics
 
+      # Chain sites + health-system pages: a few dozen requests, ≥1-3 s apart.
+      - name: Re-read chain and health-system location lists
+        run: npm run build-site-clinics
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- src/data/clinics-us.json src/data/active-groups.json; then
+          if git diff --quiet -- src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json; then
             echo "Directory unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/clinics-us.json src/data/active-groups.json
+          git add src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json
           git commit -m "Weekly clinic directory refresh"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

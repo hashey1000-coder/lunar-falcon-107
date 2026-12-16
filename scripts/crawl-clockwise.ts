@@ -75,6 +75,7 @@ async function main() {
   let groups = 0;
   let clinics = 0;
   let blocks = 0;
+  let retried = -1;
   for (let gid = FROM_GID; gid <= MAX_GID; gid++) {
     const file = path.join(OUT, `${gid}.json`);
     try {
@@ -104,6 +105,14 @@ async function main() {
     } catch (e) {
       if ((e as Error).message.includes("stopping the crawl")) throw e;
       console.warn(`  ${gid}: ${(e as Error).message}`);
+      // Network errors and timeouts come in short bursts: retry the group once
+      // after a pause instead of silently losing every clinic in it.
+      if (retried !== gid) {
+        retried = gid;
+        await sleep(15_000);
+        gid--;
+        continue;
+      }
     }
     if (misses >= STOP_AFTER_404S) {
       console.log(`  stop: ${STOP_AFTER_404S} consecutive 404s at gid ${gid}`);

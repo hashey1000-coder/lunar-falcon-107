@@ -116,7 +116,7 @@ export function ClinicTable({
         {groups.some((g) => g.m === "patients_in_line") && (
           <>
             <strong>{METRICS.patients_in_line.short}:</strong> a head count of patients waiting, not a time, so it is
-            sorted by fewest in line and never compared with the waits above.{" "}
+            sorted by fewest in line and never compared with wait times.{" "}
           </>
         )}
         <Link href="/methodology/" className="link">How to read these numbers</Link>

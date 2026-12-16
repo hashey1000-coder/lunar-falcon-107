@@ -976,7 +976,7 @@
     }
    ],
    "edRfvs": [],
-   "note": "8 pediatric urgent cares. Format 0 (WaitTime/WaitTimeLower, no display string). While closed every department returned the same 25/10; checked again once open before publishing."
+   "note": "8 pediatric urgent cares. Format 0 (WaitTime/WaitTimeLower, no display string). While closed every department returned the same 25/10. Checked again open (2026-12-16 16:25 UTC): figures vary (25/10, 30/15, 35/20) but CanShowWaitInfo is off everywhere, so nothing is published; build-epic-clinics adds them if CHOA switches it on."
   }
  ],
  "noTimeWait": [
