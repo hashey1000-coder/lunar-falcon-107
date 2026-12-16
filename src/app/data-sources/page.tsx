@@ -6,8 +6,15 @@ import { formatUsTime, hostOf } from "@/lib/utils";
 import epicOrgs from "@/data/epic-omw-orgs.json";
 import type { OmwOrg } from "@/lib/scrape/epic";
 import chains from "@/data/clockwise-chains.json";
+import hidden from "@/data/clockwise-hidden.json";
 
 const chainIds = new Set(chains.chains.flatMap((c) => c.hospitalIds.map(String)));
+/** Clinics listed from a group's wait feed (their group page doesn't list them). */
+const hiddenIds = new Set(
+  Object.entries(hidden.checks as unknown as Record<string, [string, string, number]>)
+    .filter(([, v]) => v[0].startsWith("listed"))
+    .map(([id]) => id),
+);
 
 export const metadata: Metadata = {
   title: "Data sources",
@@ -18,17 +25,24 @@ export const metadata: Metadata = {
 const SOURCES: { key: string; count: (c: ClinicWithWait) => boolean; name: string; url: string; what: string }[] = [
   {
     key: "clockwise",
-    count: (c) => c.source === "clockwise" && !chainIds.has(c.source_id),
+    count: (c) => c.source === "clockwise" && !chainIds.has(c.source_id) && !hiddenIds.has(c.source_id),
     name: "ClockwiseMD by Experity",
     url: "https://www.clockwisemd.com/",
     what: "Online check-in and queue management software used by urgent care clinics. Each clinic group's public page lists its locations with an estimated wait range, patients in line and today's hours. The estimates are produced by the clinics' own check-in systems.",
   },
   {
     key: "clockwise_api",
+    count: (c) => c.source === "clockwise" && hiddenIds.has(c.source_id),
+    name: "ClockwiseMD group wait feeds",
+    url: "https://www.clockwisemd.com/",
+    what: "Many ClockwiseMD clinic groups, including large health systems, don't list their clinics on their public group page. ClockwiseMD also publishes a public wait feed for each group, with the same estimated wait range for every clinic in it. Because that feed also covers clinics that have chosen not to show patients a wait, we list a clinic from it only if the clinic's own public online check-in page shows the current walk-in wait, and we stop showing its figure if the check-in page stops showing it. The feed has no opening hours, so none are shown for these clinics.",
+  },
+  {
+    key: "clockwise_api",
     count: (c) => c.source === "clockwise" && chainIds.has(c.source_id),
     name: "Fast Pace Health (through ClockwiseMD)",
     url: "https://fastpacehealth.com/location-finder/",
-    what: "Fast Pace Health's urgent care clinics (Tennessee, Kentucky, Mississippi, Indiana, Louisiana, Alabama, North Carolina and Arkansas) use ClockwiseMD too, but their ClockwiseMD group pages don't list them. We take each clinic's ClockwiseMD id from Fast Pace Health's own location finder and read the same estimated wait range from ClockwiseMD's public per-clinic wait feed, so these figures are the same kind as other ClockwiseMD clinics'. To save requests we don't ask between 10 pm and 6 am local time, when none of them is open.",
+    what: "Fast Pace Health's urgent care clinics (Tennessee, Kentucky, Mississippi, Indiana, Louisiana, Alabama, North Carolina and Arkansas) use ClockwiseMD too, but their ClockwiseMD group pages don't list them. We take each clinic's ClockwiseMD id from Fast Pace Health's own location finder and read the same estimated wait range from ClockwiseMD's public per-group wait feeds (or its per-clinic feed for a clinic no group feed carries), so these figures are the same kind as other ClockwiseMD clinics'. Between 10 pm and 6 am local time, when none of them is open, we show them as closed.",
   },
   {
     key: "citymd",
@@ -66,6 +80,13 @@ const SOURCES: { key: string; count: (c: ClinicWithWait) => boolean; name: strin
     what: "Nationwide Children's urgent care page lists its pediatric urgent care locations in central Ohio, each with an \u201cUrgent Care Wait Time\u201d box. We show the wait as posted.",
   },
   {
+    key: "metrohealth",
+    count: (c) => c.source === "metrohealth",
+    name: "MetroHealth Express Care",
+    url: "https://www.metrohealth.org/en/medical-services/express-care/",
+    what: "MetroHealth's Express Care page lists its walk-in Express Care locations in the Cleveland area with the week's hours and an \u201cEstimated wait time\u201d for each (for example \u201c38 min\u201d). We show the wait as posted, and show a location as closed outside the hours the page lists.",
+  },
+  {
     key: "epic",
     count: (c) => c.source === "epic",
     name: "Health systems' MyChart \u201cOn My Way\u201d (Epic)",
@@ -93,7 +114,7 @@ export default function DataSourcesPage() {
       {SOURCES.map((s) => {
         const st = status.get(s.key);
         return (
-          <div key={s.key} className="card p-5">
+          <div key={s.name} className="card p-5">
             <h2>{s.name}</h2>
             <p>{s.what}</p>
             <p className="text-sm">
@@ -127,10 +148,10 @@ export default function DataSourcesPage() {
       <p>
         Wait estimates, patient counts, clinic names, addresses, phone numbers and hours belong to the clinics and are
         published by them through ClockwiseMD (Experity), on CityMD&apos;s, Fast Pace Health&apos;s, PM Pediatric Care&apos;s
-        and Exer Urgent Care&apos;s websites, on Ohio State Wexner Medical Center&apos;s and Nationwide Children&apos;s
-        Hospital&apos;s websites, or through each health system&apos;s MyChart On My Way page. We are not affiliated with
-        Experity, CityMD, Fast Pace Health, PM Pediatric Care, Exer Urgent Care, Ohio State, Nationwide Children&apos;s, Epic
-        Systems or any clinic or health system. MyChart and On My Way are Epic&apos;s; other trademarks belong to their owners.
+        and Exer Urgent Care&apos;s websites, on Ohio State Wexner Medical Center&apos;s, Nationwide Children&apos;s
+        Hospital&apos;s and MetroHealth&apos;s websites, or through each health system&apos;s MyChart On My Way page. We are not
+        affiliated with Experity, CityMD, Fast Pace Health, PM Pediatric Care, Exer Urgent Care, Ohio State, Nationwide
+        Children&apos;s, MetroHealth, Epic Systems or any clinic or health system. MyChart and On My Way are Epic&apos;s; other trademarks belong to their owners.
       </p>
       <h2>Corrections</h2>
       <p>

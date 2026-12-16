@@ -26,6 +26,17 @@ export default function MethodologyPage() {
         <li>are not marked as deactivated, demo, training or test locations, and are not duplicates of another listing.</li>
       </ul>
       <p>
+        Many ClockwiseMD clinic groups (large health systems among them) don&apos;t list their clinics on their public group
+        page, but ClockwiseMD also publishes a public wait feed for each group, which lists every clinic in it. That feed
+        includes clinics that have chosen not to show patients their wait, so for those clinics we go by the clinic&apos;s own
+        public online check-in page: we list a clinic from a group&apos;s feed only if its check-in page shows patients the
+        current walk-in wait (&ldquo;Current walk-in wait time is 15 - 30 minutes&rdquo;), it was posting a numeric estimate
+        when we built the directory, and it meets the same location, classification and duplicate rules as above. We look at
+        each listed clinic&apos;s check-in page again about every four weeks; if it has stopped showing the wait, we stop
+        publishing that clinic&apos;s figure (its page says the wait is not published) until it shows it again. These
+        clinics&apos; feeds don&apos;t include opening hours, so we don&apos;t show hours for them.
+      </p>
+      <p>
         We classify each location from its name and group name. We publish urgent care clinics and, in a separate section,
         emergency and urgent-care animal hospitals. Walk-in labs, imaging centers, occupational health clinics and testing
         sites that also use the system are left out. We also list CityMD&apos;s urgent care locations in New York and New
@@ -43,7 +54,8 @@ export default function MethodologyPage() {
         A few chains and health systems publish waits on their own websites, and we list those too: Fast Pace Health (whose
         ClockwiseMD clinics don&apos;t appear on ClockwiseMD&apos;s group pages, so we take each clinic&apos;s ClockwiseMD id from
         Fast Pace&apos;s location finder and read the same estimate ClockwiseMD publishes), PM Pediatric Care, Exer Urgent Care
-        in California, and, in central Ohio, Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital. We list
+        in California, in central Ohio Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital, and
+        MetroHealth&apos;s Express Care locations in the Cleveland area. We list
         the locations those sites show a wait or patient count for; behavioral-health, orthopedic, primary-care-only and
         virtual locations are left out. A location already listed from another source is listed once.
       </p>
@@ -52,9 +64,12 @@ export default function MethodologyPage() {
         About every 30 minutes a script requests each clinic group&apos;s public page in turn, no faster than one request per
         second, plus CityMD&apos;s two public location and wait-time files, plus each health system&apos;s On My Way page
         (one page load and one request per urgent care reason for visit, one at a time, no faster than one request per
-        second). Fast Pace Health clinics are read one at a time from ClockwiseMD&apos;s public per-clinic wait feed, no faster
-        than one request per second, and not between 10 pm and 6 am local time, when none of them is open.
-        PM Pediatric Care, Exer Urgent Care, Ohio State and Nationwide Children&apos;s each take one page request per round.
+        second). Clinics from groups whose page doesn&apos;t list them, and Fast Pace Health&apos;s clinics, are read from
+        ClockwiseMD&apos;s public per-group wait feed (one request per group, one at a time, no faster than one request per
+        second; a Fast Pace clinic no feed carries is read from ClockwiseMD&apos;s per-clinic feed instead). Fast Pace clinics
+        are shown as closed between 10 pm and 6 am local time, when none of them is open. PM Pediatric Care, Exer Urgent
+        Care, Ohio State, Nationwide Children&apos;s and MetroHealth each take one page request per round; MetroHealth
+        locations are shown as closed outside the Express Care hours its page lists.
         Requests to any one website are made one at a time; different websites are read side by side so a round stays
         short. For each clinic it records the published wait (or patient count), the number of patients in line where
         available, today&apos;s hours as published, and whether the clinic is open, closed or not posting a figure. The
@@ -78,7 +93,8 @@ export default function MethodologyPage() {
         &ldquo;20 minutes or less&rdquo;, the middle of 0 to 20). Clinics with different kinds of figures are always listed in
         separate tables, and &ldquo;shortest wait&rdquo; is worked out separately for each kind. PM Pediatric Care&apos;s
         figure is shown as its website shows it (&ldquo;No Wait&rdquo;, &ldquo;15 Min&rdquo;, &ldquo;45 Min+&rdquo;), and the
-        Ohio State and Nationwide Children&apos;s figures as their websites word them (&ldquo;4 &ndash; 24 mins&rdquo;); a posted
+        Ohio State, Nationwide Children&apos;s and MetroHealth figures as their websites word them (&ldquo;4 &ndash; 24
+        mins&rdquo;, &ldquo;1 hr 11 min&rdquo;); a posted
         text we can&apos;t read as a time is left out rather than guessed.
       </p>
       <h2>Patients in line</h2>

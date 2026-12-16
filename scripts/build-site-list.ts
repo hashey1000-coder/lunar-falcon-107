@@ -10,6 +10,8 @@
  *   - Exer Urgent Care (source "exer"): exerurgentcare.com/exer-locations/.
  *   - Ohio State Wexner (source "osu") and Nationwide Children's (source
  *     "nationwide"): their urgent care pages.
+ *   - MetroHealth Express Care (source "metrohealth"): its Express Care page,
+ *     plus each new location's own page once for coordinates and phone.
  *
  * Polite: requests to any one host are sequential, ≥1 s apart (≥3 s for the
  * chain and health-system websites); different hosts run side by side.
@@ -36,12 +38,22 @@ import {
 } from "../src/lib/scrape/clockwise-api";
 import { fetchPmpLocations, pmpCityState, pmpWeeklyHours, type PmpLocation } from "../src/lib/scrape/pmp";
 import { fetchExerPage, parseExerAddress, exerName, EXER_TZ } from "../src/lib/scrape/exer";
-import { fetchOsuLocations, fetchNchLocations, nchName, COLUMBUS_TZ, type SiteLocation } from "../src/lib/scrape/health-sites";
+import {
+  fetchOsuLocations,
+  fetchNchLocations,
+  fetchMetroLocations,
+  fetchMetroLocationDetails,
+  nchName,
+  metroName,
+  COLUMBUS_TZ,
+  CLEVELAND_TZ,
+  type SiteLocation,
+} from "../src/lib/scrape/health-sites";
 import type { DirectoryClinic } from "./build-clinic-list";
 
 const DIR_PATH = path.join(process.cwd(), "src/data/clinics-us.json");
 const CHAINS_PATH = path.join(process.cwd(), "src/data/clockwise-chains.json");
-const SITE_SOURCES = new Set(["pmp", "exer", "osu", "nationwide"]);
+const SITE_SOURCES = new Set(["pmp", "exer", "osu", "nationwide", "metrohealth"]);
 
 /** Rows this script builds. */
 const builtHere = (c: Pick<DirectoryClinic, "source" | "gid">) => SITE_SOURCES.has(c.source) || (c.source === "clockwise" && c.gid === null);
@@ -315,7 +327,14 @@ async function main() {
   }
 
   // ── Health-system websites ─────────────────────────────────────────────────
-  async function site(source: "osu" | "nationwide", label: string, brand: string, fetcher: () => Promise<SiteLocation[]>, name: (l: SiteLocation) => string): Promise<Result> {
+  async function site(
+    source: "osu" | "nationwide" | "metrohealth",
+    label: string,
+    brand: string,
+    fetcher: () => Promise<SiteLocation[]>,
+    name: (l: SiteLocation) => string,
+    opts: { tz?: string; details?: (url: string) => Promise<{ lat: number | null; lng: number | null; phone: string | null }> } = {},
+  ): Promise<Result> {
     const pace = makePacer(3000);
     let list: SiteLocation[];
     try {
@@ -328,6 +347,18 @@ async function main() {
     const note: string[] = [`${list.length} urgent care locations, ${list.filter((l) => l.posted).length} posting a wait message`];
     for (const l of list) {
       if (!l.posted && !prevMine.has(`${source}-${slugify(l.key)}`)) continue;
+      // Coordinates/phone from the location's own page (once: reuse the previous row's).
+      if (opts.details && (!l.lat || !l.lng)) {
+        const p = prevMine.get(`${source}-${slugify(l.key)}`);
+        if (p) Object.assign(l, { lat: p.lat, lng: p.lng, phone: p.phone });
+        else if (l.url) {
+          try {
+            Object.assign(l, await pace(() => opts.details!(l.url!)));
+          } catch (e) {
+            note.push(`${l.name}: ${(e as Error).message}`);
+          }
+        }
+      }
       const state = normalizeState(l.state);
       if (!state || !l.lat || !l.lng) {
         note.push(`${l.name}: no usable address/coordinates`);
@@ -352,10 +383,10 @@ async function main() {
         phone: formatPhone(l.phone),
         lat: l.lat,
         lng: l.lng,
-        tz: COLUMBUS_TZ,
+        tz: opts.tz ?? COLUMBUS_TZ,
         checkinUrl: l.url,
         website: l.url,
-        weeklyHours: null,
+        weeklyHours: l.weeklyHours ?? null,
       };
       const dup = duplicateOf(row);
       if (dup) {
@@ -389,6 +420,10 @@ async function main() {
     guardShrink(
       site("nationwide", "Nationwide Children's Hospital", "Nationwide Children's Hospital", fetchNchLocations, (l) => nchName(l.name)),
       (c) => c.source === "nationwide",
+    ),
+    guardShrink(
+      site("metrohealth", "MetroHealth Express Care", "MetroHealth", fetchMetroLocations, (l) => metroName(l.name), { tz: CLEVELAND_TZ, details: fetchMetroLocationDetails }),
+      (c) => c.source === "metrohealth",
     ),
   ]);
 

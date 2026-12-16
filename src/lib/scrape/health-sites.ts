@@ -13,6 +13,12 @@
  *    has one card per urgent care: name, address, a Google Maps link with
  *    coordinates, phone, and an "Urgent Care Wait Time" box with the posted
  *    text ("The location is currently closed. It will open today at 3:00PM.*").
+ *  - MetroHealth (Cleveland): https://www.metrohealth.org/en/medical-services/express-care/
+ *    server-renders one block per Express Care location: name, address, the
+ *    week's Express Care hours and an "Estimated wait time" badge ("38 min",
+ *    "1 hr 11 min"). Coordinates and phone come from each location page's
+ *    JSON-LD (read once, at directory build). Outside the posted hours we
+ *    record the location closed whatever the badge says.
  */
 import { BROWSER_UA, decodeEntities, stripTags } from "./clockwise";
 import { rawDecode } from "./clockwise-api";
@@ -51,6 +57,8 @@ export interface SiteLocation {
   posted: string | null;
   /** When the site says the text was updated (ISO), when it does. */
   updatedAt: string | null;
+  /** { sunday: "10 a.m. - 2 p.m.", … } when the page lists the week's hours. */
+  weeklyHours?: Record<string, string> | null;
 }
 
 export interface PostedState {
@@ -213,4 +221,96 @@ export function nchName(cardName: string): string {
   // "Downtown Urgent Care" / "Grove City Close To Home Center with Urgent Care"
   const place = n.replace(/\s*(Close To Home Center.*|Urgent Care.*)$/i, "").trim();
   return `Nationwide Children's Urgent Care – ${place || n}`;
+}
+
+// ── MetroHealth (Cleveland) Express Care ─────────────────────────────────────
+
+export const METRO_URL = "https://www.metrohealth.org/en/medical-services/express-care/";
+export const METRO_BASE = "https://www.metrohealth.org";
+export const CLEVELAND_TZ = "America/New_York";
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+
+export async function fetchMetroLocations(): Promise<SiteLocation[]> {
+  return parseMetroPage(await getHtml(METRO_URL));
+}
+
+/**
+ * Each location is a `<div class="container" id="ExpressCare…WT_…">` block:
+ * `<h2 class="h4"><a href="/en/find-a-location/…/">Name</a></h2>`, the street
+ * and "City, ST 12345" as the next two paragraphs, "Express Care Hours" with
+ * one `<p><strong>Monday</strong>: 7:30 a.m. - 7:30 p.m.</p>` per day, and the
+ * badge `<span class="d-block wt-count mb-1"><strong>38 min</strong></span>
+ * <span class="d-block">Estimated wait time</span>`.
+ */
+export function parseMetroPage(html: string): SiteLocation[] {
+  const out: SiteLocation[] = [];
+  const blocks = html.split(/<div class="container" id="ExpressCare/).slice(1);
+  for (const b of blocks) {
+    const head = b.match(/<h2 class="h4"><a href="(\/en\/find-a-location\/[^"]+)">([^<]+)<\/a><\/h2>\s*<p>([^<]*)<\/p>\s*<p>([^<]*)<\/p>/);
+    if (!head) continue;
+    const [, href, rawName, street, cityLine] = head;
+    const cs = decodeEntities(cityLine).trim().match(/^(.*?),\s*([A-Z]{2})\s+(\d{5})/);
+    if (!cs) continue;
+    const hours: Record<string, string> = {};
+    for (const m of b.matchAll(/<p><strong>(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)<\/strong>:\s*([^<]*)<\/p>/g)) hours[m[1].toLowerCase()] = decodeEntities(m[2]).trim();
+    const badge = b.match(/wt-count[^>]*>\s*<strong>([^<]*)<\/strong>\s*<\/span>\s*<span[^>]*>\s*Estimated wait time/i);
+    out.push({
+      key: href.split("/").filter(Boolean).pop()!,
+      name: decodeEntities(rawName).replace(/\s+/g, " ").trim(),
+      url: `${METRO_BASE}${href}`,
+      street: decodeEntities(street).trim() || null,
+      city: cs[1].trim(),
+      state: cs[2],
+      zip: cs[3],
+      phone: null,
+      lat: null,
+      lng: null,
+      posted: badge ? decodeEntities(badge[1]).replace(/\s+/g, " ").trim() || null : null,
+      updatedAt: null,
+      weeklyHours: Object.keys(hours).length ? hours : null,
+    });
+  }
+  if (!out.length) throw new Error("MetroHealth: no Express Care locations found on the page");
+  return out;
+}
+
+/** Coordinates and phone from a MetroHealth location page's JSON-LD (`geo`, `contactPoint.telephone`). */
+export async function fetchMetroLocationDetails(url: string): Promise<{ lat: number | null; lng: number | null; phone: string | null }> {
+  const html = await getHtml(url);
+  const lat = Number(html.match(/"latitude":\s*(-?\d+\.\d+)/)?.[1]);
+  const lng = Number(html.match(/"longitude":\s*(-?\d+\.\d+)/)?.[1]);
+  return { lat: Number.isFinite(lat) && lat ? lat : null, lng: Number.isFinite(lng) && lng ? lng : null, phone: html.match(/"telephone":\s*"([^"]+)"/)?.[1] ?? null };
+}
+
+/** "MetroHealth Express Care – Beachwood" from "Beachwood Health Center". */
+export function metroName(locationName: string): string {
+  const place = locationName.replace(/(\s+November)?(\s+Family)?\s+Health Center$/i, "").trim();
+  return `MetroHealth Express Care – ${place || locationName}`;
+}
+
+/** "7:30 a.m." → minutes after midnight. */
+function clockMinutes(t: string): number | null {
+  const m = t.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?$/i);
+  if (!m) return /^noon$/i.test(t.trim()) ? 720 : null;
+  const h = (Number(m[1]) % 12) + (m[3].toLowerCase() === "p" ? 12 : 0);
+  return h * 60 + Number(m[2] ?? 0);
+}
+
+/**
+ * Whether `at` falls inside today's posted hours ("7:30 a.m. - 7:30 p.m.",
+ * "Closed"). null when today's hours aren't posted or can't be read.
+ */
+export function withinPostedHours(weekly: Record<string, string> | null | undefined, tz: string, at = new Date()): { open: boolean; today: string } | null {
+  if (!weekly) return null;
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", hour: "numeric", minute: "2-digit", hourCycle: "h23" }).formatToParts(at);
+  const day = parts.find((p) => p.type === "weekday")!.value.toLowerCase();
+  const now = (Number(parts.find((p) => p.type === "hour")!.value) % 24) * 60 + Number(parts.find((p) => p.type === "minute")!.value);
+  const today = weekly[day];
+  if (!today || !WEEKDAYS.includes(day)) return null;
+  if (/closed/i.test(today)) return { open: false, today };
+  const [a, b] = today.split(/\s*[-–—]\s*|\s+to\s+/i);
+  const from = a ? clockMinutes(a) : null;
+  const to = b ? clockMinutes(b) : null;
+  if (from === null || to === null) return null;
+  return { open: now >= from && now < to, today };
 }

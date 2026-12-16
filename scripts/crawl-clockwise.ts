@@ -13,10 +13,18 @@
  *
  * Run it in the US afternoon: clinics that are closed or not yet open post
  * "N/A" and are left out of the directory as new rows (existing rows stay).
+ *
+ * For every group page that exists it also reads the group's public wait feed
+ * (api.clockwisemd.com/v1/groups/{gid}/waits) into {gid}.waits.json: the feed
+ * also lists clinics the group page leaves out (see build-hidden-list.ts).
+ * That is a different host, so feed requests run alongside the page crawl,
+ * one at a time, 1.5 s apart; it adds no time to the crawl.
  */
 import fs from "fs";
 import path from "path";
 import { BROWSER_UA } from "../src/lib/scrape/clockwise";
+import { fetchGroupWaits, ClockwiseApiError } from "../src/lib/scrape/clockwise-api";
+import { makePacer } from "../src/lib/scrape/pace";
 
 const OUT = process.argv[2];
 if (OUT?.startsWith("--")) {
@@ -70,6 +78,45 @@ function parseHspInfo(html: string): unknown[] {
   return [];
 }
 
+// Group wait feeds (api.clockwisemd.com), side by side with the page crawl.
+const feedPace = makePacer(1500);
+const feedJobs: Promise<void>[] = [];
+let feedBlocks = 0;
+let feedsStopped = false;
+let feeds = 0;
+let feedClinics = 0;
+function queueFeed(gid: number) {
+  if (feedsStopped) return;
+  const job = async (retry: boolean): Promise<void> => {
+    if (feedsStopped) return;
+    try {
+      const f = await feedPace(() => fetchGroupWaits(gid));
+      fs.writeFileSync(path.join(OUT, `${gid}.waits.json`), JSON.stringify({ gid, hospitals: f.hospitals ?? [] }));
+      feeds++;
+      feedClinics += f.hospitals?.length ?? 0;
+    } catch (e) {
+      const st = e instanceof ClockwiseApiError ? e.status : 0;
+      if (st === 403 || st === 429) {
+        if (++feedBlocks > 3) {
+          feedsStopped = true;
+          console.warn(`  feed ${gid}: HTTP ${st} again: stopping the feed pass (pages carry on)`);
+          return;
+        }
+        console.warn(`  feed ${gid}: HTTP ${st}, pausing feeds 2 min`);
+        await feedPace(() => sleep(120_000));
+        return job(retry);
+      }
+      if (st === 404) return; // group without a feed
+      console.warn(`  feed ${gid}: ${(e as Error).message}`);
+      if (retry) {
+        await feedPace(() => sleep(15_000));
+        return job(false);
+      }
+    }
+  };
+  feedJobs.push(job(true));
+}
+
 async function main() {
   let misses = 0;
   let groups = 0;
@@ -99,6 +146,7 @@ async function main() {
         const title = (html.match(/<title>([^<]*)/)?.[1] ?? "").replace(/\s*\|\s*Clock[Ww]ise\.MD\s*$/, "").trim();
         const hospitals = parseHspInfo(html);
         fs.writeFileSync(file, JSON.stringify({ gid, title, hospitals }));
+        queueFeed(gid);
         groups++;
         clinics += hospitals.length;
       }
@@ -121,7 +169,9 @@ async function main() {
     if (gid % 100 === 0) console.log(`  …gid ${gid}: ${groups} groups, ${clinics} clinic entries`);
     await sleep(GAP_MS);
   }
+  await Promise.all(feedJobs);
   console.log(`Crawled ${groups} groups, ${clinics} clinic entries → ${OUT}`);
+  console.log(`Group wait feeds: ${feeds} read, ${feedClinics} clinic entries${feedsStopped ? " (stopped early: blocked)" : ""}`);
 }
 
 main().catch((e) => {

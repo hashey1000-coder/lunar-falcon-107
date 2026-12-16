@@ -16,7 +16,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   other: "Other",
 };
 
-const VET = /\b(vet|vets|veterinary|veterinarian|animal|pet|pets|canine|feline|bluepearl|vca)\b/i;
+const VET = /\b(urgentvet|vet|vets|veterinary|veterinarian|animal|pet|pets|canine|feline|bluepearl|vca)\b/i;
 const LAB = /\b(lab|labs|laboratory|laboratories|blood draw|phlebotomy|specimen|drug screen(ing)?|patient service center)\b/i;
 const OCC = /\b(occupational|occ ?med|occ ?health|worksite|employer services|work ?comp|workers'? comp|concentra|dot physicals?)\b/i;
 const ER = /\b(emergency room|emergency department|freestanding emergency|emergency center|emergency care center|emergency hospital)\b/i;

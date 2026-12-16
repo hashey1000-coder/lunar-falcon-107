@@ -4,16 +4,21 @@
  * are sequential and spaced out:
  *  - ClockwiseMD group pages (www.clockwisemd.com): every ACTIVE group
  *    (src/data/active-groups.json), ≥1 s apart;
- *  - ClockwiseMD API (api.clockwisemd.com): /v1/hospitals/{id}/waits for
- *    clinics found on chain websites (gid null in the directory), ≥1 s apart,
- *    skipping them in the chain's quiet hours (src/data/clockwise-chains.json);
+ *  - ClockwiseMD API (api.clockwisemd.com), ≥1 s apart: the public wait feed
+ *    /v1/groups/{gid}/waits of every group in src/data/clockwise-hidden.json
+ *    (clinics their group page doesn't list — directory rows with `feed` —
+ *    and the chain-site clinics, e.g. Fast Pace Health, that appear in a
+ *    feed), then /v1/hospitals/{id}/waits for any chain-site clinic no feed
+ *    carried. Chain clinics in their chain's quiet hours
+ *    (src/data/clockwise-chains.json) are recorded closed, and feeds that only
+ *    carry chain clinics aren't read while all of the chain is quiet;
  *  - CityMD's two JSON endpoints;
  *  - each health system's Epic MyChart "On My Way" page
  *    (src/data/epic-omw-orgs.json): one GET plus one POST per urgent-care
  *    reason for visit, sequential, ≥1 s apart;
  *  - PM Pediatric Care's location finder, Exer Urgent Care's locations page,
- *    Ohio State Wexner's and Nationwide Children's urgent care pages: one
- *    request each.
+ *    Ohio State Wexner's and Nationwide Children's urgent care pages and
+ *    MetroHealth's Express Care page: one request each.
  * Records one reading per clinic, then prunes raw history to 14 days. Prints
  * the time each source took.
  */
@@ -21,18 +26,19 @@ import { getDb } from "../src/lib/db";
 import { seed } from "./seed";
 import { makeRecorder, type Reading } from "../src/lib/scrape/record";
 import { fetchGroup, readState } from "../src/lib/scrape/clockwise";
-import { fetchHospitalWaits, readApiWaits, inQuietHours, ClockwiseApiError, type ClockwiseChain } from "../src/lib/scrape/clockwise-api";
+import { fetchHospitalWaits, fetchGroupWaits, feedAsWaits, readApiWaits, inQuietHours, ClockwiseApiError, type ClockwiseChain, type GroupFeedHospital } from "../src/lib/scrape/clockwise-api";
 import { fetchCityMdLocations, fetchCityMdWaits, cityMdStatus, todaysHours, CITYMD_TZ } from "../src/lib/scrape/citymd";
 import { openOmw, fetchOmwDepartments, collectDepartments, readOmwState, OmwHttpError, type OmwOrg } from "../src/lib/scrape/epic";
 import { fetchPmpLocations, readPmpState } from "../src/lib/scrape/pmp";
 import { fetchExerPage, readExerState } from "../src/lib/scrape/exer";
-import { fetchOsuLocations, fetchNchLocations, readPostedWait, type SiteLocation } from "../src/lib/scrape/health-sites";
+import { fetchOsuLocations, fetchNchLocations, fetchMetroLocations, readPostedWait, withinPostedHours, type SiteLocation } from "../src/lib/scrape/health-sites";
 import { makePacer } from "../src/lib/scrape/pace";
 import { clinicMetric } from "../src/lib/metrics";
 import activeGroups from "../src/data/active-groups.json";
 import epicOrgs from "../src/data/epic-omw-orgs.json";
 import directory from "../src/data/clinics-us.json";
 import chainsJson from "../src/data/clockwise-chains.json";
+import hiddenJson from "../src/data/clockwise-hidden.json";
 import type { DirectoryClinic } from "./build-clinic-list";
 
 const MIN_INTERVAL_MS = 1000;
@@ -63,11 +69,15 @@ async function main() {
   const logRun = db.prepare("INSERT INTO scrape_runs (source, ok, readings, message) VALUES (?, ?, ?, ?)");
   const record = (c: ClinicRow, r: Omit<Reading, "clinicId" | "metric">) => rec.record({ clinicId: c.id, metric: clinicMetric(c), ...r }, c.tz);
 
-  // Chain-site ClockwiseMD clinics (gid null) are read from the API, not a group page.
+  // Chain-site ClockwiseMD clinics (gid null) and hidden-group clinics (feed)
+  // are read from the API, not a group page.
   const dir = directory as unknown as DirectoryClinic[];
-  const apiIds = new Set(dir.filter((c) => c.source === "clockwise" && c.gid === null).map((c) => c.sourceId));
+  const apiIds = new Set(dir.filter((c) => c.source === "clockwise" && (c.gid === null || c.feed)).map((c) => c.sourceId));
+  const feedRowGid = new Map(dir.filter((c) => c.source === "clockwise" && c.feed).map((c) => [c.sourceId, c.gid!]));
   const chainOf = new Map<string, ClockwiseChain>();
-  for (const ch of (chainsJson as { chains: (ClockwiseChain & { hospitalIds: number[] })[] }).chains) for (const id of ch.hospitalIds) chainOf.set(String(id), ch);
+  const chainsList = (chainsJson as { chains: (ClockwiseChain & { hospitalIds: number[] })[] }).chains;
+  for (const ch of chainsList) for (const id of ch.hospitalIds) chainOf.set(String(id), ch);
+  const hidden = hiddenJson as unknown as { groups: number[]; chainGroups?: number[]; checks: Record<string, [string, string, number]> };
 
   // ── ClockwiseMD group pages ────────────────────────────────────────────────
   async function clockwiseGroups(): Promise<SourceResult> {
@@ -119,28 +129,85 @@ async function main() {
     };
   }
 
-  // ── ClockwiseMD API (chain-site clinics) ───────────────────────────────────
+  // ── ClockwiseMD API: group wait feeds + chain-site clinics ──────────────────
   async function clockwiseApi(): Promise<SourceResult> {
     const ts = Date.now();
     const list = [...bySource("clockwise").values()].filter((c) => apiIds.has(c.source_id));
+    const byId = new Map(list.map((c) => [c.source_id, c]));
+    const quiet = (c: ClinicRow) => inQuietHours(chainOf.get(c.source_id)?.quietHours, c.tz);
     const pace = makePacer(MIN_INTERVAL_MS);
+    const done = new Set<string>();
     let n = 0;
-    let skipped = 0;
+    let quietN = 0;
+    let feeds = 0;
+    let stopped = false;
     const errors: string[] = [];
-    for (const c of list) {
-      // In the chain's quiet window (no clinic open) record closed without a request.
-      if (inQuietHours(chainOf.get(c.source_id)?.quietHours, c.tz)) {
-        record(c, { status: "closed", waitLow: null, waitHigh: null, queueLength: null, hoursText: null });
-        skipped++;
+    const put = (c: ClinicRow, r: Omit<Reading, "clinicId" | "metric">) => {
+      if (done.has(c.id)) return;
+      const res = record(c, r);
+      if (res.inserted) {
+        done.add(c.id);
         n++;
+      } else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+    };
+    const closed = { status: "closed" as const, waitLow: null, waitHigh: null, queueLength: null, hoursText: null };
+    // Feeds that carry only chain clinics can be skipped while every clinic of the chain is quiet.
+    const feedGroupsWithRows = new Set(feedRowGid.values());
+    const chainClinics = list.filter((c) => chainOf.has(c.source_id));
+    const allChainsQuiet = chainClinics.length > 0 && chainClinics.every(quiet);
+    const chainGroups = new Set(hidden.chainGroups ?? []);
+
+    // 1. Group feeds.
+    for (const gid of hidden.groups) {
+      if (allChainsQuiet && chainGroups.has(gid) && !feedGroupsWithRows.has(gid)) continue;
+      let hospitals: GroupFeedHospital[];
+      try {
+        hospitals = (await pace(() => fetchGroupWaits(gid))).hospitals ?? [];
+        feeds++;
+      } catch (e) {
+        if (e instanceof ClockwiseApiError && e.status === 429) {
+          errors.push(`group feed ${gid}: 429 rate limited — stopping the ClockwiseMD API for this round`);
+          stopped = true;
+          break;
+        }
+        errors.push(`group feed ${gid}: ${(e as Error).message}`);
         continue;
       }
+      db.transaction(() => {
+        for (const h of hospitals) {
+          const c = byId.get(String(h.hospital_id));
+          if (!c) continue;
+          if (quiet(c)) {
+            put(c, closed);
+            quietN++;
+            continue;
+          }
+          const st = readApiWaits(feedAsWaits(h), null);
+          // The clinic's check-in page stopped showing its wait: don't publish the feed's figure.
+          if (hidden.checks[c.source_id]?.[0] === "listed-not-shown") {
+            put(c, { status: st.status === "open" ? "hidden" : st.status, waitLow: null, waitHigh: null, queueLength: null, hoursText: null });
+            continue;
+          }
+          put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+        }
+      })();
+    }
+
+    // 2. Chain-site clinics no feed carried: one request each (quiet hours: closed, no request).
+    let single = 0;
+    for (const c of chainClinics) {
+      if (done.has(c.id)) continue;
+      if (quiet(c)) {
+        put(c, closed);
+        quietN++;
+        continue;
+      }
+      if (stopped) break;
       try {
         const w = await pace(() => fetchHospitalWaits(c.source_id));
+        single++;
         const st = readApiWaits(w, null);
-        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
-        if (res.inserted) n++;
-        else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+        put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
       } catch (e) {
         if (e instanceof ClockwiseApiError && e.status === 429) {
           errors.push(`${c.id}: 429 rate limited — stopping the ClockwiseMD API for this round`);
@@ -149,14 +216,21 @@ async function main() {
         errors.push(`${c.id}: ${(e as Error).message}`);
       }
     }
+    const missing = list.length - done.size;
     return {
-      name: "ClockwiseMD API (chain sites)",
+      name: "ClockwiseMD API (group feeds + chain sites)",
       key: "clockwise_api",
-      ok: errors.length < Math.max(1, (list.length - skipped) / 2),
+      ok: !stopped && errors.length < Math.max(1, (hidden.groups.length + single) / 2),
       readings: n,
       requests: pace.count,
       seconds: (Date.now() - ts) / 1000,
-      message: [`${list.length} clinics, ${skipped} in quiet hours (no request)`, ...errors].slice(0, 5).join("; "),
+      message: [
+        `${list.length} clinics (${feedRowGid.size} hidden-group, ${chainClinics.length} chain-site); ${feeds} group feeds, ${single} single-clinic reads, ${quietN} in quiet hours`,
+        ...(missing ? [`${missing} clinics not found in any feed`] : []),
+        ...errors,
+      ]
+        .slice(0, 5)
+        .join("; "),
       errors,
     };
   }
@@ -279,7 +353,7 @@ async function main() {
   }
 
   // ── Health-system websites ─────────────────────────────────────────────────
-  async function site(source: "osu" | "nationwide", name: string, fetcher: () => Promise<SiteLocation[]>): Promise<SourceResult> {
+  async function site(source: "osu" | "nationwide" | "metrohealth", name: string, fetcher: () => Promise<SiteLocation[]>): Promise<SourceResult> {
     const ts = Date.now();
     const rows = bySource(source);
     const list = await fetcher();
@@ -289,10 +363,13 @@ async function main() {
       for (const l of list) {
         const c = rows.get(l.key);
         if (!c) continue;
-        const st = readPostedWait(l.posted);
+        // Pages that post the week's hours (MetroHealth): outside today's
+        // hours the location is closed, whatever the wait badge still says.
+        const hrs = withinPostedHours(l.weeklyHours, c.tz);
+        const st = hrs && !hrs.open ? { status: "closed" as const, low: null, high: null, text: null } : readPostedWait(l.posted);
         // Text we can't read as a time is left out (and logged), not guessed.
         if (st.status === "unavailable" && l.posted) errors.push(`${c.id}: unrecognised "${l.posted}"`);
-        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: null, waitText: st.text });
+        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: hrs?.today ?? null, waitText: st.text });
         if (res.inserted) n++;
         else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
       }
@@ -306,13 +383,14 @@ async function main() {
 
   const results = await Promise.all([
     guard("ClockwiseMD groups", "clockwise", clockwiseGroups),
-    guard("ClockwiseMD API (chain sites)", "clockwise_api", clockwiseApi),
+    guard("ClockwiseMD API (group feeds + chain sites)", "clockwise_api", clockwiseApi),
     guard("CityMD", "citymd", cityMd),
     guard("Epic On My Way", "epic", epicOmw),
     guard("PM Pediatric Care", "pmp", pmp),
     guard("Exer Urgent Care", "exer", exer),
     guard("Ohio State Wexner", "osu", () => site("osu", "Ohio State Wexner", fetchOsuLocations)),
     guard("Nationwide Children's", "nationwide", () => site("nationwide", "Nationwide Children's", fetchNchLocations)),
+    guard("MetroHealth Express Care", "metrohealth", () => site("metrohealth", "MetroHealth Express Care", fetchMetroLocations)),
   ]);
 
   for (const r of results) {

@@ -12,10 +12,11 @@
  */
 import fs from "fs";
 import path from "path";
-import { classify, PUBLISHED_CATEGORIES, CATEGORY_LABEL, type Category } from "../src/lib/categories";
+import { PUBLISHED_CATEGORIES, CATEGORY_LABEL, type Category } from "../src/lib/categories";
 import { normalizeState, clinicTz } from "../src/lib/states";
 import { slugify } from "../src/lib/utils";
 import { checkinUrl, decodeEntities, parseWaitRange, stripTags, type HspInfo } from "../src/lib/scrape/clockwise";
+import { JUNK, JUNK_PLACE, GENERIC_GROUP, realGroup, junkPhone, titleCaseCity, formatPhone, nameClinic } from "../src/lib/scrape/clockwise-naming";
 import { fetchCityMdLocations, parseCityMdAddress, DAYS } from "../src/lib/scrape/citymd";
 import type { MetricType } from "../src/lib/metrics";
 
@@ -25,12 +26,21 @@ export interface DirectoryClinic {
    * clockwise: ClockwiseMD (group pages, or hospital ids from chain sites:
    * gid null); citymd; epic (MyChart On My Way); pmp (PM Pediatric Care);
    * exer (Exer Urgent Care); osu (Ohio State Wexner); nationwide (Nationwide
-   * Children's).
+   * Children's); metrohealth (MetroHealth Express Care).
    */
-  source: "clockwise" | "citymd" | "epic" | "pmp" | "exer" | "osu" | "nationwide";
+  source: "clockwise" | "citymd" | "epic" | "pmp" | "exer" | "osu" | "nationwide" | "metrohealth";
   sourceId: string;
-  /** ClockwiseMD group whose page carries this clinic in the scrape. */
+  /**
+   * ClockwiseMD group whose page carries this clinic in the scrape (with
+   * `feed`: the group whose public wait feed carries it).
+   */
   gid: number | null;
+  /**
+   * ClockwiseMD clinic on a group whose public page doesn't list it: read
+   * from the group's public wait feed (api.clockwisemd.com/v1/groups/{gid}/waits),
+   * built by scripts/build-hidden-list.ts.
+   */
+  feed?: true;
   name: string;
   slug: string;
   category: Category;
@@ -51,53 +61,13 @@ export interface DirectoryClinic {
   metric?: MetricType;
 }
 
-/** ClockwiseMD rows this script builds from the group crawl (chain-site ids have gid null). */
-const builtHere = (c: Pick<DirectoryClinic, "source" | "gid">) => c.source === "clockwise" && c.gid !== null;
+/** ClockwiseMD rows this script builds from the group crawl (chain-site ids have gid null; hidden-group rows have `feed`). */
+const builtHere = (c: Pick<DirectoryClinic, "source" | "gid" | "feed">) => c.source === "clockwise" && c.gid !== null && !c.feed;
 
 const CRAWL_DIR = process.argv[2] || process.env.CRAWL_DIR;
 if (!CRAWL_DIR || !fs.existsSync(CRAWL_DIR)) {
   console.error("Usage: tsx scripts/build-clinic-list.ts <crawl-dir with {gid}.json files>");
   process.exit(1);
-}
-
-const JUNK = /\b(demo|test|testing facility|sandbox|training|dummy|fake|deactivated|inactive|do not use|template|copy of|copy|not currently in use|not in use|do not book)\b/i;
-const JUNK_GROUP = /(\b(demo|sandbox|test|training|template)\b|boot ?camp|imaad's group|jordan's scheduled care)/i;
-// Placeholder addresses/cities used by vendor training accounts.
-// Groups that are vendor demo accounts despite a normal-looking title
-// (gid 5 "Atlanta Area Locations" holds "Millennium Lab Demo" and unrelated sites).
-const EXCLUDED_GROUPS = new Set([5]);
-const JUNK_PLACE = /(\btest\b|snowman|memory ln|immediateville|north pole|yellow (dr|ln)|tencare ave|^1234 st\b)/i;
-const GENERIC_GROUP = /(area locations|all locations|^locations?$|clockwise|^group\b|^\s*$|^urgent care$|^home$)/i;
-const CARE_WORD =
-  /(urgent|care|clinic|medical|\bmed\b|health|express|doctor|immediate|hospital|\bvet|animal|\bpet|\blab|physician|\bmd\b|afc|\ber\b|emergency|walk)/i;
-
-function cleanName(s: string): string {
-  return decodeEntities(s)
-    .replace(/\(?\bDEACTIVATED\b\)?/gi, "")
-    .replace(/\s+/g, " ")
-    .replace(/\s+([,)])/g, "$1")
-    .replace(/^[\s\-–—]+|[\s\-–—]+$/g, "")
-    .trim();
-}
-
-function cleanBrand(title: string): string {
-  return cleanName(title)
-    .replace(/\s*[-–—]\s*[A-Z]{2}$/, "") // "NextCare - NC"
-    .replace(/\s*[-–—]\s*(demo|old|new)$/i, "")
-    .replace(/\s*[-–—]\s*DRX\d+$/i, "") // franchise codes
-    .trim();
-}
-
-function titleCaseCity(c: string): string {
-  const t = c.replace(/\s+/g, " ").trim();
-  if (t !== t.toUpperCase() && t !== t.toLowerCase()) return t;
-  return t.toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\bMc([a-z])/g, (_, x) => `Mc${x.toUpperCase()}`);
-}
-
-function formatPhone(raw: string): string | null {
-  const d = stripTags(raw).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
-  if (d.length !== 10) return stripTags(raw) || null;
-  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
 }
 
 interface Snapshot {
@@ -157,11 +127,11 @@ async function main() {
       bump("deactivated/test/demo name");
       continue;
     }
-    if (JUNK_PLACE.test(`${h.address_1} ${h.city}`) || /^\D*(\d)\1{2}\D*\1{3}\D*\1{4}\D*$/.test(stripTags(h.phone_number))) {
+    if (JUNK_PLACE.test(`${h.address_1} ${h.city}`) || junkPhone(h.phone_number)) {
       bump("placeholder address (training account)");
       continue;
     }
-    const realGroups = list.filter((o) => !JUNK_GROUP.test(o.g.title) && !EXCLUDED_GROUPS.has(o.g.gid));
+    const realGroups = list.filter((o) => realGroup(o.g));
     if (!realGroups.length) {
       bump("only in demo/test groups");
       continue;
@@ -189,23 +159,7 @@ async function main() {
       .filter((o) => !GENERIC_GROUP.test(o.g.title.trim()))
       .sort((a, b) => b.g.hospitals.length - a.g.hospitals.length || a.g.gid - b.g.gid);
     const home = named[0] ?? realGroups.sort((a, b) => b.g.hospitals.length - a.g.hospitals.length || a.g.gid - b.g.gid)[0];
-    let brandName = named[0] ? cleanBrand(named[0].g.title) : null;
-    let name = cleanName(rawName);
-    // "CUMMING URGENT CARE" → "Cumming Urgent Care"
-    if (name === name.toUpperCase() && /[A-Z]{4}/.test(name)) name = titleCaseCity(name.toLowerCase()).replace(/\b(Afc|Md|Er|Llc|Pc)\b/g, (m) => m.toUpperCase());
-    // A "Brand - Location" clinic name usually carries the consumer-facing
-    // brand; prefer it unless the group's brand is already part of it.
-    const prefix = / [-–—] /.test(name) ? name.split(/ [-–—] /)[0].trim() : null;
-    if (prefix && CARE_WORD.test(prefix) && prefix.split(" ").length >= 2) {
-      if (!brandName || !prefix.toLowerCase().includes(brandName.toLowerCase())) brandName = prefix;
-    } else if (!brandName && prefix) brandName = prefix;
-    if (brandName && !CARE_WORD.test(name) && !name.toLowerCase().includes(brandName.toLowerCase())) {
-      name = `${brandName} – ${name}`;
-    }
-    // No brand and a bare place name ("Baybrook"): say what it is rather than
-    // inventing a brand.
-    const category = classify(name, home.g.title);
-    if (!brandName && !CARE_WORD.test(name)) name = `${category === "vet" ? "Animal hospital" : "Urgent care"} – ${name}`;
+    const { name, brandName, category } = nameClinic(rawName, named[0]?.g.title ?? null, home.g.title);
     const city = titleCaseCity(stripTags(h.city));
     const street = [stripTags(h.address_1), stripTags(h.address_2)].filter(Boolean).join(", ");
     all.push({
@@ -345,7 +299,7 @@ async function main() {
   // Minimal set of groups whose pages cover every published ClockwiseMD clinic.
   const need = new Set(published.filter((c) => c.source === "clockwise").map((c) => Number(c.sourceId)));
   const groupsFor = groups
-    .filter((g) => !JUNK_GROUP.test(g.title) && !EXCLUDED_GROUPS.has(g.gid))
+    .filter((g) => realGroup(g))
     .map((g) => ({ gid: g.gid, ids: new Set(g.hospitals.map((h) => Number(h.hospital_id))) }));
   const active: number[] = [];
   const left = new Set(need);

@@ -65,6 +65,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
     exer: { label: "Exer Urgent Care locations page", button: "Visit Exer's page", link: "Clinic page", source: "Exer Urgent Care website" },
     osu: { label: "Ohio State Wexner Medical Center website", button: "Visit Ohio State's page", link: "Location page", source: "Ohio State Wexner Medical Center website" },
     nationwide: { label: "Nationwide Children's Hospital website", button: "Visit Nationwide Children's page", link: "Location page", source: "Nationwide Children's Hospital website" },
+    metrohealth: { label: "MetroHealth Express Care page", button: "Visit MetroHealth's page", link: "Location page", source: "MetroHealth website" },
   };
   const st = SOURCE_TEXT[c.source] ?? { label: `${brand} listing`, button: "Visit the clinic's page", link: "Clinic page", source: METRICS[metric].source };
   const sourceLabel = st.label;

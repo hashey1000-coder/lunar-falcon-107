@@ -1,8 +1,9 @@
 name: Refresh clinic directory
 
-# Weekly: re-crawl ClockwiseMD's group pages, re-check every Epic On My Way
-# org and re-read the chain/health-system location lists (Fast Pace, PM
-# Pediatric Care, Exer, Ohio State, Nationwide Children's), then commit the
+# Weekly: re-crawl ClockwiseMD's group pages and group wait feeds, re-check
+# hidden-group clinics' check-in pages, re-check every Epic On My Way org and
+# re-read the chain/health-system location lists (Fast Pace, PM Pediatric
+# Care, Exer, Ohio State, Nationwide Children's, MetroHealth), then commit the
 # directory if it changed. Runs in the US
 # afternoon (20:00 UTC = 3 pm Eastern / noon Pacific in winter) so clinics are
 # open and posting waits. Clinics already listed are never dropped for not
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
@@ -37,12 +38,21 @@ jobs:
 
       # Group ids run to ~6,350 (Dec 2026); the crawl stops after 150 404s in a
       # row, so ~6,500 pages at one every 2 s (+ ~0.1 s each): about 230 minutes.
-      # Jobs are capped at 360 minutes; 300 leaves room for the other steps.
-      - name: Crawl ClockwiseMD groups
+      # Each existing group's wait feed (~1,600, api.clockwisemd.com, 1.5 s
+      # apart) is read alongside, so it adds no time.
+      # Estimate for the whole job: crawl ~230 min + hidden-group check-in
+      # pages ≤12 min + Epic ~5 min + chain/health-system sites ~8 min + setup
+      # ≈ 255 min. Jobs are capped at 360 minutes; 330 leaves headroom.
+      - name: Crawl ClockwiseMD groups and group wait feeds
         run: npm run crawl-clockwise -- "$RUNNER_TEMP/clockwise-groups"
 
       - name: Rebuild ClockwiseMD + CityMD rows
         run: npm run build-clinics -- "$RUNNER_TEMP/clockwise-groups"
+
+      # Clinics in group feeds but on no group page: metadata + check-in page
+      # for new ones and due re-checks (at most 450 check-in pages, 1.5 s apart).
+      - name: Rebuild hidden-group ClockwiseMD rows
+        run: npm run build-hidden-clinics -- "$RUNNER_TEMP/clockwise-groups"
 
       - name: Re-check Epic On My Way orgs
         run: npm run build-epic-clinics
@@ -53,13 +63,13 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json; then
+          if git diff --quiet -- src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json src/data/clockwise-hidden.json; then
             echo "Directory unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json
+          git add src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json src/data/clockwise-hidden.json
           git commit -m "Weekly clinic directory refresh"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

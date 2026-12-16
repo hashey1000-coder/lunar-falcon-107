@@ -80,7 +80,7 @@ export function metricForSource(source: string): MetricType {
   if (source === "citymd") return "citymd_walkin";
   if (source === "epic") return "epic_omw";
   if (source === "pmp") return "pmp_walkin";
-  if (source === "osu" || source === "nationwide") return "website_posted";
+  if (source === "osu" || source === "nationwide" || source === "metrohealth") return "website_posted";
   if (source === "exer") return "patients_in_line";
   return "clockwise_range";
 }

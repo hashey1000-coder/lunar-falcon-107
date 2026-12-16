@@ -30,3 +30,4 @@ next-env.d.ts
 # generated before each build
 public/search-index.json
 /live-out/
+/data/clockwise-hidden-cache.json

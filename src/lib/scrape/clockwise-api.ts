@@ -13,6 +13,17 @@
  *
  * Which ids to read comes from src/data/clockwise-chains.json: one entry per
  * chain, each naming the chain website the ids are taken from.
+ *
+ * Groups whose public page lists no (or not all) clinics still publish a
+ * per-group wait feed:
+ *
+ *   GET https://api.clockwisemd.com/v1/groups/{gid}/waits → { group_id, hospitals:
+ *       [{ hospital_id, waits: { current_wait, queue_length, queue_total, next_available_visit } }] }
+ *
+ * The feed carries every clinic of the group whether or not the clinic shows
+ * its wait to patients, so a clinic from it is only listed when its own
+ * public check-in page shows the wait (readCheckinPage). See
+ * src/data/clockwise-hidden.json and scripts/build-hidden-list.ts.
  */
 import { BROWSER_UA, parseWaitRange, type ClockwiseState } from "./clockwise";
 import { DAYS } from "./citymd";
@@ -53,6 +64,78 @@ async function getJson<T>(url: string): Promise<T> {
 
 export const fetchHospital = (id: number | string) => getJson<ClockwiseHospital>(`${API_BASE}/hospitals/${id}`);
 export const fetchHospitalWaits = (id: number | string) => getJson<ClockwiseWaits>(`${API_BASE}/hospitals/${id}/waits`);
+
+/** One clinic in a group's wait feed. */
+export interface GroupFeedHospital {
+  hospital_id: number;
+  waits: ClockwiseWaits["hospital_waits"];
+}
+export interface GroupFeed {
+  group_id: number;
+  hospitals: GroupFeedHospital[];
+}
+export const groupWaitsUrl = (gid: number | string) => `${API_BASE}/groups/${gid}/waits`;
+export const fetchGroupWaits = (gid: number | string) => getJson<GroupFeed>(groupWaitsUrl(gid));
+/** A group-feed entry in the shape of /hospitals/{id}/waits. */
+export const feedAsWaits = (h: GroupFeedHospital): ClockwiseWaits => ({ hospital_id: h.hospital_id, hospital_waits: h.waits });
+
+/**
+ * What a clinic's public check-in page (www.clockwisemd.com/hospitals/{id}/visits/new)
+ * shows patients about the wait:
+ *  - "shows-wait": the page prints the current walk-in wait ("Current walk-in
+ *    wait time is 54 - 64 minutes", the same range as the feed). On the
+ *    classic check-in form: the "Current Walk-In Wait" field
+ *    (`"type":"current_wait"`) with wait_format "Number of Minutes" or
+ *    "Number of Hours and Minutes". On the appointment-style page
+ *    (/hospitals/{id}/appointments/new, where visits/new redirects for many
+ *    health systems): `<div data-wait-format="Number of Minutes" …
+ *    id="available-wait-time-presenter">`, filled in by the page's script;
+ *  - "not-shown": wait_format "Do Not Show" (on the classic form the field is
+ *    still there, but no figure is printed), "Patients in Line", "Time of
+ *    Day", or no wait element at all;
+ *  - "appointments": visits/new redirects to appointments/new — read that page next;
+ *  - "new-page": the request redirects to the newer check-in app
+ *    (clockwisemd.com/visit/{id}), which offers time slots and shows no wait;
+ *  - "gone": 404.
+ */
+export type CheckinVerdict = "shows-wait" | "not-shown" | "appointments" | "new-page" | "gone";
+export const SHOWN_WAIT_FORMATS = new Set(["Number of Minutes", "Number of Hours and Minutes"]);
+
+export function readCheckinPage(html: string): { verdict: "shows-wait" | "not-shown"; waitFormat: string | null } {
+  // Appointment-style page: the presenter shown while visit times are available.
+  const presenter = html.match(/<div[^>]*\bdata-wait-format="([^"]*)"[^>]*\bid="available-wait-time-presenter"/);
+  if (presenter) return { verdict: SHOWN_WAIT_FORMATS.has(presenter[1]) ? "shows-wait" : "not-shown", waitFormat: presenter[1] };
+  const t = html.replace(/&quot;/g, '"');
+  const waitFormat = t.match(/"wait_format":"([^"]*)"/)?.[1] ?? null;
+  const field = /"type":"current_wait"/.test(t);
+  return { verdict: field && waitFormat && SHOWN_WAIT_FORMATS.has(waitFormat) ? "shows-wait" : "not-shown", waitFormat };
+}
+
+/**
+ * Load a clinic's check-in page (redirects are not followed) and classify it.
+ * "appointments" means: call again with page "appointments" (a separate,
+ * paced request).
+ */
+export async function fetchCheckinVerdict(
+  id: number | string,
+  page: "visits" | "appointments" = "visits",
+): Promise<{ verdict: CheckinVerdict; waitFormat: string | null }> {
+  const res = await fetch(`https://www.clockwisemd.com/hospitals/${id}/${page}/new`, {
+    headers: { "User-Agent": BROWSER_UA, Accept: "text/html,*/*" },
+    redirect: "manual",
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (res.status === 404) return { verdict: "gone", waitFormat: null };
+  if (res.status >= 300 && res.status < 400) {
+    void res.body?.cancel();
+    const loc = res.headers.get("location") ?? "";
+    if (/\/visit\//.test(loc)) return { verdict: "new-page", waitFormat: null };
+    if (page === "visits" && new RegExp(`/hospitals/${id}/appointments/new`).test(loc)) return { verdict: "appointments", waitFormat: null };
+    return { verdict: "not-shown", waitFormat: null };
+  }
+  if (!res.ok) throw new ClockwiseApiError(res.status, `checkin ${id}`);
+  return readCheckinPage(await res.text());
+}
 
 /** "600 James M Campbell Blvd S, Columbia, TN 38401, USA" → parts. */
 export function parseFullAddress(a: string | null | undefined): { street: string; city: string; state: string; zip: string } | null {

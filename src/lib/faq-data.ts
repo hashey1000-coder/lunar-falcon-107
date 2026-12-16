@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Where do the wait times come from?",
     answer:
-      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD, PM Pediatric Care and Exer Urgent Care publish a figure on their own websites, Ohio State Wexner Medical Center and Nationwide Children's Hospital post urgent care waits on theirs, and many hospital systems show their urgent care waits on their Epic MyChart \"On My Way\" page. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
+      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD, PM Pediatric Care and Exer Urgent Care publish a figure on their own websites, Ohio State Wexner Medical Center, Nationwide Children's Hospital and MetroHealth post urgent care waits on theirs, and many hospital systems show their urgent care waits on their Epic MyChart \"On My Way\" page. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
   },
   {
     question: "Will I be seen in the time shown?",

@@ -146,7 +146,8 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold">Health system websites: shortest posted waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
             Some health systems post their urgent care waits on their own website rather than in a check-in system (in
-            Columbus, Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital). We show each figure as
+            Columbus, Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital; in Cleveland, MetroHealth).
+            We show each figure as
             posted and list it separately. <Link href="/data-sources/" className="link">Which health systems</Link>
           </p>
           <div className="mt-6">
