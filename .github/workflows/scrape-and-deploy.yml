@@ -1,5 +1,10 @@
 name: Scrape & Deploy
 
+# Every 30 minutes: scrape, then upload three small files (live/waits.json,
+# live/top.json and search-index.json) that the pages load in the browser. Every 3 hours (and on
+# every push or manual run) the whole site is rebuilt and mirrored instead, so
+# the ~20,000 page files go up 8 times a day, not 48.
+
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -28,7 +33,31 @@ jobs:
 
       # Reuse Next's compiler/webpack cache across runs so the build does less
       # work each time (the pages still re-render with fresh wait data).
+      - name: Restore last full-build timestamp
+        uses: actions/cache/restore@v4
+        with:
+          path: .last-full
+          key: last-full-${{ github.run_id }}
+          restore-keys: last-full-
+
+      # Full rebuild on push / manual runs, or when the last full deploy is
+      # 2h50m+ old (cron runs drift, so this isn't tied to exact clock hours).
+      - name: Decide full rebuild or live-only update
+        id: mode
+        run: |
+          FULL=false
+          if [ "${GITHUB_EVENT_NAME}" != "schedule" ] || [ ! -s .last-full ]; then
+            FULL=true
+          else
+            AGE_MIN=$(( ( $(date +%s) - $(cat .last-full) ) / 60 ))
+            echo "Last full deploy ${AGE_MIN} min ago."
+            [ "$AGE_MIN" -ge 170 ] && FULL=true
+          fi
+          echo "full=$FULL" >> "$GITHUB_OUTPUT"
+          echo "Full rebuild: $FULL"
+
       - name: Cache Next build
+        if: steps.mode.outputs.full == 'true'
         uses: actions/cache@v4
         with:
           path: .next/cache
@@ -62,7 +91,14 @@ jobs:
           key: db-${{ github.run_id }}
 
       - name: Build static site
+        if: steps.mode.outputs.full == 'true'
         run: npm run build
+
+      - name: Export live waits only
+        if: steps.mode.outputs.full != 'true'
+        run: |
+          npx tsx scripts/export-live.ts live-out
+          npx tsx scripts/generate-search-index.ts live-out
 
       # The cPanel host's firewall intermittently blocks individual GitHub
       # runner IPs. Retrying from the same runner never helps (same IP), so an
@@ -139,6 +175,7 @@ jobs:
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
           CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT }}
           CPANEL_TARGET_DIR: ${{ secrets.CPANEL_TARGET_DIR }}
+          FULL: ${{ steps.mode.outputs.full }}
         run: |
           set -euo pipefail
           SSH_PORT="${CPANEL_SSH_PORT:-2239}"
@@ -154,6 +191,13 @@ jobs:
           # .htaccess. fail-exit makes a partial upload fail the job loudly
           # instead of half-deploying to the live site. Retried up to 3 times so
           # an intermittently slow/rate-limited cPanel host doesn't fail the run.
+          if [ "$FULL" = "true" ]; then
+            UPLOAD="mirror -R out/ '$TARGET/';"
+          else
+            # Live-only: two small files. Pages that can't read the JSON mid-upload
+            # keep their built-in figures and retry in 5 minutes.
+            UPLOAD="mkdir -p -f '$TARGET/live'; mput -O '$TARGET/live' live-out/live/waits.json live-out/live/top.json; put -O '$TARGET' live-out/search-index.json;"
+          fi
           attempt=1
           until [ "$attempt" -gt 3 ]; do
             echo "Deploy attempt $attempt/3..."
@@ -166,7 +210,7 @@ jobs:
               set sftp:auto-confirm yes;
               set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/id_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -p $SSH_PORT';
               open -u '$CPANEL_USER,' 'sftp://$CPANEL_HOST';
-              mirror -R out/ '$TARGET/';
+              $UPLOAD
               bye
             "; then
               echo "Deploy succeeded on attempt $attempt."
@@ -191,3 +235,14 @@ jobs:
         with:
           path: .last-deploy
           key: last-deploy-${{ github.run_id }}
+
+      - name: Record full-build timestamp
+        if: steps.ssh.outputs.reachable == 'true' && steps.mode.outputs.full == 'true'
+        run: date +%s > .last-full
+
+      - name: Save full-build timestamp
+        if: steps.ssh.outputs.reachable == 'true' && steps.mode.outputs.full == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .last-full
+          key: last-full-${{ github.run_id }}

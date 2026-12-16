@@ -57,8 +57,10 @@ export default function MethodologyPage() {
         PM Pediatric Care, Exer Urgent Care, Ohio State and Nationwide Children&apos;s each take one page request per round.
         Requests to any one website are made one at a time; different websites are read side by side so a round stays
         short. For each clinic it records the published wait (or patient count), the number of patients in line where
-        available, today&apos;s hours as published, and whether the clinic is open, closed or not posting a figure. Pages on
-        this site are then rebuilt.
+        available, today&apos;s hours as published, and whether the clinic is open, closed or not posting a figure. The
+        latest figures are then published as one file that every page loads, so the waits you see are from the latest
+        round even though the pages themselves (history charts, typical-wait charts and city summaries) are rebuilt every
+        three hours.
       </p>
       <h2>What each figure means</h2>
       <ul>

@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/site";
 import { stateBySlug } from "@/lib/states";
-import { byWait, getBrands, getCitiesByState, getClinicsByState, hasWait, statesWithClinics } from "@/lib/data/clinics";
+import { getBrands, getCitiesByState, getClinicsByState, hasWait, statesWithClinics } from "@/lib/data/clinics";
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
-import { METRIC_ORDER, clinicMetric, isCountMetric } from "@/lib/metrics";
+import { clinicMetric, isCountMetric } from "@/lib/metrics";
 import { BestLines } from "@/components/BestLines";
 
 export function generateStaticParams() {
@@ -36,9 +36,9 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const cities = getCitiesByState(s.code);
   const brands = getBrands().filter((b) => b.states.includes(s.code) && b.category === "urgent_care");
   const latest = clinics.reduce<string | null>((m, c) => (c.scraped_at && (!m || c.scraped_at > m) ? c.scraped_at : m), null);
-  // Top 15 per metric: each kind of figure is ranked only against its own kind.
-  const shortest = METRIC_ORDER.flatMap((m) => posting.filter((c) => clinicMetric(c) === m).sort(byWait).slice(0, 15));
-  const hasCount = shortest.some((c) => isCountMetric(clinicMetric(c)));
+  // Top 15 per metric, picked in the browser from the live waits: each kind of
+  // figure is ranked only against its own kind.
+  const hasCount = clinics.some((c) => isCountMetric(clinicMetric(c)));
   const vets = getClinicsByState(s.code, "vet");
 
   return (
@@ -64,7 +64,12 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
           {hasCount ? "; patient counts are sorted by fewest in line" : ""}.
         </p>
         <div className="mt-4">
-          {shortest.length ? <ClinicTable clinics={shortest} /> : <p className="text-ink/60">No clinic in {s.name} is posting a wait right now (most are probably closed).</p>}
+          <ClinicTable
+            clinics={clinics}
+            postingOnly
+            limit={15}
+            empty={<p className="text-ink/60">No clinic in {s.name} is posting a wait right now (most are probably closed).</p>}
+          />
         </div>
       </section>
 

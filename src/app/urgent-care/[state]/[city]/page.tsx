@@ -9,7 +9,7 @@ import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
 import { METRICS, clinicMetric, isCountMetric } from "@/lib/metrics";
 import { bestPerMetric } from "@/components/BestLines";
-import { clinicWaitText } from "@/components/WaitValue";
+import { clinicWaitText } from "@/lib/data/clinics";
 
 export function generateStaticParams() {
   return getCities().map((c) => ({ state: STATE_BY_CODE[c.state].slug, city: c.slug }));

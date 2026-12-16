@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/site";
-import { byCategory, byWait, getClinicsByState, hasWait, statesWithClinics } from "@/lib/data/clinics";
+import { byCategory, getClinicsByState, statesWithClinics } from "@/lib/data/clinics";
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { NearMeClient } from "@/components/NearMeClient";
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 
 export default function VetIndex() {
   const vets = byCategory("vet");
-  const posting = vets.filter(hasWait).sort(byWait);
   const states = statesWithClinics("vet");
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -35,14 +34,12 @@ export default function VetIndex() {
           <NearMeClient kind="v" />
         </div>
       </section>
-      {posting.length > 0 && (
-        <section>
-          <h2 className="text-2xl font-bold">Posting a wait right now</h2>
-          <div className="mt-4">
-            <ClinicTable clinics={posting.slice(0, 20)} showState />
-          </div>
-        </section>
-      )}
+      <section>
+        <h2 className="text-2xl font-bold">Posting a wait right now</h2>
+        <div className="mt-4">
+          <ClinicTable clinics={vets} showState postingOnly limit={20} empty={<p className="text-ink/60">No emergency vet is posting a wait right now.</p>} />
+        </div>
+      </section>
       <section>
         <h2 className="text-2xl font-bold">By state</h2>
         <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">

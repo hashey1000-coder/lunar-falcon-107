@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_URL } from "@/lib/site";
-import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait } from "@/lib/data/clinics";
+import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait, clinicWaitText, toLiveRow } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
-import { clinicMetric, isCountMetric, metricLong, METRICS } from "@/lib/metrics";
+import { clinicMetric, isCountMetric, METRICS } from "@/lib/metrics";
 import { CATEGORY_LABEL } from "@/lib/categories";
-import { formatUsTime, hostOf, telHref } from "@/lib/utils";
-import { WaitValue, statusText, clinicWaitText } from "@/components/WaitValue";
+import { hostOf, telHref } from "@/lib/utils";
+import { WaitValue } from "@/components/WaitValue";
+import { ClinicLiveFacts, ClinicLiveStatus } from "@/components/ClinicLive";
 import { WaitTrendChart } from "@/components/WaitTrendChart";
 import { HourlyChart } from "@/components/HourlyChart";
 import { ClinicHistory } from "@/components/ClinicHistory";
@@ -47,7 +48,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
   const nearby = getNearby(c, 6);
   const city = vet ? null : getCity(c.state, c.city_slug);
   const weekly = c.weekly_hours ? (JSON.parse(c.weekly_hours) as Record<string, string>) : null;
-  const live = hasWait(c);
+  const liveC = toLiveRow(c);
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([c.name, c.address, c.city, c.state, c.zip].filter(Boolean).join(", "))}`;
   const isClockwise = c.source === "clockwise";
   const brand = c.brand_name ?? "the clinic";
@@ -121,20 +122,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
 
       <section className="card p-6 md:p-8">
         <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-start">
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand">{live ? (isCount ? "In line right now" : "Wait right now") : "Current status"}</p>
-            <WaitValue c={c} size="lg" />
-            {live && <p className="text-sm text-ink/70 max-w-2xl">{metricLong(metric)}</p>}
-            {!live && (
-              <p className="text-sm text-ink/70 max-w-2xl">
-                {c.fresh && c.status === "closed"
-                  ? "The clinic's own system or website shows it as closed right now."
-                  : c.fresh
-                    ? `${statusText(c)}: the clinic isn't publishing an estimate at the moment (it may be closed, at capacity, or have online check-in switched off).`
-                    : "We don't have a recent reading for this clinic. Call the clinic or check its own website."}
-              </p>
-            )}
-          </div>
+          <ClinicLiveStatus c={liveC} />
           <div className="flex flex-col gap-2 md:w-60">
             {c.checkin_url && (
               <a href={c.checkin_url} rel="noopener nofollow" className="rounded-full bg-brand px-5 py-3 text-center font-semibold text-white hover:bg-brand-dark">
@@ -152,20 +140,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
           </div>
         </div>
         <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm border-t border-line pt-5">
-          {isClockwise && !isCount && (
-            <div>
-              <dt className="text-ink/55">Patients in line</dt>
-              <dd className="font-semibold">{c.fresh && c.status === "open" && c.queue_length !== null ? c.queue_length : "—"}</dd>
-            </div>
-          )}
-          <div>
-            <dt className="text-ink/55">Today&apos;s hours</dt>
-            <dd className="font-semibold">{c.fresh && c.hours_text ? c.hours_text : "—"}</dd>
-          </div>
-          <div>
-            <dt className="text-ink/55">We checked</dt>
-            <dd className="font-semibold">{formatUsTime(c.scraped_at, c.tz)}</dd>
-          </div>
+          <ClinicLiveFacts c={liveC} showQueue={isClockwise && !isCount} />
           <div>
             <dt className="text-ink/55">Source</dt>
             <dd className="font-semibold">{st.source}</dd>

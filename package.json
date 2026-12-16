@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev -p 5462",
     "prebuild": "tsx scripts/generate-search-index.ts",
-    "build": "next build",
+    "build": "next build && tsx scripts/export-live.ts",
     "start": "next start",
     "lint": "eslint",
     "scrape": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/scrape.ts",
@@ -13,7 +13,8 @@
     "build-epic-clinics": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/build-epic-list.ts",
     "build-site-clinics": "tsx scripts/build-site-list.ts",
     "seed": "tsx scripts/seed.ts",
-    "crawl-clockwise": "tsx scripts/crawl-clockwise.ts"
+    "crawl-clockwise": "tsx scripts/crawl-clockwise.ts",
+    "export-live": "tsx scripts/export-live.ts && tsx scripts/generate-search-index.ts out"
   },
   "dependencies": {
     "@types/better-sqlite3": "^9.6.0",

@@ -1,63 +1,9 @@
 import { getDb } from "../db";
-import { haversineKm, midpoint, miles } from "../utils";
+export * from "./wait-logic";
+import { haversineKm, miles } from "../utils";
 import type { Category } from "../categories";
+import { hasWait, type Clinic, type ClinicWithWait, type WaitReading } from "./wait-logic";
 import { STATES, type StateInfo } from "../states";
-import { clinicMetric, isCountMetric } from "../metrics";
-
-export interface Clinic {
-  id: string;
-  source: string;
-  source_id: string;
-  name: string;
-  slug: string;
-  category: Category;
-  brand_id: string | null;
-  brand_name: string | null;
-  brand_slug: string | null;
-  address: string | null;
-  city: string;
-  city_slug: string;
-  state: string;
-  zip: string | null;
-  phone: string | null;
-  lat: number;
-  lng: number;
-  tz: string;
-  checkin_url: string | null;
-  website: string | null;
-  /** JSON: { monday: "8:00AM - 8:00PM", … } where the source publishes a week (CityMD). */
-  weekly_hours: string | null;
-  /** The metric this clinic's readings use (metrics.ts clinicMetric). */
-  wait_metric: string | null;
-}
-
-export type Status = "open" | "closed" | "unavailable" | "hidden";
-
-export interface ClinicWithWait extends Clinic {
-  metric: string | null;
-  status: Status | null;
-  wait_low: number | null;
-  wait_high: number | null;
-  queue_length: number | null;
-  hours_text: string | null;
-  wait_text: string | null;
-  scraped_at: string | null;
-  /** 1 when the latest reading is recent enough to show as current. */
-  fresh: number;
-}
-
-export interface WaitReading {
-  id: number;
-  clinic_id: string;
-  metric: string;
-  status: Status;
-  wait_low: number | null;
-  wait_high: number | null;
-  queue_length: number | null;
-  hours_text: string | null;
-  wait_text: string | null;
-  scraped_at: string;
-}
 
 /** A reading older than this is not shown as current. */
 const FRESH_WINDOW = "-2 hours";
@@ -78,27 +24,6 @@ export function getAllClinics(): ClinicWithWait[] {
     )
     .all() as ClinicWithWait[];
   return _all;
-}
-
-/**
- * Fresh reading with a published figure (clinic open and posting): a wait in
- * minutes, or for a count metric (patients in line) a head count.
- */
-export function hasWait(c: ClinicWithWait): boolean {
-  if (c.fresh !== 1 || c.status !== "open") return false;
-  if (isCountMetric(clinicMetric(c))) return c.queue_length !== null;
-  return c.wait_low !== null || c.wait_high !== null;
-}
-
-export function sortKey(c: ClinicWithWait): number {
-  if (!hasWait(c)) return Number.MAX_SAFE_INTEGER;
-  if (isCountMetric(clinicMetric(c))) return c.queue_length! * 1000;
-  return midpoint(c.wait_low, c.wait_high)! * 1000 + (c.wait_high ?? 0);
-}
-
-/** Sort by published figure (only meaningful within one metric). */
-export function byWait(a: ClinicWithWait, b: ClinicWithWait): number {
-  return sortKey(a) - sortKey(b) || a.name.localeCompare(b.name);
 }
 
 export function byCategory(cat: Category): ClinicWithWait[] {

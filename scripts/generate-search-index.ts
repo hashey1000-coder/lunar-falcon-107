@@ -36,6 +36,8 @@ const clinics = getAllClinics().map((c) => ({
     : { x: c.fresh ? c.status : "nodata" }),
 }));
 const cities = getCities().map((c) => ({ n: c.name, st: c.state, p: `/urgent-care/${STATE_BY_CODE[c.state].slug}/${c.slug}/`, k: c.count }));
-const out = path.join(process.cwd(), "public", "search-index.json");
+// Optional output directory (default public/, before `next build`); the
+// 30-minute live update writes it straight into out/.
+const out = path.join(process.argv[2] ?? path.join(process.cwd(), "public"), "search-index.json");
 fs.writeFileSync(out, JSON.stringify({ clinics, cities }));
-console.log(`Wrote ${clinics.length} clinics + ${cities.length} cities to public/search-index.json`);
+console.log(`Wrote ${clinics.length} clinics + ${cities.length} cities to ${out}`);

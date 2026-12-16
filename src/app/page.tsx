@@ -1,13 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
-import { byCategory, byWait, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
+import { byCategory, topPosting, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
 import { SearchBar } from "@/components/SearchBar";
+import { LiveCheckedTime, LivePostingCount } from "@/components/LiveSummary";
 import { ClinicTable } from "@/components/ClinicTable";
 import { FAQ } from "@/components/FAQ";
 import { FAQ_ITEMS } from "@/lib/faq-data";
-import { formatUsTime } from "@/lib/utils";
 import { clinicMetric, type MetricType } from "@/lib/metrics";
 
 export const metadata: Metadata = { alternates: pageAlternates("/") };
@@ -26,13 +26,18 @@ export default function HomePage() {
   const posting = uc.filter(hasWait);
   const updated = getLatestScrapeTime();
   // One list per metric: different measures are never ranked together.
-  const best = (m: MetricType, n: number) => posting.filter((c) => clinicMetric(c) === m).sort(byWait).slice(0, n);
-  const shortestCw = best("clockwise_range", 12);
-  const shortestCityMd = best("citymd_walkin", 6);
-  const shortestEpic = best("epic_omw", 8);
-  const shortestPmp = best("pmp_walkin", 6);
-  const shortestSite = best("website_posted", 6);
-  const fewestInLine = best("patients_in_line", 8);
+  // Each list renders the build's top clinics, then is replaced in the browser
+  // by the same list from /live/top.json, rewritten every scrape (pages are
+  // rebuilt only a few times a day). A section shows when any clinic uses
+  // that kind of figure, even if none was posting at build time.
+  const has = (m: MetricType) => uc.some((c) => clinicMetric(c) === m);
+  const best = (m: MetricType) => (has(m) ? topPosting(uc, m) : []);
+  const shortestCw = best("clockwise_range");
+  const shortestCityMd = best("citymd_walkin");
+  const shortestEpic = best("epic_omw");
+  const shortestPmp = best("pmp_walkin");
+  const shortestSite = best("website_posted");
+  const fewestInLine = best("patients_in_line");
   const states = statesWithClinics().map((s) => ({ s, n: getClinicsByState(s.code).length, p: getClinicsByState(s.code).filter(hasWait).length }));
   const topCities = [...getCities()].sort((a, b) => b.count - a.count).slice(0, 18);
 
@@ -50,14 +55,16 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 text-lg text-ink/70 max-w-2xl">
               Live wait estimates from <strong className="text-ink">{uc.length.toLocaleString("en-US")}</strong> urgent care clinics
-              that publish them through their own check-in systems or websites. <strong className="text-ink">{posting.length.toLocaleString("en-US")}</strong>{" "}
+              that publish them through their own check-in systems or websites. <strong className="text-ink">
+                <LivePostingCount built={posting.length} />
+              </strong>{" "}
               were posting a wait when we last checked.
             </p>
             <div className="mt-7 max-w-xl">
               <SearchBar />
             </div>
             <p className="mt-4 text-sm text-ink/60">
-              Last checked {formatUsTime(updated, "America/New_York")} ·{" "}
+              Last checked <LiveCheckedTime built={updated} tz="America/New_York" /> ·{" "}
               <Link href="/near-me/" className="link">
                 Urgent care near me
               </Link>{" "}
@@ -88,11 +95,11 @@ export default function HomePage() {
           system. A short wait far away won&apos;t help you: <Link href="/near-me/" className="link">check what&apos;s near you</Link>.
         </p>
         <div className="mt-6">
-          {shortestCw.length ? <ClinicTable clinics={shortestCw} showState /> : <p className="text-ink/60">No clinic is posting a wait right now.</p>}
+          <ClinicTable clinics={shortestCw} liveTop="clockwise_range" showState postingOnly limit={12} empty={<p className="text-ink/60">No clinic is posting a wait right now.</p>} />
         </div>
       </section>
 
-      {shortestCityMd.length > 0 && (
+      {has("citymd_walkin") && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">CityMD (New York and New Jersey): shortest posted walk-in waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -100,12 +107,12 @@ export default function HomePage() {
             it separately. <Link href="/brands/citymd/" className="link">All CityMD locations</Link>
           </p>
           <div className="mt-6">
-            <ClinicTable clinics={shortestCityMd} showState />
+            <ClinicTable clinics={shortestCityMd} liveTop="citymd_walkin" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
       )}
 
-      {shortestEpic.length > 0 && (
+      {has("epic_omw") && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Health system urgent cares: shortest waits in MyChart On My Way</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -115,12 +122,12 @@ export default function HomePage() {
             <Link href="/data-sources/" className="link">Which health systems</Link>
           </p>
           <div className="mt-6">
-            <ClinicTable clinics={shortestEpic} showState />
+            <ClinicTable clinics={shortestEpic} liveTop="epic_omw" showState postingOnly limit={8} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
       )}
 
-      {shortestPmp.length > 0 && (
+      {has("pmp_walkin") && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">PM Pediatric Care: shortest estimated walk-in waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -129,12 +136,12 @@ export default function HomePage() {
             above. <Link href="/brands/pm-pediatric-care/" className="link">All PM Pediatric Care locations</Link>
           </p>
           <div className="mt-6">
-            <ClinicTable clinics={shortestPmp} showState />
+            <ClinicTable clinics={shortestPmp} liveTop="pmp_walkin" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
       )}
 
-      {shortestSite.length > 0 && (
+      {has("website_posted") && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Health system websites: shortest posted waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -143,12 +150,12 @@ export default function HomePage() {
             posted and list it separately. <Link href="/data-sources/" className="link">Which health systems</Link>
           </p>
           <div className="mt-6">
-            <ClinicTable clinics={shortestSite} showState />
+            <ClinicTable clinics={shortestSite} liveTop="website_posted" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
       )}
 
-      {fewestInLine.length > 0 && (
+      {has("patients_in_line") && (
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Fewest patients in line right now</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -157,7 +164,7 @@ export default function HomePage() {
             other, by fewest in line. <Link href="/methodology/" className="link">What a patient count tells you</Link>
           </p>
           <div className="mt-6">
-            <ClinicTable clinics={fewestInLine} showState />
+            <ClinicTable clinics={fewestInLine} liveTop="patients_in_line" showState postingOnly limit={8} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
       )}
