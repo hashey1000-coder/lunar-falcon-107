@@ -39,14 +39,26 @@ export default function MethodologyPage() {
         departments, labs, imaging and virtual visits. A clinic that also appears in another source is listed once. The
         systems are credited on the <Link href="/data-sources/">data sources</Link> page.
       </p>
+      <p>
+        A few chains and health systems publish waits on their own websites, and we list those too: Fast Pace Health (whose
+        ClockwiseMD clinics don&apos;t appear on ClockwiseMD&apos;s group pages, so we take each clinic&apos;s ClockwiseMD id from
+        Fast Pace&apos;s location finder and read the same estimate ClockwiseMD publishes), PM Pediatric Care, Exer Urgent Care
+        in California, and, in central Ohio, Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital. We list
+        the locations those sites show a wait or patient count for; behavioral-health, orthopedic, primary-care-only and
+        virtual locations are left out. A location already listed from another source is listed once.
+      </p>
       <h2>How estimates are collected</h2>
       <p>
         About every 30 minutes a script requests each clinic group&apos;s public page in turn, no faster than one request per
         second, plus CityMD&apos;s two public location and wait-time files, plus each health system&apos;s On My Way page
         (one page load and one request per urgent care reason for visit, one at a time, no faster than one request per
-        second). For each clinic it records the published wait,
-        the number of patients in line where available, today&apos;s hours as published, and whether the clinic is open,
-        closed or not posting a wait. Pages on this site are then rebuilt.
+        second). Fast Pace Health clinics are read one at a time from ClockwiseMD&apos;s public per-clinic wait feed, no faster
+        than one request per second, and not between 10 pm and 6 am local time, when none of them is open.
+        PM Pediatric Care, Exer Urgent Care, Ohio State and Nationwide Children&apos;s each take one page request per round.
+        Requests to any one website are made one at a time; different websites are read side by side so a round stays
+        short. For each clinic it records the published wait (or patient count), the number of patients in line where
+        available, today&apos;s hours as published, and whether the clinic is open, closed or not posting a figure. Pages on
+        this site are then rebuilt.
       </p>
       <h2>What each figure means</h2>
       <ul>
@@ -62,13 +74,28 @@ export default function MethodologyPage() {
         minutes (a lower and an upper figure) and let MyChart word it on screen; for those we write the same range out the
         way MyChart does, for example &ldquo;1h 15min - 1h 30min&rdquo;. For sorting only, we use the middle of a range (for
         &ldquo;20 minutes or less&rdquo;, the middle of 0 to 20). Clinics with different kinds of figures are always listed in
-        separate tables, and &ldquo;shortest wait&rdquo; is worked out separately for each kind.
+        separate tables, and &ldquo;shortest wait&rdquo; is worked out separately for each kind. PM Pediatric Care&apos;s
+        figure is shown as its website shows it (&ldquo;No Wait&rdquo;, &ldquo;15 Min&rdquo;, &ldquo;45 Min+&rdquo;), and the
+        Ohio State and Nationwide Children&apos;s figures as their websites word them (&ldquo;4 &ndash; 24 mins&rdquo;); a posted
+        text we can&apos;t read as a time is left out rather than guessed.
+      </p>
+      <h2>Patients in line</h2>
+      <p>
+        Some clinics publish how many patients are waiting instead of a time: Exer Urgent Care&apos;s website, and several
+        health systems whose MyChart On My Way page says &ldquo;3 patients currently waiting&rdquo;. We show this as
+        &ldquo;3 people in line&rdquo; or &ldquo;No one in line&rdquo;, in its own table. A head count is not a wait: three
+        people ahead of you could mean ten minutes or an hour, depending on why they came and how many clinicians are
+        working, and patients with appointments or more serious symptoms may be seen first. So patient counts are never
+        converted to minutes, never mixed into wait-time rankings, and get their own &ldquo;fewest in line&rdquo; line. Their
+        time-of-day chart shows the average number in line by hour. ClockwiseMD clinics also publish a patients-in-line
+        figure next to their estimated wait; there it is shown alongside the wait, not instead of it.
       </p>
       <h2>Checks</h2>
       <ul>
         <li>Waits below zero or above {PLAUSIBLE_MAX_MINUTES / 60} hours are rejected as source errors.</li>
         <li>A reading more than two hours old is not shown as current.</li>
         <li>When a clinic isn&apos;t posting an estimate, we say so instead of showing an old number.</li>
+        <li>An Exer patient count whose own timestamp is more than 90 minutes old is not used.</li>
       </ul>
       <h2>History and time-of-day charts</h2>
       <p>

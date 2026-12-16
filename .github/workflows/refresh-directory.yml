@@ -1,0 +1,57 @@
+name: Refresh clinic directory
+
+# Weekly: re-crawl ClockwiseMD's group pages and re-check every Epic On My Way
+# org, then commit src/data/clinics-us.json if it changed. Runs in the US
+# afternoon (20:00 UTC = 3 pm Eastern / noon Pacific in winter) so clinics are
+# open and posting waits. Clinics already listed are never dropped for not
+# posting a wait; only clinics their source no longer lists go (named in the log).
+# The 30-minute Scrape & Deploy run picks up the new directory on its next run.
+
+on:
+  schedule:
+    - cron: "0 20 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-directory
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --prefer-offline --no-audit --no-fund
+
+      # ~1,600 group pages, one every 2 s: about 70 minutes.
+      - name: Crawl ClockwiseMD groups
+        run: npm run crawl-clockwise -- "$RUNNER_TEMP/clockwise-groups"
+
+      - name: Rebuild ClockwiseMD + CityMD rows
+        run: npm run build-clinics -- "$RUNNER_TEMP/clockwise-groups"
+
+      - name: Re-check Epic On My Way orgs
+        run: npm run build-epic-clinics
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- src/data/clinics-us.json src/data/active-groups.json; then
+            echo "Directory unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/clinics-us.json src/data/active-groups.json
+          git commit -m "Weekly clinic directory refresh"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

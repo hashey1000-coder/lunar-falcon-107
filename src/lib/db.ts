@@ -106,4 +106,8 @@ function initSchema(db: Database.Database) {
     const cols = db.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[];
     if (!cols.some((c) => c.name === "wait_text")) db.exec(`ALTER TABLE ${t} ADD COLUMN wait_text TEXT`);
   }
+  // wait_metric: the metric this clinic's readings use (see metrics.ts
+  // clinicMetric). Added when sources stopped mapping one-to-one to metrics.
+  const ccols = db.prepare(`PRAGMA table_info(clinics)`).all() as { name: string }[];
+  if (!ccols.some((c) => c.name === "wait_metric")) db.exec(`ALTER TABLE clinics ADD COLUMN wait_metric TEXT`);
 }

@@ -41,6 +41,12 @@ export interface OmwOrg {
    * the clinic's brand (default: the org name).
    */
   brands?: { match: string; name: string }[];
+  /**
+   * "patients_in_line": the org's urgent cares show "N patients currently
+   * waiting" (WaitTimeFormat 3) instead of a time; the count is published
+   * under the patients-in-line metric. Default: a time (epic_omw).
+   */
+  metric?: "patients_in_line";
   note?: string;
 }
 
@@ -249,8 +255,21 @@ export function omwDisplayText(d: OmwDepartment): string | null {
   return `${fmtOmwMinutes(lo)} - ${fmtOmwMinutes(hi)}`;
 }
 
+/** "3 patients currently waiting" / "1 patient currently waiting" → 3 / 1 (format 3 only). */
+export function omwCount(d: Pick<OmwDepartment, "WaitTimeFormat" | "WaitTimeDisplayString">): number | null {
+  if (d.WaitTimeFormat !== 3) return null;
+  const m = (d.WaitTimeDisplayString ?? "").trim().match(/^(\d+)\s+patients?\b/i);
+  return m ? Number(m[1]) : null;
+}
+
 /** The department's wait is actually displayed by MyChart right now. */
 export const showsWait = (d: OmwDepartment) => d.CanShowWaitInfo && d.WaitTimeFormat !== 3 && !!omwDisplayText(d);
+
+/** The department's patient count is actually displayed by MyChart right now. */
+export const showsCount = (d: OmwDepartment) => d.CanShowWaitInfo && omwCount(d) !== null;
+
+/** What this org publishes for a department: a time, or (count orgs) a head count. */
+export const showsFigure = (org: Pick<OmwOrg, "metric">, d: OmwDepartment) => (org.metric === "patients_in_line" ? showsCount(d) : showsWait(d));
 
 /**
  * Departments for one org's urgent-care reasons, keyed by departmentKey.
@@ -265,7 +284,7 @@ export function collectDepartments(org: OmwOrg, lists: { rfv: OmwOrg["urgentRfvs
       if (rfv.requireUrgentName && !URGENT_NAME.test(d.Name)) continue;
       const k = departmentKey(d);
       const prev = out.get(k);
-      if (!prev || (!showsWait(prev) && showsWait(d))) out.set(k, d);
+      if (!prev || (!showsFigure(org, prev) && showsFigure(org, d))) out.set(k, d);
     }
   }
   return out;
@@ -292,22 +311,29 @@ export interface OmwState {
   status: Status;
   low: number | null;
   high: number | null;
+  /** Patients waiting (count orgs only). */
+  queue: number | null;
   text: string | null;
   hours: string | null;
 }
 
-/** Interpret one department's live fields. */
-export function readOmwState(d: OmwDepartment): OmwState {
+/** Interpret one department's live fields (for a count org, the head count). */
+export function readOmwState(d: OmwDepartment, org?: Pick<OmwOrg, "metric">): OmwState {
   const hours = omwHoursText(d);
-  const text = omwDisplayText(d);
-  if (!d.IsOpenNow && !d.IsAlwaysOpen) return { status: "closed", low: null, high: null, text: null, hours };
+  const none = { low: null, high: null, queue: null, text: null, hours };
+  if (!d.IsOpenNow && !d.IsAlwaysOpen) return { status: "closed", ...none };
   // MyChart only renders the wait when CanShowWaitInfo is set.
-  if (!d.CanShowWaitInfo) return { status: "hidden", low: null, high: null, text: null, hours };
-  // Format 3 is "patients in line", not a time: not something we publish.
-  if (d.WaitTimeFormat === 3) return { status: "unavailable", low: null, high: null, text: null, hours };
+  if (!d.CanShowWaitInfo) return { status: "hidden", ...none };
+  if (org?.metric === "patients_in_line") {
+    const n = omwCount(d);
+    return n === null ? { status: "unavailable", ...none } : { status: "open", ...none, queue: n };
+  }
+  // Format 3 is "patients in line", not a time: only count orgs publish it.
+  if (d.WaitTimeFormat === 3) return { status: "unavailable", ...none };
+  const text = omwDisplayText(d);
   const p = parseOmwDisplay(text);
-  if (!p || !text) return { status: "unavailable", low: null, high: null, text: null, hours };
-  return { status: "open", low: p.low, high: p.high, text, hours };
+  if (!p || !text) return { status: "unavailable", ...none };
+  return { status: "open", low: p.low, high: p.high, queue: null, text, hours };
 }
 
 export function omwPhone(d: OmwDepartment): string | null {

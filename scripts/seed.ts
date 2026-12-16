@@ -6,6 +6,7 @@
 import { getDb } from "../src/lib/db";
 import clinicsJson from "../src/data/clinics-us.json";
 import type { DirectoryClinic } from "./build-clinic-list";
+import { metricForSource } from "../src/lib/metrics";
 
 export function seed(): { clinics: number; brands: number; removed: number } {
   const db = getDb();
@@ -14,12 +15,12 @@ export function seed(): { clinics: number; brands: number; removed: number } {
     `INSERT INTO brands (id, name, slug) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET name = excluded.name, slug = excluded.slug`
   );
   const upsertClinic = db.prepare(
-    `INSERT INTO clinics (id, source, source_id, name, slug, category, brand_id, address, city, city_slug, state, zip, phone, lat, lng, tz, checkin_url, website, weekly_hours)
-     VALUES (@id, @source, @source_id, @name, @slug, @category, @brand_id, @address, @city, @city_slug, @state, @zip, @phone, @lat, @lng, @tz, @checkin_url, @website, @weekly_hours)
+    `INSERT INTO clinics (id, source, source_id, name, slug, category, brand_id, address, city, city_slug, state, zip, phone, lat, lng, tz, checkin_url, website, weekly_hours, wait_metric)
+     VALUES (@id, @source, @source_id, @name, @slug, @category, @brand_id, @address, @city, @city_slug, @state, @zip, @phone, @lat, @lng, @tz, @checkin_url, @website, @weekly_hours, @wait_metric)
      ON CONFLICT(id) DO UPDATE SET source = excluded.source, source_id = excluded.source_id, name = excluded.name, slug = excluded.slug,
        category = excluded.category, brand_id = excluded.brand_id, address = excluded.address, city = excluded.city, city_slug = excluded.city_slug,
        state = excluded.state, zip = excluded.zip, phone = excluded.phone, lat = excluded.lat, lng = excluded.lng, tz = excluded.tz,
-       checkin_url = excluded.checkin_url, website = excluded.website, weekly_hours = excluded.weekly_hours`
+       checkin_url = excluded.checkin_url, website = excluded.website, weekly_hours = excluded.weekly_hours, wait_metric = excluded.wait_metric`
   );
   let removed = 0;
   const tx = db.transaction(() => {
@@ -57,6 +58,7 @@ export function seed(): { clinics: number; brands: number; removed: number } {
         checkin_url: c.checkinUrl,
         website: c.website,
         weekly_hours: c.weeklyHours ? JSON.stringify(c.weeklyHours) : null,
+        wait_metric: c.metric ?? metricForSource(c.source),
       });
     }
     db.prepare("DELETE FROM brands WHERE id NOT IN (SELECT DISTINCT brand_id FROM clinics WHERE brand_id IS NOT NULL)").run();

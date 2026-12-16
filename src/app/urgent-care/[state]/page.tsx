@@ -7,6 +7,8 @@ import { byWait, getBrands, getCitiesByState, getClinicsByState, hasWait, states
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
+import { METRIC_ORDER, clinicMetric, isCountMetric } from "@/lib/metrics";
+import { BestLines } from "@/components/BestLines";
 
 export function generateStaticParams() {
   return statesWithClinics().map((s) => ({ state: s.slug }));
@@ -34,7 +36,9 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const cities = getCitiesByState(s.code);
   const brands = getBrands().filter((b) => b.states.includes(s.code) && b.category === "urgent_care");
   const latest = clinics.reduce<string | null>((m, c) => (c.scraped_at && (!m || c.scraped_at > m) ? c.scraped_at : m), null);
-  const shortest = [...posting].sort(byWait).slice(0, 15);
+  // Top 15 per metric: each kind of figure is ranked only against its own kind.
+  const shortest = METRIC_ORDER.flatMap((m) => posting.filter((c) => clinicMetric(c) === m).sort(byWait).slice(0, 15));
+  const hasCount = shortest.some((c) => isCountMetric(clinicMetric(c)));
   const vets = getClinicsByState(s.code, "vet");
 
   return (
@@ -48,11 +52,17 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
           <strong className="text-ink">{posting.length}</strong> {posting.length === 1 ? "was" : "were"} posting a wait when we
           last checked ({formatUsTime(latest, s.tz)}).
         </p>
+        <BestLines clinics={clinics} showPlace />
       </div>
 
       <section>
-        <h2 className="text-2xl font-bold">Shortest posted waits in {s.name} right now</h2>
-        <p className="mt-1 text-sm text-ink/60">Sorted by the clinic&apos;s own estimate. Different sources are listed separately.</p>
+        <h2 className="text-2xl font-bold">
+          Shortest posted waits{hasCount ? " and fewest in line" : ""} in {s.name} right now
+        </h2>
+        <p className="mt-1 text-sm text-ink/60">
+          Sorted by the clinic&apos;s own figure. Different kinds of figures are listed separately
+          {hasCount ? "; patient counts are sorted by fewest in line" : ""}.
+        </p>
         <div className="mt-4">
           {shortest.length ? <ClinicTable clinics={shortest} /> : <p className="text-ink/60">No clinic in {s.name} is posting a wait right now (most are probably closed).</p>}
         </div>

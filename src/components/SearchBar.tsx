@@ -13,10 +13,13 @@ export interface ClinicEntry {
   lo: number;
   /** u = urgent care, v = vet */
   k: "u" | "v";
-  /** w = ClockwiseMD estimate range, c = CityMD posted wait, e = MyChart On My Way */
-  m: "w" | "c" | "e";
+  /**
+   * w = ClockwiseMD estimate range, c = CityMD posted wait, e = MyChart On My Way,
+   * p = PM Pediatric Care walk-in wait, s = health system website, q = patients in line (count)
+   */
+  m: "w" | "c" | "e" | "p" | "s" | "q";
   w?: [number | null, number | null];
-  /** The wait as the source words it (On My Way: "20 minutes or less"). */
+  /** The wait as the source words it (On My Way: "20 minutes or less"; counts: "3 people in line"). */
   t?: string;
   x?: string;
 }

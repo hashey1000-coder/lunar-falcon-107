@@ -1,24 +1,54 @@
 /**
- * One scrape round:
- *  - every ACTIVE ClockwiseMD group page (src/data/active-groups.json),
- *    sequentially, at most one request per second to clockwisemd.com;
+ * One scrape round. Each source runs on its own (they are different hosts, so
+ * they run side by side to keep the round short); requests to any one host
+ * are sequential and spaced out:
+ *  - ClockwiseMD group pages (www.clockwisemd.com): every ACTIVE group
+ *    (src/data/active-groups.json), ≥1 s apart;
+ *  - ClockwiseMD API (api.clockwisemd.com): /v1/hospitals/{id}/waits for
+ *    clinics found on chain websites (gid null in the directory), ≥1 s apart,
+ *    skipping them in the chain's quiet hours (src/data/clockwise-chains.json);
  *  - CityMD's two JSON endpoints;
- *  - each health system's Epic MyChart "On My Way" page (src/data/epic-omw-orgs.json):
- *    one GET plus one POST per urgent-care reason for visit, sequential, at
- *    most one request per second overall.
- * Records one reading per clinic, then prunes raw history to 14 days.
+ *  - each health system's Epic MyChart "On My Way" page
+ *    (src/data/epic-omw-orgs.json): one GET plus one POST per urgent-care
+ *    reason for visit, sequential, ≥1 s apart;
+ *  - PM Pediatric Care's location finder, Exer Urgent Care's locations page,
+ *    Ohio State Wexner's and Nationwide Children's urgent care pages: one
+ *    request each.
+ * Records one reading per clinic, then prunes raw history to 14 days. Prints
+ * the time each source took.
  */
 import { getDb } from "../src/lib/db";
 import { seed } from "./seed";
-import { makeRecorder } from "../src/lib/scrape/record";
+import { makeRecorder, type Reading } from "../src/lib/scrape/record";
 import { fetchGroup, readState } from "../src/lib/scrape/clockwise";
+import { fetchHospitalWaits, readApiWaits, inQuietHours, ClockwiseApiError, type ClockwiseChain } from "../src/lib/scrape/clockwise-api";
 import { fetchCityMdLocations, fetchCityMdWaits, cityMdStatus, todaysHours, CITYMD_TZ } from "../src/lib/scrape/citymd";
 import { openOmw, fetchOmwDepartments, collectDepartments, readOmwState, OmwHttpError, type OmwOrg } from "../src/lib/scrape/epic";
+import { fetchPmpLocations, readPmpState } from "../src/lib/scrape/pmp";
+import { fetchExerPage, readExerState } from "../src/lib/scrape/exer";
+import { fetchOsuLocations, fetchNchLocations, readPostedWait, type SiteLocation } from "../src/lib/scrape/health-sites";
+import { makePacer } from "../src/lib/scrape/pace";
+import { clinicMetric } from "../src/lib/metrics";
 import activeGroups from "../src/data/active-groups.json";
 import epicOrgs from "../src/data/epic-omw-orgs.json";
+import directory from "../src/data/clinics-us.json";
+import chainsJson from "../src/data/clockwise-chains.json";
+import type { DirectoryClinic } from "./build-clinic-list";
 
 const MIN_INTERVAL_MS = 1000;
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+type ClinicRow = { id: string; source: string; source_id: string; tz: string; wait_metric: string | null };
+
+interface SourceResult {
+  name: string;
+  key: string;
+  ok: boolean;
+  readings: number;
+  requests: number;
+  seconds: number;
+  message: string | null;
+  errors: string[];
+}
 
 async function main() {
   const t0 = Date.now();
@@ -28,155 +58,274 @@ async function main() {
 
   const db = getDb();
   const rec = makeRecorder(db);
-  const clinics = db.prepare("SELECT id, source, source_id, tz FROM clinics").all() as { id: string; source: string; source_id: string; tz: string }[];
-  const cw = new Map(clinics.filter((c) => c.source === "clockwise").map((c) => [c.source_id, c]));
-  const cmd = new Map(clinics.filter((c) => c.source === "citymd").map((c) => [c.source_id, c]));
-  const epic = new Map(clinics.filter((c) => c.source === "epic").map((c) => [c.source_id, c]));
+  const clinics = db.prepare("SELECT id, source, source_id, tz, wait_metric FROM clinics").all() as ClinicRow[];
+  const bySource = (src: string) => new Map(clinics.filter((c) => c.source === src).map((c) => [c.source_id, c]));
   const logRun = db.prepare("INSERT INTO scrape_runs (source, ok, readings, message) VALUES (?, ?, ?, ?)");
+  const record = (c: ClinicRow, r: Omit<Reading, "clinicId" | "metric">) => rec.record({ clinicId: c.id, metric: clinicMetric(c), ...r }, c.tz);
 
-  // ── ClockwiseMD ────────────────────────────────────────────────────────────
-  const done = new Set<string>();
-  let cwReadings = 0;
-  const errors: string[] = [];
-  let last = 0;
-  // MAX_GROUPS=n limits the round (for local testing only).
-  const groupList = (activeGroups as number[]).slice(0, Number(process.env.MAX_GROUPS) || undefined);
-  for (const gid of groupList) {
-    const wait = last + MIN_INTERVAL_MS - Date.now();
-    if (wait > 0) await sleep(wait);
-    last = Date.now();
-    try {
-      const r = await fetchGroup(gid);
-      if (r.status === 429) {
-        errors.push(`group ${gid}: 429 rate limited — stopping ClockwiseMD for this round`);
-        break;
+  // Chain-site ClockwiseMD clinics (gid null) are read from the API, not a group page.
+  const dir = directory as unknown as DirectoryClinic[];
+  const apiIds = new Set(dir.filter((c) => c.source === "clockwise" && c.gid === null).map((c) => c.sourceId));
+  const chainOf = new Map<string, ClockwiseChain>();
+  for (const ch of (chainsJson as { chains: (ClockwiseChain & { hospitalIds: number[] })[] }).chains) for (const id of ch.hospitalIds) chainOf.set(String(id), ch);
+
+  // ── ClockwiseMD group pages ────────────────────────────────────────────────
+  async function clockwiseGroups(): Promise<SourceResult> {
+    const ts = Date.now();
+    const cw = new Map([...bySource("clockwise")].filter(([sid]) => !apiIds.has(sid)));
+    const pace = makePacer(MIN_INTERVAL_MS);
+    const done = new Set<string>();
+    let n = 0;
+    const errors: string[] = [];
+    // MAX_GROUPS=n limits the round (for local testing only).
+    const groupList = (activeGroups as number[]).slice(0, Number(process.env.MAX_GROUPS) || undefined);
+    for (const gid of groupList) {
+      try {
+        const r = await pace(() => fetchGroup(gid));
+        if (r.status === 429) {
+          errors.push(`group ${gid}: 429 rate limited — stopping ClockwiseMD for this round`);
+          break;
+        }
+        if (!r.hospitals) {
+          errors.push(`group ${gid}: HTTP ${r.status}`);
+          continue;
+        }
+        db.transaction(() => {
+          for (const h of r.hospitals!) {
+            const c = cw.get(String(h.hospital_id));
+            if (!c || done.has(c.id)) continue;
+            const st = readState(h);
+            const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+            if (res.inserted) {
+              done.add(c.id);
+              n++;
+            } else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+          }
+        })();
+      } catch (e) {
+        errors.push(`group ${gid}: ${(e as Error).message}`);
       }
-      if (!r.hospitals) {
-        errors.push(`group ${gid}: HTTP ${r.status}`);
+    }
+    const missing = cw.size - done.size;
+    return {
+      name: "ClockwiseMD groups",
+      key: "clockwise",
+      ok: errors.length < groupList.length / 2,
+      readings: n,
+      requests: pace.count,
+      seconds: (Date.now() - ts) / 1000,
+      message: [`${groupList.length} groups`, ...(missing ? [`${missing} clinics not found on their group page`] : []), ...errors].slice(0, 5).join("; "),
+      errors,
+    };
+  }
+
+  // ── ClockwiseMD API (chain-site clinics) ───────────────────────────────────
+  async function clockwiseApi(): Promise<SourceResult> {
+    const ts = Date.now();
+    const list = [...bySource("clockwise").values()].filter((c) => apiIds.has(c.source_id));
+    const pace = makePacer(MIN_INTERVAL_MS);
+    let n = 0;
+    let skipped = 0;
+    const errors: string[] = [];
+    for (const c of list) {
+      // In the chain's quiet window (no clinic open) record closed without a request.
+      if (inQuietHours(chainOf.get(c.source_id)?.quietHours, c.tz)) {
+        record(c, { status: "closed", waitLow: null, waitHigh: null, queueLength: null, hoursText: null });
+        skipped++;
+        n++;
         continue;
       }
-      const tx = db.transaction(() => {
-        for (const h of r.hospitals!) {
-          const c = cw.get(String(h.hospital_id));
-          if (!c || done.has(c.id)) continue;
-          const st = readState(h);
-          const res = rec.record(
-            { clinicId: c.id, metric: "clockwise_range", status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours },
-            c.tz
-          );
-          if (res.inserted) {
-            done.add(c.id);
-            cwReadings++;
-          } else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+      try {
+        const w = await pace(() => fetchHospitalWaits(c.source_id));
+        const st = readApiWaits(w, null);
+        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+        if (res.inserted) n++;
+        else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+      } catch (e) {
+        if (e instanceof ClockwiseApiError && e.status === 429) {
+          errors.push(`${c.id}: 429 rate limited — stopping the ClockwiseMD API for this round`);
+          break;
         }
-      });
-      tx();
-    } catch (e) {
-      errors.push(`group ${gid}: ${(e as Error).message}`);
+        errors.push(`${c.id}: ${(e as Error).message}`);
+      }
     }
+    return {
+      name: "ClockwiseMD API (chain sites)",
+      key: "clockwise_api",
+      ok: errors.length < Math.max(1, (list.length - skipped) / 2),
+      readings: n,
+      requests: pace.count,
+      seconds: (Date.now() - ts) / 1000,
+      message: [`${list.length} clinics, ${skipped} in quiet hours (no request)`, ...errors].slice(0, 5).join("; "),
+      errors,
+    };
   }
-  const missing = cw.size - done.size;
-  const cwMsg = [...(missing ? [`${missing} clinics not found on their group page`] : []), ...errors].slice(0, 5).join("; ") || null;
-  logRun.run("clockwise", errors.length < groupList.length / 2 ? 1 : 0, cwReadings, cwMsg);
-  console.log(
-    `  [ClockwiseMD] ${groupList.length} groups → ${cwReadings} readings${missing ? `, ${missing} missing` : ""} (${Math.round((Date.now() - t0) / 1000)}s)`
-  );
-  for (const e of errors.slice(0, 8)) console.log(`      ${e}`);
 
   // ── CityMD ─────────────────────────────────────────────────────────────────
-  try {
-    const [locs, waits] = await Promise.all([fetchCityMdLocations(), fetchCityMdWaits()]);
+  async function cityMd(): Promise<SourceResult> {
+    const ts = Date.now();
+    const cmd = bySource("citymd");
+    const locs = await fetchCityMdLocations();
+    const waits = await fetchCityMdWaits();
     let n = 0;
-    const tx = db.transaction(() => {
+    db.transaction(() => {
       for (const l of locs) {
         const c = cmd.get(l.location_id);
         if (!c) continue;
         const w = waits[l.location_id];
         const status = cityMdStatus(l, w);
         const res = rec.record(
-          {
-            clinicId: c.id,
-            metric: "citymd_walkin",
-            status,
-            waitLow: status === "open" ? w : null,
-            waitHigh: status === "open" ? w : null,
-            queueLength: null,
-            hoursText: todaysHours(l),
-          },
-          CITYMD_TZ
+          { clinicId: c.id, metric: "citymd_walkin", status, waitLow: status === "open" ? w : null, waitHigh: status === "open" ? w : null, queueLength: null, hoursText: todaysHours(l) },
+          CITYMD_TZ,
         );
         if (res.inserted) n++;
       }
-    });
-    tx();
-    logRun.run("citymd", 1, n, null);
-    console.log(`  [CityMD] ${locs.length} locations, ${Object.keys(waits).length} waits → ${n} readings`);
-  } catch (e) {
-    logRun.run("citymd", 0, 0, (e as Error).message);
-    console.log(`  [CityMD] FAILED: ${(e as Error).message}`);
+    })();
+    return { name: "CityMD", key: "citymd", ok: true, readings: n, requests: 2, seconds: (Date.now() - ts) / 1000, message: `${locs.length} locations, ${Object.keys(waits).length} waits`, errors: [] };
   }
 
-  // ── Epic MyChart On My Way ───────────────────────────────────────────────
-  {
-    const te = Date.now();
+  // ── Epic MyChart On My Way ─────────────────────────────────────────────────
+  async function epicOmw(): Promise<SourceResult> {
+    const ts = Date.now();
+    const epic = bySource("epic");
     const orgs = (epicOrgs as { orgs: OmwOrg[] }).orgs.filter((o) => o.urgentRfvs.length);
-    const epicErrors: string[] = [];
+    const errors: string[] = [];
     const seen = new Set<string>();
     let n = 0;
-    let requests = 0;
-    let lastE = 0;
-    const paced = async <T>(fn: () => Promise<T>): Promise<T> => {
-      const wait = lastE + MIN_INTERVAL_MS - Date.now();
-      if (wait > 0) await sleep(wait);
-      lastE = Date.now();
-      requests++;
-      return fn();
-    };
+    // Orgs are read one after another (one pacer), as before.
+    const pace = makePacer(MIN_INTERVAL_MS);
     for (const org of orgs) {
       try {
-        const sess = await paced(() => openOmw(org.base));
+        const sess = await pace(() => openOmw(org.base));
         const lists: Parameters<typeof collectDepartments>[1] = [];
         for (const r of org.urgentRfvs) {
           const rfv = sess.rfvs.find((x) => x.categoryValue === r.categoryValue) ?? sess.rfvs.find((x) => x.title === r.title);
           if (!rfv) {
-            epicErrors.push(`${org.key}: reason "${r.title}" not offered`);
+            errors.push(`${org.key}: reason "${r.title}" not offered`);
             continue;
           }
-          lists.push({ rfv: r, depts: await paced(() => fetchOmwDepartments(sess, rfv.id, org.displayGroupIds)) });
+          lists.push({ rfv: r, depts: await pace(() => fetchOmwDepartments(sess, rfv.id, org.displayGroupIds)) });
         }
-        const tx = db.transaction(() => {
+        db.transaction(() => {
           for (const [key, d] of collectDepartments(org, lists)) {
             const c = epic.get(`${org.key}:${key}`);
             if (!c || seen.has(c.id)) continue;
-            const st = readOmwState(d);
-            const res = rec.record(
-              { clinicId: c.id, metric: "epic_omw", status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: st.hours, waitText: st.text },
-              c.tz
-            );
+            const st = readOmwState(d, org);
+            const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours, waitText: st.text });
             if (res.inserted) {
               seen.add(c.id);
               n++;
-            } else if (res.reason) epicErrors.push(`${c.id}: ${res.reason}`);
+            } else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
           }
-        });
-        tx();
+        })();
       } catch (e) {
         // 403/429 or anything else: skip this org for the round, never retry.
-        epicErrors.push(`${org.key}: ${e instanceof OmwHttpError ? `HTTP ${e.status}` : (e as Error).message}`);
+        errors.push(`${org.key}: ${e instanceof OmwHttpError ? `HTTP ${e.status}` : (e as Error).message}`);
       }
     }
-    const missingE = epic.size - seen.size;
-    const msg = [...(missingE ? [`${missingE} clinics not in their org's list`] : []), ...epicErrors].slice(0, 5).join("; ") || null;
-    logRun.run("epic", epicErrors.length < orgs.length / 2 ? 1 : 0, n, msg);
-    console.log(`  [Epic On My Way] ${orgs.length} orgs, ${requests} requests → ${n} readings${missingE ? `, ${missingE} missing` : ""} (${Math.round((Date.now() - te) / 1000)}s)`);
-    for (const e of epicErrors.slice(0, 8)) console.log(`      ${e}`);
+    const missing = epic.size - seen.size;
+    return {
+      name: "Epic On My Way",
+      key: "epic",
+      ok: errors.length < orgs.length / 2,
+      readings: n,
+      requests: pace.count,
+      seconds: (Date.now() - ts) / 1000,
+      message: [`${orgs.length} orgs`, ...(missing ? [`${missing} clinics not in their org's list`] : []), ...errors].slice(0, 5).join("; "),
+      errors,
+    };
+  }
+
+  // ── PM Pediatric Care ──────────────────────────────────────────────────────
+  async function pmp(): Promise<SourceResult> {
+    const ts = Date.now();
+    const rows = bySource("pmp");
+    const list = await fetchPmpLocations();
+    let n = 0;
+    const errors: string[] = [];
+    db.transaction(() => {
+      for (const l of list) {
+        const c = rows.get(l.locationId);
+        if (!c) continue;
+        const st = readPmpState(l);
+        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: st.hours, waitText: st.text });
+        if (res.inserted) n++;
+        else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+      }
+    })();
+    const missing = rows.size - n;
+    return { name: "PM Pediatric Care", key: "pmp", ok: true, readings: n, requests: 1, seconds: (Date.now() - ts) / 1000, message: [`${list.length} locations`, ...(missing ? [`${missing} listed clinics missing`] : []), ...errors].slice(0, 5).join("; "), errors };
+  }
+
+  // ── Exer Urgent Care ───────────────────────────────────────────────────────
+  async function exer(): Promise<SourceResult> {
+    const ts = Date.now();
+    const rows = bySource("exer");
+    const page = await fetchExerPage();
+    let n = 0;
+    const errors: string[] = [];
+    db.transaction(() => {
+      for (const sv of Object.values(page.solv)) {
+        const c = rows.get(String(sv.post_id));
+        if (!c) continue;
+        const st = readExerState(sv, page.cards.get(String(sv.post_id)));
+        const res = record(c, { status: st.status, waitLow: null, waitHigh: null, queueLength: st.queue, hoursText: st.hours });
+        if (res.inserted) n++;
+        else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+      }
+    })();
+    const missing = rows.size - n;
+    return { name: "Exer Urgent Care", key: "exer", ok: true, readings: n, requests: 1, seconds: (Date.now() - ts) / 1000, message: [`${Object.keys(page.solv).length} locations`, ...(missing ? [`${missing} listed clinics missing`] : []), ...errors].slice(0, 5).join("; "), errors };
+  }
+
+  // ── Health-system websites ─────────────────────────────────────────────────
+  async function site(source: "osu" | "nationwide", name: string, fetcher: () => Promise<SiteLocation[]>): Promise<SourceResult> {
+    const ts = Date.now();
+    const rows = bySource(source);
+    const list = await fetcher();
+    let n = 0;
+    const errors: string[] = [];
+    db.transaction(() => {
+      for (const l of list) {
+        const c = rows.get(l.key);
+        if (!c) continue;
+        const st = readPostedWait(l.posted);
+        // Text we can't read as a time is left out (and logged), not guessed.
+        if (st.status === "unavailable" && l.posted) errors.push(`${c.id}: unrecognised "${l.posted}"`);
+        const res = record(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: null, hoursText: null, waitText: st.text });
+        if (res.inserted) n++;
+        else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
+      }
+    })();
+    const missing = rows.size - n;
+    return { name, key: source, ok: true, readings: n, requests: 1, seconds: (Date.now() - ts) / 1000, message: [`${list.length} locations`, ...(missing ? [`${missing} listed clinics missing`] : []), ...errors].slice(0, 5).join("; "), errors };
+  }
+
+  const guard = (name: string, key: string, fn: () => Promise<SourceResult>) =>
+    fn().catch((e): SourceResult => ({ name, key, ok: false, readings: 0, requests: 0, seconds: (Date.now() - t0) / 1000, message: (e as Error).message, errors: [(e as Error).message] }));
+
+  const results = await Promise.all([
+    guard("ClockwiseMD groups", "clockwise", clockwiseGroups),
+    guard("ClockwiseMD API (chain sites)", "clockwise_api", clockwiseApi),
+    guard("CityMD", "citymd", cityMd),
+    guard("Epic On My Way", "epic", epicOmw),
+    guard("PM Pediatric Care", "pmp", pmp),
+    guard("Exer Urgent Care", "exer", exer),
+    guard("Ohio State Wexner", "osu", () => site("osu", "Ohio State Wexner", fetchOsuLocations)),
+    guard("Nationwide Children's", "nationwide", () => site("nationwide", "Nationwide Children's", fetchNchLocations)),
+  ]);
+
+  for (const r of results) {
+    logRun.run(r.key, r.ok ? 1 : 0, r.readings, r.message);
+    console.log(`  [${r.name}] ${r.readings} readings, ${r.requests} requests, ${Math.round(r.seconds)}s${r.ok ? "" : " — FAILED"}${r.message ? ` (${r.message.slice(0, 160)})` : ""}`);
+    for (const e of r.errors.slice(0, 6)) console.log(`      ${e}`);
   }
 
   const pruned = db.prepare("DELETE FROM wait_readings WHERE scraped_at < datetime('now', '-14 days')").run();
   if (pruned.changes) console.log(`  Pruned ${pruned.changes} old readings`);
   db.prepare("DELETE FROM scrape_runs WHERE ran_at < datetime('now', '-14 days')").run();
   const open = (db.prepare("SELECT COUNT(*) c FROM latest WHERE status = 'open'").get() as { c: number }).c;
-  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)}s: ${open} clinics with a published wait right now.`);
+  console.log(`Done in ${Math.round((Date.now() - t0) / 1000)}s: ${open} clinics with a published figure right now.`);
   // Fold the WAL into the main file so the CI cache always holds a complete DB.
   db.pragma("wal_checkpoint(TRUNCATE)");
   db.close();

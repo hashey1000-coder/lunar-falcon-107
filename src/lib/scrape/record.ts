@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import type { MetricType } from "../metrics";
+import { isCountMetric, type MetricType } from "../metrics";
 import type { Status } from "../data/clinics";
 
 /** Waits above 12 hours are treated as a source glitch and not stored. */
@@ -52,18 +52,28 @@ export function makeRecorder(db: Database.Database): Recorder {
         if (v !== null && v > PLAUSIBLE_MAX_MINUTES) return { inserted: false, reason: `implausible wait ${v} min` };
       }
       if (waitLow !== null && waitHigh !== null && waitLow > waitHigh) [waitLow, waitHigh] = [waitHigh, waitLow];
-      const status: Status = r.status === "open" && waitLow === null && waitHigh === null ? "unavailable" : r.status;
+      const q = r.queueLength !== null && r.queueLength >= 0 && r.queueLength <= MAX_QUEUE ? Math.round(r.queueLength) : null;
+      // A count metric (patients in line) is published through queue_length
+      // alone; it never carries minutes.
+      const count = isCountMetric(r.metric);
+      if (count) {
+        waitLow = null;
+        waitHigh = null;
+      }
+      const posted = count ? q !== null : waitLow !== null || waitHigh !== null;
+      const status: Status = r.status === "open" && !posted ? "unavailable" : r.status;
       if (status !== "open") {
         waitLow = null;
         waitHigh = null;
       }
-      const q = r.queueLength !== null && r.queueLength >= 0 && r.queueLength <= MAX_QUEUE ? Math.round(r.queueLength) : null;
       const text = status === "open" ? (r.waitText ?? null) : null;
       const now = new Date();
       const ts = now.toISOString().replace("T", " ").slice(0, 19);
       ins.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
       latest.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
-      if (status === "open" && (waitLow !== null || waitHigh !== null)) {
+      // Hour-of-day average: minutes for time metrics, the head count for counts.
+      if (status === "open" && count && q !== null) hourly.run(r.clinicId, localHour(tz, now), q);
+      else if (status === "open" && (waitLow !== null || waitHigh !== null)) {
         const mid = ((waitLow ?? waitHigh)! + (waitHigh ?? waitLow)!) / 2;
         hourly.run(r.clinicId, localHour(tz, now), mid);
       }

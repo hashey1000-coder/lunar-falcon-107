@@ -7,6 +7,18 @@ import fs from "fs";
 import path from "path";
 import { getAllClinics, getCities, hasWait } from "../src/lib/data/clinics";
 import { STATE_BY_CODE } from "../src/lib/states";
+import { clinicMetric, isCountMetric, type MetricType } from "../src/lib/metrics";
+import { peopleInLine } from "../src/lib/utils";
+
+/** One-letter metric code for the index (see SearchBar ClinicEntry.m). */
+const M_CODE: Record<MetricType, string> = {
+  clockwise_range: "w",
+  citymd_walkin: "c",
+  epic_omw: "e",
+  pmp_walkin: "p",
+  website_posted: "s",
+  patients_in_line: "q",
+};
 
 const clinics = getAllClinics().map((c) => ({
   n: c.name,
@@ -16,8 +28,12 @@ const clinics = getAllClinics().map((c) => ({
   la: Math.round(c.lat * 1e5) / 1e5,
   lo: Math.round(c.lng * 1e5) / 1e5,
   k: c.category === "vet" ? "v" : "u",
-  m: c.source === "citymd" ? "c" : c.source === "epic" ? "e" : "w",
-  ...(hasWait(c) ? { w: [c.wait_low, c.wait_high], ...(c.wait_text ? { t: c.wait_text } : {}) } : { x: c.fresh ? c.status : "nodata" }),
+  m: M_CODE[clinicMetric(c)],
+  ...(hasWait(c)
+    ? isCountMetric(clinicMetric(c))
+      ? { w: [c.queue_length, c.queue_length], t: peopleInLine(c.queue_length!) }
+      : { w: [c.wait_low, c.wait_high], ...(c.wait_text ? { t: c.wait_text } : {}) }
+    : { x: c.fresh ? c.status : "nodata" }),
 }));
 const cities = getCities().map((c) => ({ n: c.name, st: c.state, p: `/urgent-care/${STATE_BY_CODE[c.state].slug}/${c.slug}/`, k: c.count }));
 const out = path.join(process.cwd(), "public", "search-index.json");

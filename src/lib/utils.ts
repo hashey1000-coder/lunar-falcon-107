@@ -55,11 +55,19 @@ export function rangeText(low: number | null, high: number | null): string {
  * value under 5 minutes as "< 5 min" (its feed uses 1), so we do the same.
  * When the source published its own wording (`text`), that is shown verbatim.
  */
-export function waitText(metric: string | null | undefined, low: number | null, high: number | null, text?: string | null): string {
+export function waitText(metric: string | null | undefined, low: number | null, high: number | null, text?: string | null, queue?: number | null): string {
+  // Patients in line: a head count, never minutes.
+  if (metric === "patients_in_line") return queue === null || queue === undefined ? "—" : peopleInLine(queue);
   // Epic On My Way: show the health system's own wording ("20 minutes or less").
   if (text) return text;
   if (metric === "citymd_walkin" && high !== null && high < 5) return "< 5 min";
   return rangeText(low, high);
+}
+
+/** "No one in line", "1 person in line", "3 people in line". */
+export function peopleInLine(n: number): string {
+  if (n === 0) return "No one in line";
+  return `${n} ${n === 1 ? "person" : "people"} in line`;
 }
 
 export function midpoint(low: number | null, high: number | null): number | null {

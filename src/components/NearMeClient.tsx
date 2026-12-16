@@ -10,10 +10,19 @@ function mi(aLat: number, aLng: number, bLat: number, bLng: number) {
   return 3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+const M_LABEL: Record<string, string> = {
+  w: "estimated wait",
+  c: "CityMD posted wait",
+  e: "MyChart On My Way",
+  p: "PM Pediatric Care wait",
+  s: "health system's posted wait",
+  q: "patients in line (not a time)",
+};
+
 function waitLabel(e: ClinicEntry): string {
   if (!e.w) {
     if (e.x === "closed") return "Closed";
-    return "No wait posted";
+    return e.m === "q" ? "No count posted" : "No wait posted";
   }
   if (e.t) return e.t;
   const [lo, hi] = e.w;
@@ -94,7 +103,7 @@ export function NearMeClient({ kind = "u" }: { kind?: "u" | "v" }) {
                 </Link>
                 <span className="text-right whitespace-nowrap">
                   <span className={`text-sm font-semibold ${r.w ? "text-ink" : "text-ink/50"}`}>{waitLabel(r)}</span>
-                  {r.w && <span className="block text-[11px] text-ink/50">{r.m === "c" ? "CityMD posted wait" : r.m === "e" ? "MyChart On My Way" : "estimated wait"}</span>}
+                  {r.w && <span className="block text-[11px] text-ink/50">{M_LABEL[r.m] ?? "estimated wait"}</span>}
                 </span>
               </li>
             ))}

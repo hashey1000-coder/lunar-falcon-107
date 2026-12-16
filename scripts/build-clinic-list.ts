@@ -17,10 +17,17 @@ import { normalizeState, clinicTz } from "../src/lib/states";
 import { slugify } from "../src/lib/utils";
 import { checkinUrl, decodeEntities, parseWaitRange, stripTags, type HspInfo } from "../src/lib/scrape/clockwise";
 import { fetchCityMdLocations, parseCityMdAddress, DAYS } from "../src/lib/scrape/citymd";
+import type { MetricType } from "../src/lib/metrics";
 
 export interface DirectoryClinic {
   id: string;
-  source: "clockwise" | "citymd" | "epic";
+  /**
+   * clockwise: ClockwiseMD (group pages, or hospital ids from chain sites:
+   * gid null); citymd; epic (MyChart On My Way); pmp (PM Pediatric Care);
+   * exer (Exer Urgent Care); osu (Ohio State Wexner); nationwide (Nationwide
+   * Children's).
+   */
+  source: "clockwise" | "citymd" | "epic" | "pmp" | "exer" | "osu" | "nationwide";
   sourceId: string;
   /** ClockwiseMD group whose page carries this clinic in the scrape. */
   gid: number | null;
@@ -40,7 +47,12 @@ export interface DirectoryClinic {
   checkinUrl: string | null;
   website: string | null;
   weeklyHours: Record<string, string> | null;
+  /** Overrides the source's default metric (metrics.ts metricForSource). */
+  metric?: MetricType;
 }
+
+/** ClockwiseMD rows this script builds from the group crawl (chain-site ids have gid null). */
+const builtHere = (c: Pick<DirectoryClinic, "source" | "gid">) => c.source === "clockwise" && c.gid !== null;
 
 const CRAWL_DIR = process.argv[2] || process.env.CRAWL_DIR;
 if (!CRAWL_DIR || !fs.existsSync(CRAWL_DIR)) {
@@ -230,7 +242,7 @@ async function main() {
   const prevDirPath = path.join(process.cwd(), "src/data/clinics-us.json");
   const prevCw = new Set(
     fs.existsSync(prevDirPath)
-      ? (JSON.parse(fs.readFileSync(prevDirPath, "utf8")) as DirectoryClinic[]).filter((c) => c.source === "clockwise").map((c) => c.id)
+      ? (JSON.parse(fs.readFileSync(prevDirPath, "utf8")) as DirectoryClinic[]).filter(builtHere).map((c) => c.id)
       : [],
   );
   const noWaitAtCrawl = clinics.filter((c) => !c.hadWait && !prevCw.has(c.id));
@@ -302,10 +314,14 @@ async function main() {
 
   const published = clinics.filter((c) => PUBLISHED_CATEGORIES.includes(c.category));
 
-  // Epic On My Way rows come from scripts/build-epic-list.ts: keep them and their slugs.
+  // Rows from other builders (Epic On My Way: build-epic-list.ts; chain-site
+  // ClockwiseMD ids, PM Pediatric Care, Exer, health-system websites:
+  // build-site-list.ts): keep them and their slugs. A chain-site ClockwiseMD
+  // clinic that now shows up on a group page is carried by the crawl instead.
   const dirPath = path.join(process.cwd(), "src/data/clinics-us.json");
+  const crawlIds = new Set(published.map((c) => c.id));
   const epicRows = fs.existsSync(dirPath)
-    ? (JSON.parse(fs.readFileSync(dirPath, "utf8")) as DirectoryClinic[]).filter((c) => c.source === "epic")
+    ? (JSON.parse(fs.readFileSync(dirPath, "utf8")) as DirectoryClinic[]).filter((c) => c.source !== "citymd" && !builtHere(c) && !crawlIds.has(c.id))
     : [];
 
   // Slugs: name + city + state, unique.
@@ -359,7 +375,7 @@ async function main() {
 
   const byState = new Map<string, number>();
   for (const c of outClinics.filter((c) => c.category === "urgent_care")) byState.set(c.state, (byState.get(c.state) ?? 0) + 1);
-  console.log(`\nPublished: ${outClinics.length} clinics incl. ${epicRows.length} kept Epic On My Way rows (${outClinics.filter((c) => c.category === "urgent_care").length} urgent care, ${outClinics.filter((c) => c.category === "vet").length} vet; CityMD ${cityMdCount})`);
+  console.log(`\nPublished: ${outClinics.length} clinics incl. ${epicRows.length} kept rows from other builders (Epic, chain sites) (${outClinics.filter((c) => c.category === "urgent_care").length} urgent care, ${outClinics.filter((c) => c.category === "vet").length} vet; CityMD ${cityMdCount})`);
   console.log(`Active groups to scrape: ${active.length}`);
   console.log("Urgent care by state:", [...byState.entries()].sort((a, b) => b[1] - a[1]).map(([s, n]) => `${s} ${n}`).join(", "));
   console.log("Dropped:", drop);

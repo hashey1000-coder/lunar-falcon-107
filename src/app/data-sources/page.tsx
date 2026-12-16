@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Prose";
 import { pageAlternates } from "@/lib/site";
-import { getSourceStatuses, getAllClinics } from "@/lib/data/clinics";
+import { getSourceStatuses, getAllClinics, type ClinicWithWait } from "@/lib/data/clinics";
 import { formatUsTime, hostOf } from "@/lib/utils";
 import epicOrgs from "@/data/epic-omw-orgs.json";
 import type { OmwOrg } from "@/lib/scrape/epic";
+import chains from "@/data/clockwise-chains.json";
+
+const chainIds = new Set(chains.chains.flatMap((c) => c.hospitalIds.map(String)));
 
 export const metadata: Metadata = {
   title: "Data sources",
@@ -12,33 +15,70 @@ export const metadata: Metadata = {
   alternates: pageAlternates("/data-sources/"),
 };
 
-const SOURCES = [
+const SOURCES: { key: string; count: (c: ClinicWithWait) => boolean; name: string; url: string; what: string }[] = [
   {
     key: "clockwise",
+    count: (c) => c.source === "clockwise" && !chainIds.has(c.source_id),
     name: "ClockwiseMD by Experity",
     url: "https://www.clockwisemd.com/",
     what: "Online check-in and queue management software used by urgent care clinics. Each clinic group's public page lists its locations with an estimated wait range, patients in line and today's hours. The estimates are produced by the clinics' own check-in systems.",
   },
   {
+    key: "clockwise_api",
+    count: (c) => c.source === "clockwise" && chainIds.has(c.source_id),
+    name: "Fast Pace Health (through ClockwiseMD)",
+    url: "https://fastpacehealth.com/location-finder/",
+    what: "Fast Pace Health's urgent care clinics (Tennessee, Kentucky, Mississippi, Indiana, Louisiana, Alabama, North Carolina and Arkansas) use ClockwiseMD too, but their ClockwiseMD group pages don't list them. We take each clinic's ClockwiseMD id from Fast Pace Health's own location finder and read the same estimated wait range from ClockwiseMD's public per-clinic wait feed, so these figures are the same kind as other ClockwiseMD clinics'. To save requests we don't ask between 10 pm and 6 am local time, when none of them is open.",
+  },
+  {
     key: "citymd",
+    count: (c) => c.source === "citymd",
     name: "CityMD",
     url: "https://www.citymd.com/urgent-care-locations",
     what: "CityMD's website publishes its locations (addresses, hours, coordinates) and a walk-in wait time in minutes for each location in New York and New Jersey.",
   },
   {
+    key: "pmp",
+    count: (c) => c.source === "pmp",
+    name: "PM Pediatric Care",
+    url: "https://pmpediatriccare.com/find-care/",
+    what: "A pediatric urgent care chain. Its location finder shows each location's hours and an estimated walk-in wait (rounded up to the next 5 minutes, \u201cNo Wait\u201d, or \u201c45 Min+\u201d). We list the locations where it displays that wait and show it exactly as worded.",
+  },
+  {
+    key: "exer",
+    count: (c) => c.source === "exer",
+    name: "Exer Urgent Care",
+    url: "https://exerurgentcare.com/exer-locations/",
+    what: "A California urgent care chain. Its locations page shows how many patients are in line at each location, from its online check-in, and today's hours. That is a count of people, not a wait time, so it is published under \u201cpatients in line\u201d and never mixed into wait-time rankings.",
+  },
+  {
+    key: "osu",
+    count: (c) => c.source === "osu",
+    name: "Ohio State Wexner Medical Center",
+    url: "https://wexnermedical.osu.edu/urgent-care",
+    what: "Ohio State's urgent care page lists its urgent care and advanced urgent care locations in central Ohio with an estimated wait (for example \u201c4 \u2013 24 mins\u201d) or \u201cClosed \u2013 Opens 9 a.m. today\u201d. We show the wait as posted. Behavioral-health and orthopedic urgent care are left out.",
+  },
+  {
+    key: "nationwide",
+    count: (c) => c.source === "nationwide",
+    name: "Nationwide Children's Hospital",
+    url: "https://www.nationwidechildrens.org/urgent-care",
+    what: "Nationwide Children's urgent care page lists its pediatric urgent care locations in central Ohio, each with an \u201cUrgent Care Wait Time\u201d box. We show the wait as posted.",
+  },
+  {
     key: "epic",
+    count: (c) => c.source === "epic",
     name: "Health systems' MyChart \u201cOn My Way\u201d (Epic)",
     url: "https://www.mychart.org/",
-    what: "Many hospital systems run Epic's MyChart patient portal and switch on its public \u201cOn My Way\u201d page, which lists their urgent care and walk-in clinics with an address, today's hours and the wait the system chooses to display. Each health system decides whether a wait is shown and how it is worded. The health systems we read are listed below.",
+    what: "Many hospital systems run Epic's MyChart patient portal and switch on its public \u201cOn My Way\u201d page, which lists their urgent care and walk-in clinics with an address, today's hours and the wait the system chooses to display. Each health system decides whether a wait is shown and how it is worded; a few show the number of patients currently waiting instead of a time, which we publish as a patient count. The health systems we read are listed below.",
   },
 ];
 
 export default function DataSourcesPage() {
   const status = new Map(getSourceStatuses().map((s) => [s.source, s]));
-  const counts = new Map<string, number>();
+  const all = getAllClinics();
   const perBrand = new Map<string, number>();
-  for (const c of getAllClinics()) {
-    counts.set(c.source, (counts.get(c.source) ?? 0) + 1);
+  for (const c of all) {
     if (c.source === "epic") {
       const k = c.source_id.split(":")[0];
       perBrand.set(k, (perBrand.get(k) ?? 0) + 1);
@@ -57,7 +97,7 @@ export default function DataSourcesPage() {
             <h2>{s.name}</h2>
             <p>{s.what}</p>
             <p className="text-sm">
-              Clinics on this site from this source: <strong>{counts.get(s.key) ?? 0}</strong>. Last read:{" "}
+              Clinics on this site from this source: <strong>{all.filter(s.count).length}</strong>. Last read:{" "}
               {st ? `${formatUsTime(st.ran_at, "America/New_York")} (${st.ok ? `OK, ${st.readings} readings` : "failed"})` : "not yet"}.
             </p>
             <p className="text-sm">
@@ -75,7 +115,8 @@ export default function DataSourcesPage() {
       <ul>
         {epicSystems.map((o) => (
           <li key={o.key}>
-            <strong>{o.name}</strong>: {o.n} {o.n === 1 ? "clinic" : "clinics"} on this site ·{" "}
+            <strong>{o.name}</strong>: {o.n} {o.n === 1 ? "clinic" : "clinics"} on this site
+            {o.metric === "patients_in_line" ? " (shows patients currently waiting, not a time)" : ""} ·{" "}
             <a href={`${o.base}/scheduling/onmyway`} rel="noopener nofollow">
               {hostOf(o.base)}
             </a>
@@ -84,10 +125,12 @@ export default function DataSourcesPage() {
       </ul>
       <h2>Credit and ownership</h2>
       <p>
-        Wait estimates, clinic names, addresses, phone numbers and hours belong to the clinics and are published by them
-        through ClockwiseMD (Experity), on CityMD&apos;s website, or through each health system&apos;s MyChart On My Way page.
-        We are not affiliated with Experity, CityMD, Epic Systems or any clinic or health system. MyChart and On My Way are
-        Epic&apos;s; other trademarks belong to their owners.
+        Wait estimates, patient counts, clinic names, addresses, phone numbers and hours belong to the clinics and are
+        published by them through ClockwiseMD (Experity), on CityMD&apos;s, Fast Pace Health&apos;s, PM Pediatric Care&apos;s
+        and Exer Urgent Care&apos;s websites, on Ohio State Wexner Medical Center&apos;s and Nationwide Children&apos;s
+        Hospital&apos;s websites, or through each health system&apos;s MyChart On My Way page. We are not affiliated with
+        Experity, CityMD, Fast Pace Health, PM Pediatric Care, Exer Urgent Care, Ohio State, Nationwide Children&apos;s, Epic
+        Systems or any clinic or health system. MyChart and On My Way are Epic&apos;s; other trademarks belong to their owners.
       </p>
       <h2>Corrections</h2>
       <p>

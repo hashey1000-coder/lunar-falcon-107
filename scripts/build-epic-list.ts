@@ -26,7 +26,7 @@ import {
   omwPhone,
   omwBrand,
   collectDepartments,
-  showsWait,
+  showsFigure,
   OmwHttpError,
   type OmwOrg,
   type OmwDepartment,
@@ -103,7 +103,9 @@ async function main() {
     for (const [key, d] of depts) {
       // Like the ClockwiseMD rule: wait display on and a wait posted now
       // (or closed right now, when no wait is expected).
-      if (!d.CanShowWaitInfo || d.WaitTimeFormat === 3 || (d.IsOpenNow && !showsWait(d))) {
+      // Count orgs (metric "patients_in_line") publish format 3's head count instead.
+      const isCount = org.metric === "patients_in_line";
+      if (!d.CanShowWaitInfo || (!isCount && d.WaitTimeFormat === 3) || (isCount && d.WaitTimeFormat !== 3) || (d.IsOpenNow && !showsFigure(org, d))) {
         // Already listed: keep it. Clinics hide or pause their wait during the
         // day; dropping them on a rebuild would make live pages vanish. The
         // scrape shows them as "no wait posted" until the wait comes back.
@@ -163,6 +165,7 @@ async function main() {
         checkinUrl: omwPageUrl(org.base),
         website: null,
         weeklyHours: null,
+        ...(isCount ? { metric: "patients_in_line" as const } : {}),
       });
       added++;
     }

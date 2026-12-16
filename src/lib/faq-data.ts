@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Where do the wait times come from?",
     answer:
-      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD publishes a walk-in wait on its own website, and many hospital systems show their urgent care waits on their Epic MyChart \"On My Way\" page. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
+      "From the clinics themselves. Many urgent care clinics use the ClockwiseMD online check-in system (made by Experity), which can publish an estimated wait range and the number of patients in line. CityMD, PM Pediatric Care and Exer Urgent Care publish a figure on their own websites, Ohio State Wexner Medical Center and Nationwide Children's Hospital post urgent care waits on theirs, and many hospital systems show their urgent care waits on their Epic MyChart \"On My Way\" page. We read these published figures about every 30 minutes. Each clinic page says which source its number comes from.",
   },
   {
     question: "Will I be seen in the time shown?",
@@ -30,9 +30,14 @@ export const FAQ_ITEMS: FAQItem[] = [
       "Urgent care is for problems that need care today but aren't life-threatening, like a sore throat, a sprain or a cut that needs stitches. Chest pain, trouble breathing, stroke symptoms, severe bleeding or a serious injury need an emergency room. If it could be an emergency, call 911.",
   },
   {
-    question: "Why are CityMD and MyChart On My Way waits shown separately?",
+    question: "Why are CityMD, MyChart and other sources' waits shown separately?",
     answer:
-      "CityMD publishes a single number of minutes for walk-ins, ClockwiseMD clinics publish an estimated range, and health systems using MyChart On My Way word their figure their own way (for example \"20 minutes or less\"). They're different measures, so we never rank them against each other and we show each one as published.",
+      "CityMD publishes a single number of minutes for walk-ins, ClockwiseMD clinics publish an estimated range, health systems using MyChart On My Way word their figure their own way (for example \"20 minutes or less\"), PM Pediatric Care rounds its walk-in wait up to 5 minutes, and some health systems post a wait on their own website. They're different measures, so we never rank them against each other and we show each one as published.",
+  },
+  {
+    question: "What does \"3 people in line\" mean?",
+    answer:
+      "Some clinics publish how many patients are waiting instead of a wait time (Exer Urgent Care, and some health systems in MyChart On My Way). It's a head count, not minutes: three people ahead of you could mean a short wait or a long one, depending on why they came and how many clinicians are working, and patients with appointments or more serious symptoms may be seen first. We show these counts in their own table, sorted by fewest in line, and never rank them against wait times.",
   },
   {
     question: "How often is the data updated?",
@@ -52,6 +57,6 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "Is this an official site?",
     answer:
-      "No. UrgentWaits is an independent site. We aren't affiliated with any clinic, with Experity/ClockwiseMD, CityMD or Epic (MyChart), and nothing here is medical advice.",
+      "No. UrgentWaits is an independent site. We aren't affiliated with any clinic or health system, with Experity/ClockwiseMD, CityMD or Epic (MyChart), and nothing here is medical advice.",
   },
 ];

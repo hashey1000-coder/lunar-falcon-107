@@ -24,8 +24,9 @@ export default function UrgentCareIndex() {
         <Breadcrumbs items={[{ name: "Urgent care" }]} />
         <h1 className="mt-3 text-3xl md:text-4xl font-bold">Urgent care wait times by state</h1>
         <p className="mt-3 text-ink/70 max-w-3xl">
-          We list urgent care clinics that publish a live wait estimate through their online check-in system. Coverage
-          depends on which clinics use those systems, so some states have many clinics and others none yet.
+          We list urgent care clinics that publish a live wait estimate (or how many patients are in line) through their
+          online check-in system or their own website. Coverage depends on which clinics publish one, so some states have
+          many clinics and others none yet.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

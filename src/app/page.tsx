@@ -8,6 +8,7 @@ import { ClinicTable } from "@/components/ClinicTable";
 import { FAQ } from "@/components/FAQ";
 import { FAQ_ITEMS } from "@/lib/faq-data";
 import { formatUsTime } from "@/lib/utils";
+import { clinicMetric, type MetricType } from "@/lib/metrics";
 
 export const metadata: Metadata = { alternates: pageAlternates("/") };
 
@@ -16,9 +17,14 @@ export default function HomePage() {
   const vets = byCategory("vet");
   const posting = uc.filter(hasWait);
   const updated = getLatestScrapeTime();
-  const shortestCw = posting.filter((c) => c.source === "clockwise").sort(byWait).slice(0, 12);
-  const shortestCityMd = posting.filter((c) => c.source === "citymd").sort(byWait).slice(0, 6);
-  const shortestEpic = posting.filter((c) => c.source === "epic").sort(byWait).slice(0, 8);
+  // One list per metric: different measures are never ranked together.
+  const best = (m: MetricType, n: number) => posting.filter((c) => clinicMetric(c) === m).sort(byWait).slice(0, n);
+  const shortestCw = best("clockwise_range", 12);
+  const shortestCityMd = best("citymd_walkin", 6);
+  const shortestEpic = best("epic_omw", 8);
+  const shortestPmp = best("pmp_walkin", 6);
+  const shortestSite = best("website_posted", 6);
+  const fewestInLine = best("patients_in_line", 8);
   const states = statesWithClinics().map((s) => ({ s, n: getClinicsByState(s.code).length, p: getClinicsByState(s.code).filter(hasWait).length }));
   const topCities = [...getCities()].sort((a, b) => b.count - a.count).slice(0, 18);
 
@@ -35,7 +41,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 text-lg text-ink/70 max-w-2xl">
               Live wait estimates from <strong className="text-ink">{uc.length.toLocaleString("en-US")}</strong> urgent care clinics
-              that publish them through their own check-in systems. <strong className="text-ink">{posting.length.toLocaleString("en-US")}</strong>{" "}
+              that publish them through their own check-in systems or websites. <strong className="text-ink">{posting.length.toLocaleString("en-US")}</strong>{" "}
               were posting a wait when we last checked.
             </p>
             <div className="mt-7 max-w-xl">
@@ -101,6 +107,48 @@ export default function HomePage() {
           </p>
           <div className="mt-6">
             <ClinicTable clinics={shortestEpic} showState />
+          </div>
+        </section>
+      )}
+
+      {shortestPmp.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">PM Pediatric Care: shortest estimated walk-in waits</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            PM Pediatric Care, a pediatric urgent care chain, shows its own estimated walk-in wait on its website (rounded up to
+            5 minutes, with &ldquo;No Wait&rdquo; and &ldquo;45 Min+&rdquo;). It&apos;s listed separately from the estimates
+            above. <Link href="/brands/pm-pediatric-care/" className="link">All PM Pediatric Care locations</Link>
+          </p>
+          <div className="mt-6">
+            <ClinicTable clinics={shortestPmp} showState />
+          </div>
+        </section>
+      )}
+
+      {shortestSite.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">Health system websites: shortest posted waits</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            Some health systems post their urgent care waits on their own website rather than in a check-in system (in
+            Columbus, Ohio State Wexner Medical Center and Nationwide Children&apos;s Hospital). We show each figure as
+            posted and list it separately. <Link href="/data-sources/" className="link">Which health systems</Link>
+          </p>
+          <div className="mt-6">
+            <ClinicTable clinics={shortestSite} showState />
+          </div>
+        </section>
+      )}
+
+      {fewestInLine.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">Fewest patients in line right now</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            Some clinics publish how many patients are waiting instead of a time (Exer Urgent Care in California and several
+            health systems in MyChart). A head count isn&apos;t a wait time, so these clinics are ranked only against each
+            other, by fewest in line. <Link href="/methodology/" className="link">What a patient count tells you</Link>
+          </p>
+          <div className="mt-6">
+            <ClinicTable clinics={fewestInLine} showState />
           </div>
         </section>
       )}

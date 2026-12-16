@@ -11,7 +11,9 @@
     "scrape": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/scrape.ts",
     "build-clinics": "tsx scripts/build-clinic-list.ts",
     "build-epic-clinics": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/build-epic-list.ts",
-    "seed": "tsx scripts/seed.ts"
+    "build-site-clinics": "tsx scripts/build-site-list.ts",
+    "seed": "tsx scripts/seed.ts",
+    "crawl-clockwise": "tsx scripts/crawl-clockwise.ts"
   },
   "dependencies": {
     "@types/better-sqlite3": "^9.6.0",

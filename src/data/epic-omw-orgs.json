@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15",
- "about": "Epic MyChart On My Way organisations checked for urgent care waits. orgs = scraped (urgent-care reasons only; EDs recorded in edRfvs, never published). departments/withWait are counts at discovery time (withWait = MyChart displaying a wait). Reason-for-visit Ids are per-session, so reasons are matched by CategoryValue. Other buckets: noTimeWait, noPublicWait, edOnly, error15 (On My Way not enabled), needsPost (urgent reason seen but departments not yet probed), noOmw (no MyChart / On My Way page errors / host not found), unreachable (connect timeout), sharedWithExisting, blocked (403/406/429 — not retried). Probing rule: at most 2 requests per host, >=3 s apart.",
+ "generated": "2026-12-16",
+ "about": "Epic MyChart On My Way organisations checked for urgent care waits. orgs = scraped (urgent-care reasons only; EDs recorded in edRfvs, never published). departments/withWait are counts at discovery time (withWait = MyChart displaying a wait). Reason-for-visit Ids are per-session, so reasons are matched by CategoryValue. Orgs with \"metric\": \"patients_in_line\" show \"N patients currently waiting\" (WaitTimeFormat 3) and are published as a patient count. Other buckets: noTimeWait, noPublicWait, edOnly, error15 (On My Way not enabled), needsPost (urgent reason seen but departments not yet probed), noOmw (no MyChart / On My Way page errors / host not found), unreachable (connect timeout), sharedWithExisting, blocked (403/406/429 — not retried). Probing rule: at most 2 requests per host, >=3 s apart.",
  "orgs": [
   {
    "key": "advocate",
@@ -797,13 +797,12 @@
    ],
    "edRfvs": [],
    "note": "Urgent Visit reason mostly lists hospital EDs and telemedicine; only the Med-Stop urgent cares are kept (requireUrgentName)."
-  }
- ],
- "noTimeWait": [
+  },
   {
+   "key": "methodist-lb",
    "name": "Methodist Le Bonheur Healthcare",
    "base": "https://mychart.methodisthealth.org/mychart",
-   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "11",
@@ -811,12 +810,15 @@
      "departments": 4,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
+   "key": "akron-childrens",
    "name": "Akron Children's",
    "base": "https://mychart.akronchildrens.org/mychart",
-   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "50",
@@ -824,12 +826,15 @@
      "departments": 5,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
+   "key": "mountsinai",
    "name": "Mount Sinai",
    "base": "https://mychart.mountsinai.org/mychart",
-   "reason": "1 clinic shows \"N patients currently waiting\", others nothing",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "16",
@@ -837,25 +842,15 @@
      "departments": 3,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: 1 clinic shows \"N patients currently waiting\", others nothing."
   },
   {
-   "name": "Trinity Health",
-   "base": "https://mychart.trinity-health.org/mychart",
-   "reason": "Urgent Visit: 44 non-ED departments with waits computed but CanShowWaitInfo off (68 EDs in the same list)",
-   "urgentRfvs": [
-    {
-     "categoryValue": "11",
-     "title": "Urgent Visit",
-     "departments": 44,
-     "withWait": 0
-    }
-   ]
-  },
-  {
+   "key": "coxhealth",
    "name": "CoxHealth",
    "base": "https://mychart.coxhealth.com/mychart",
-   "reason": "urgent cares show \"N patients currently waiting\" (WaitTimeFormat 3) or nothing",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "11",
@@ -863,12 +858,15 @@
      "departments": 10,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: urgent cares show \"N patients currently waiting\" (WaitTimeFormat 3) or nothing."
   },
   {
-   "name": "University Health (San Antonio)",
+   "key": "uhsa",
+   "name": "University Health",
    "base": "https://mychart.universityhealth.com/mychart",
-   "reason": "ExpressMed clinics show \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "166",
@@ -876,12 +874,15 @@
      "departments": 6,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: ExpressMed clinics show \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
+   "key": "christus",
    "name": "CHRISTUS Health",
    "base": "https://mychart.christushealth.org/mychart",
-   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "41",
@@ -889,12 +890,15 @@
      "departments": 12,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
+   "key": "mainehealth",
    "name": "MaineHealth",
    "base": "https://mychart.mainehealth.org/mychart",
-   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "1404002",
@@ -908,12 +912,15 @@
      "departments": 1,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
-   "name": "Riverside Health System (VA)",
+   "key": "riverside-va",
+   "name": "Riverside Health System",
    "base": "https://mychart.riversideonline.com/MyChart",
-   "reason": "shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "32",
@@ -921,17 +928,67 @@
      "departments": 5,
      "withWait": 0
     }
-   ]
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: shows \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
   },
   {
-   "name": "CommonSpirit (patientportal.commonspirit.org)",
+   "key": "commonspirit",
+   "name": "CommonSpirit Health",
    "base": "https://patientportal.commonspirit.org/Mychart",
-   "reason": "13 urgent cares: \"N patients currently waiting\" (WaitTimeFormat 3), not a time",
+   "metric": "patients_in_line",
    "urgentRfvs": [
     {
      "categoryValue": "97",
      "title": "Find Urgent Care",
      "departments": 13,
+     "withWait": 0
+    }
+   ],
+   "edRfvs": [],
+   "note": "Shows \"N patients currently waiting\" (WaitTimeFormat 3), published as a patient count (patients_in_line), only where CanShowWaitInfo is on. Was noTimeWait: 13 urgent cares: \"N patients currently waiting\" (WaitTimeFormat 3), not a time."
+  },
+  {
+   "key": "cape-cod",
+   "name": "Cape Cod Healthcare",
+   "base": "https://mychart.capecodhealth.org/MyChart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "27",
+     "title": "Urgent Care",
+     "departments": 5,
+     "withWait": 0
+    }
+   ],
+   "edRfvs": [],
+   "note": "5 urgent cares (Falmouth, Fontaine, Hyannis, Stoneman, Pinehills); format 2 display strings such as \"15 - 45 minutes\"."
+  },
+  {
+   "key": "choa",
+   "name": "Children's Healthcare of Atlanta",
+   "base": "https://mychart.choa.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "59000002",
+     "title": "Find Urgent Care",
+     "departments": 8,
+     "withWait": 0
+    }
+   ],
+   "edRfvs": [],
+   "note": "8 pediatric urgent cares. Format 0 (WaitTime/WaitTimeLower, no display string). While closed every department returned the same 25/10; checked again once open before publishing."
+  }
+ ],
+ "noTimeWait": [
+  {
+   "name": "Trinity Health",
+   "base": "https://mychart.trinity-health.org/mychart",
+   "reason": "Urgent Visit: 44 non-ED departments with waits computed but CanShowWaitInfo off (68 EDs in the same list)",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 44,
      "withWait": 0
     }
    ]
@@ -1131,7 +1188,7 @@
   {
    "name": "Ohio State Wexner Medical Center",
    "base": "https://mychart.osu.edu/osumc",
-   "reason": "Find Care Now, 35 non-ED departments (+14 EDs), CanShowWaitInfo off"
+   "reason": "Find Care Now, 35 non-ED departments (+14 EDs), CanShowWaitInfo off (Its urgent cares are listed from wexnermedical.osu.edu instead, which posts their waits: source \"osu\".)"
   },
   {
    "name": "Saint Luke's Health System (Kansas City)",

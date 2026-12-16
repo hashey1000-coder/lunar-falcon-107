@@ -7,6 +7,8 @@ import { byWait, getBrandBySlug, getBrands, getClinicsByBrand, hasWait } from "@
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
+import { clinicMetric, isCountMetric } from "@/lib/metrics";
+import { BestLines } from "@/components/BestLines";
 
 export function generateStaticParams() {
   return getBrands().map((b) => ({ slug: b.slug }));
@@ -29,6 +31,7 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
   if (!b) notFound();
   const clinics = getClinicsByBrand(b.id);
   const posting = clinics.filter(hasWait).sort(byWait);
+  const allCount = clinics.every((c) => isCountMetric(clinicMetric(c)));
   const latest = clinics.reduce<string | null>((m, c) => (c.scraped_at && (!m || c.scraped_at > m) ? c.scraped_at : m), null);
   const vet = b.category === "vet";
   const byState = b.states.map((code) => ({ code, list: clinics.filter((c) => c.state === code) }));
@@ -39,10 +42,11 @@ export default async function BrandPage({ params }: { params: Promise<{ slug: st
         <Breadcrumbs items={[{ name: "Brands", href: "/brands/" }, { name: b.name }]} />
         <h1 className="mt-3 text-3xl md:text-4xl font-bold">{b.name} wait times</h1>
         <p className="mt-3 text-ink/70 max-w-3xl">
-          {clinics.length} {b.name} locations publish a live wait estimate. {posting.length} {posting.length === 1 ? "was" : "were"} posting
-          a wait when we last checked ({formatUsTime(latest, clinics[0].tz)}). This site is independent and not affiliated with{" "}
-          {b.name}.
+          {clinics.length} {b.name} locations publish {allCount ? "how many patients are in line" : "a live wait estimate"}.{" "}
+          {posting.length} {posting.length === 1 ? "was" : "were"} posting {allCount ? "a count" : "a wait"} when we last checked (
+          {formatUsTime(latest, clinics[0].tz)}). This site is independent and not affiliated with {b.name}.
         </p>
+        <BestLines clinics={clinics} showPlace />
       </div>
       {byState.map(({ code, list }) => (
         <section key={code}>

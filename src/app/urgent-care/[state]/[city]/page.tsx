@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/site";
 import { STATE_BY_CODE, stateBySlug } from "@/lib/states";
-import { byCategory, byWait, getCities, getCity, getClinicsInCity, hasWait, nearestTo } from "@/lib/data/clinics";
+import { byCategory, getCities, getCity, getClinicsInCity, hasWait, nearestTo } from "@/lib/data/clinics";
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
-import { formatUsTime, waitText } from "@/lib/utils";
-import { METRICS, METRIC_ORDER, type MetricType } from "@/lib/metrics";
+import { formatUsTime } from "@/lib/utils";
+import { METRICS, clinicMetric, isCountMetric } from "@/lib/metrics";
+import { bestPerMetric } from "@/components/BestLines";
+import { clinicWaitText } from "@/components/WaitValue";
 
 export function generateStaticParams() {
   return getCities().map((c) => ({ state: STATE_BY_CODE[c.state].slug, city: c.slug }));
@@ -45,9 +47,9 @@ export default async function CityPage({ params }: { params: Params }) {
   );
   const posting = clinics.filter(hasWait);
   // Best per metric: different measures are never ranked against each other.
-  const bests = METRIC_ORDER
-    .map((m) => posting.filter((x) => x.metric === m).sort(byWait)[0])
-    .filter(Boolean);
+  const bests = bestPerMetric(clinics);
+  const timeBests = bests.filter((b) => !isCountMetric(clinicMetric(b)));
+  const countBest = bests.find((b) => isCountMetric(clinicMetric(b)));
   const latest = clinics.reduce<string | null>((m, x) => (x.scraped_at && (!m || x.scraped_at > m) ? x.scraped_at : m), null);
   const tz = clinics[0].tz;
   const otherCities = getCities()
@@ -71,18 +73,28 @@ export default async function CityPage({ params }: { params: Params }) {
             <>none {clinics.length === 1 ? "was" : "were"} posting a wait (they may be closed).</>
           ) : (
             <>
-              {posting.length} {posting.length === 1 ? "was" : "were"} posting a wait
-              {bests.map((b, i) => (
-                <span key={b.metric}>
+              {posting.length} {posting.length === 1 ? "was" : "were"} posting{" "}
+              {timeBests.length && countBest ? "a wait or a patient count" : timeBests.length ? "a wait" : "a patient count"}
+              {timeBests.map((b, i) => (
+                <span key={clinicMetric(b)}>
                   {i === 0 ? "; the shortest was " : "; the shortest "}
-                  {i > 0 && <>{METRICS[b.metric as MetricType].phrase} was </>}
-                  <strong className="text-ink">{waitText(b.metric, b.wait_low, b.wait_high, b.wait_text)}</strong> at{" "}
+                  {i > 0 && <>{METRICS[clinicMetric(b)].phrase} was </>}
+                  <strong className="text-ink">{clinicWaitText(b)}</strong> at{" "}
                   <Link href={`/clinics/${b.slug}/`} className="link">
                     {b.name}
                   </Link>
-                  {i === 0 && <> ({METRICS[b.metric as MetricType].phrase})</>}
+                  {i === 0 && <> ({METRICS[clinicMetric(b)].phrase})</>}
                 </span>
               ))}
+              {countBest && (
+                <span>
+                  ; fewest patients in line: <strong className="text-ink">{clinicWaitText(countBest)}</strong> at{" "}
+                  <Link href={`/clinics/${countBest.slug}/`} className="link">
+                    {countBest.name}
+                  </Link>{" "}
+                  (a head count, not a wait time)
+                </span>
+              )}
               .
             </>
           )}
@@ -109,8 +121,9 @@ export default async function CityPage({ params }: { params: Params }) {
       <section className="card p-6 text-sm text-ink/75 space-y-2">
         <h2 className="text-xl font-bold text-ink">About these wait times</h2>
         <p>
-          Each estimate comes from the clinic&apos;s own online check-in system and is refreshed on this page about every 30
-          minutes. It is the clinic&apos;s guess for someone checking in now, not a guaranteed time: patients with
+          Each figure comes from the clinic&apos;s own online check-in system or its own website and is refreshed on this
+          page about every 30 minutes. Where a clinic publishes how many patients are in line rather than a time, that
+          head count is listed separately and isn&apos;t a wait estimate. It is the clinic&apos;s guess for someone checking in now, not a guaranteed time: patients with
           appointments or more serious symptoms can be seen first. Checking in online, where the clinic offers it, usually
           holds your place in line.
         </p>

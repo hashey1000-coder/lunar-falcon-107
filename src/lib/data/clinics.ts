@@ -2,6 +2,7 @@ import { getDb } from "../db";
 import { haversineKm, midpoint, miles } from "../utils";
 import type { Category } from "../categories";
 import { STATES, type StateInfo } from "../states";
+import { clinicMetric, isCountMetric } from "../metrics";
 
 export interface Clinic {
   id: string;
@@ -26,6 +27,8 @@ export interface Clinic {
   website: string | null;
   /** JSON: { monday: "8:00AM - 8:00PM", … } where the source publishes a week (CityMD). */
   weekly_hours: string | null;
+  /** The metric this clinic's readings use (metrics.ts clinicMetric). */
+  wait_metric: string | null;
 }
 
 export type Status = "open" | "closed" | "unavailable" | "hidden";
@@ -77,16 +80,23 @@ export function getAllClinics(): ClinicWithWait[] {
   return _all;
 }
 
-/** Fresh reading with a published wait (clinic open and estimating). */
+/**
+ * Fresh reading with a published figure (clinic open and posting): a wait in
+ * minutes, or for a count metric (patients in line) a head count.
+ */
 export function hasWait(c: ClinicWithWait): boolean {
-  return c.fresh === 1 && c.status === "open" && (c.wait_low !== null || c.wait_high !== null);
+  if (c.fresh !== 1 || c.status !== "open") return false;
+  if (isCountMetric(clinicMetric(c))) return c.queue_length !== null;
+  return c.wait_low !== null || c.wait_high !== null;
 }
 
 export function sortKey(c: ClinicWithWait): number {
-  return hasWait(c) ? midpoint(c.wait_low, c.wait_high)! * 1000 + (c.wait_high ?? 0) : Number.MAX_SAFE_INTEGER;
+  if (!hasWait(c)) return Number.MAX_SAFE_INTEGER;
+  if (isCountMetric(clinicMetric(c))) return c.queue_length! * 1000;
+  return midpoint(c.wait_low, c.wait_high)! * 1000 + (c.wait_high ?? 0);
 }
 
-/** Sort by published wait (only meaningful within one metric). */
+/** Sort by published figure (only meaningful within one metric). */
 export function byWait(a: ClinicWithWait, b: ClinicWithWait): number {
   return sortKey(a) - sortKey(b) || a.name.localeCompare(b.name);
 }
