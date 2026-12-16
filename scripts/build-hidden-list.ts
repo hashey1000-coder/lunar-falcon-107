@@ -20,7 +20,10 @@
  *   - its own public check-in page shows patients the wait
  *     ("Current walk-in wait time is 15 - 30 minutes"; readCheckinPage) — the
  *     feed carries clinics that hide their wait too, so this is what keeps us
- *     to figures the clinic itself publishes;
+ *     to figures the clinic itself publishes. A page that shows the number in
+ *     line instead ("Currently 12 in line.", wait_format "Patients in Line")
+ *     lists the clinic under the patients_in_line metric: the scrape then
+ *     publishes the feed's queue_length and never its minutes;
  *   - it isn't a duplicate of a clinic already listed from any source (same
  *     street address + zip and category, same name at the same spot, or the
  *     same street number + zip / within 75 m of another source's clinic of
@@ -50,6 +53,7 @@ import { checkinUrl, decodeEntities, parseWaitRange } from "../src/lib/scrape/cl
 import {
   fetchHospital,
   fetchCheckinVerdict,
+  currentVerdict,
   parseFullAddress,
   ClockwiseApiError,
   type ClockwiseHospital,
@@ -82,7 +86,7 @@ const MAX_CHECKS = Number(process.env.MAX_CHECKS) || 450;
 
 /**
  * Per-clinic decision: [verdict, date (YYYY-MM-DD), gid].
- *  listed           — listed; its check-in page shows the wait
+ *  listed           — listed; its check-in page shows the wait (or the number in line: row metric patients_in_line)
  *  listed-not-shown — listed earlier; its check-in page no longer shows the wait (scrape records "hidden")
  *  not-shown        — check-in page doesn't print the wait (wait_format "Do Not Show", …)
  *  new-page         — check-in page is the newer app, which shows no wait
@@ -292,6 +296,13 @@ async function main() {
       continue;
     }
     if (prev && prev[0] !== "no-wait") {
+      // Decided under an older reading of the check-in page (a cached "Patients
+      // in Line" page was "not-shown"): decide again from the cache.
+      const cached = cache[id]?.checkin;
+      if (prev[0] === "not-shown" && cached && currentVerdict(cached).verdict !== "not-shown") {
+        tasks.push({ id, g, listed: null, kind: "new", age: Infinity });
+        continue;
+      }
       const age = daysSince(prev[1]);
       const due = prev[0].startsWith("x:") ? RECHECK_EXCLUDED_DAYS : RECHECK_DAYS;
       if (age < due) continue;
@@ -384,6 +395,13 @@ async function main() {
     if (v?.verdict !== "appointments") return v;
     return www(() => fetchCheckinVerdict(id, "appointments"));
   }
+  const shows = (v: { verdict: CheckinVerdict }) => v.verdict === "shows-wait" || v.verdict === "shows-count";
+  /** The row with the metric its check-in page shows: minutes (the source default) or the number in line. */
+  const withMetric = (r: Row, v: { verdict: CheckinVerdict }): Row => {
+    const { metric: _m, ...rest } = r;
+    void _m;
+    return v.verdict === "shows-count" ? { ...rest, metric: "patients_in_line" } : rest;
+  };
 
   const candidates: Row[] = [];
   async function handle(t: Task) {
@@ -391,8 +409,9 @@ async function main() {
     try {
       if (t.listed) {
         // Re-check: the check-in page only.
-        const v = c?.checkin ?? (await checkin(t.id));
-        if (!v) return; // host left alone: keep the previous decision
+        const got = c?.checkin ?? (await checkin(t.id));
+        if (!got) return; // host left alone: keep the previous decision
+        const v = currentVerdict(got);
         verdicts.set(t.id, v);
         cache[t.id] = { ...(cache[t.id] ?? { at: today }), checkin: v };
         if (v.verdict === "gone") {
@@ -401,7 +420,11 @@ async function main() {
           delete checks[t.id];
           return;
         }
-        checks[t.id] = [v.verdict === "shows-wait" ? "listed" : "listed-not-shown", today, t.g.gid];
+        checks[t.id] = [shows(v) ? "listed" : "listed-not-shown", today, t.g.gid];
+        if (shows(v)) {
+          const i = keepRows.findIndex((r) => r.sourceId === t.id);
+          if (i >= 0) keepRows[i] = withMetric(keepRows[i], v);
+        }
         return;
       }
       let m: ClockwiseHospital | null | undefined = c?.meta;
@@ -426,12 +449,13 @@ async function main() {
         checks[t.id] = [`x:${r.reason}`, today, t.g.gid];
         return;
       }
-      const v = c?.checkin ?? (await checkin(t.id));
-      if (!v) return;
+      const got = c?.checkin ?? (await checkin(t.id));
+      if (!got) return;
+      const v = currentVerdict(got);
       cache[t.id] = { ...cache[t.id], checkin: v };
       verdicts.set(t.id, v);
-      if (v.verdict === "shows-wait") {
-        candidates.push(r.row);
+      if (shows(v)) {
+        candidates.push(withMetric(r.row, v));
         checks[t.id] = ["listed", today, t.g.gid]; // may still become a duplicate below
       } else checks[t.id] = [v.verdict === "gone" ? "x:check-in page gone (404)" : v.verdict, today, t.g.gid];
     } catch (e) {

@@ -90,25 +90,42 @@ export const feedAsWaits = (h: GroupFeedHospital): ClockwiseWaits => ({ hospital
  *    (/hospitals/{id}/appointments/new, where visits/new redirects for many
  *    health systems): `<div data-wait-format="Number of Minutes" …
  *    id="available-wait-time-presenter">`, filled in by the page's script;
+ *  - "shows-count": wait_format "Patients in Line": the page prints
+ *    "Currently 12 in line." instead of a time. That number is the feed's
+ *    queue_length (checked in the browser against queue_total, which also
+ *    counts appointment queues), so these clinics are published under the
+ *    patients_in_line metric and their feed range is not shown;
  *  - "not-shown": wait_format "Do Not Show" (on the classic form the field is
- *    still there, but no figure is printed), "Patients in Line", "Time of
- *    Day", or no wait element at all;
+ *    still there, but no figure is printed), "Time of Day", or no wait
+ *    element at all;
  *  - "appointments": visits/new redirects to appointments/new — read that page next;
  *  - "new-page": the request redirects to the newer check-in app
  *    (clockwisemd.com/visit/{id}), which offers time slots and shows no wait;
  *  - "gone": 404.
  */
-export type CheckinVerdict = "shows-wait" | "not-shown" | "appointments" | "new-page" | "gone";
+export type CheckinVerdict = "shows-wait" | "shows-count" | "not-shown" | "appointments" | "new-page" | "gone";
 export const SHOWN_WAIT_FORMATS = new Set(["Number of Minutes", "Number of Hours and Minutes"]);
+export const COUNT_WAIT_FORMAT = "Patients in Line";
 
-export function readCheckinPage(html: string): { verdict: "shows-wait" | "not-shown"; waitFormat: string | null } {
+const formatVerdict = (f: string | null): "shows-wait" | "shows-count" | "not-shown" =>
+  f && SHOWN_WAIT_FORMATS.has(f) ? "shows-wait" : f === COUNT_WAIT_FORMAT ? "shows-count" : "not-shown";
+
+export function readCheckinPage(html: string): { verdict: "shows-wait" | "shows-count" | "not-shown"; waitFormat: string | null } {
   // Appointment-style page: the presenter shown while visit times are available.
   const presenter = html.match(/<div[^>]*\bdata-wait-format="([^"]*)"[^>]*\bid="available-wait-time-presenter"/);
-  if (presenter) return { verdict: SHOWN_WAIT_FORMATS.has(presenter[1]) ? "shows-wait" : "not-shown", waitFormat: presenter[1] };
+  if (presenter) return { verdict: formatVerdict(presenter[1]), waitFormat: presenter[1] };
   const t = html.replace(/&quot;/g, '"');
   const waitFormat = t.match(/"wait_format":"([^"]*)"/)?.[1] ?? null;
   const field = /"type":"current_wait"/.test(t);
-  return { verdict: field && waitFormat && SHOWN_WAIT_FORMATS.has(waitFormat) ? "shows-wait" : "not-shown", waitFormat };
+  return { verdict: field ? formatVerdict(waitFormat) : "not-shown", waitFormat };
+}
+
+/**
+ * A verdict as read now: results cached before "shows-count" existed
+ * recorded "Patients in Line" pages as "not-shown".
+ */
+export function currentVerdict<T extends { verdict: CheckinVerdict; waitFormat: string | null }>(v: T): T {
+  return v.verdict === "not-shown" && v.waitFormat === COUNT_WAIT_FORMAT ? { ...v, verdict: "shows-count" } : v;
 }
 
 /**

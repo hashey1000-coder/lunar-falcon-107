@@ -30,7 +30,8 @@ export default function MethodologyPage() {
         page, but ClockwiseMD also publishes a public wait feed for each group, which lists every clinic in it. That feed
         includes clinics that have chosen not to show patients their wait, so for those clinics we go by the clinic&apos;s own
         public online check-in page: we list a clinic from a group&apos;s feed only if its check-in page shows patients the
-        current walk-in wait (&ldquo;Current walk-in wait time is 15 - 30 minutes&rdquo;), it was posting a numeric estimate
+        current walk-in wait (&ldquo;Current walk-in wait time is 15 - 30 minutes&rdquo;) or the number of patients in line
+        (&ldquo;Currently 4 in line.&rdquo;), it was posting a numeric estimate
         when we built the directory, and it meets the same location, classification and duplicate rules as above. We look at
         each listed clinic&apos;s check-in page again about every four weeks; if it has stopped showing the wait, we stop
         publishing that clinic&apos;s figure (its page says the wait is not published) until it shows it again. These
@@ -99,8 +100,10 @@ export default function MethodologyPage() {
       </p>
       <h2>Patients in line</h2>
       <p>
-        Some clinics publish how many patients are waiting instead of a time: Exer Urgent Care&apos;s website, and several
-        health systems whose MyChart On My Way page says &ldquo;3 patients currently waiting&rdquo;. We show this as
+        Some clinics publish how many patients are waiting instead of a time: Exer Urgent Care&apos;s website, several
+        health systems whose MyChart On My Way page says &ldquo;3 patients currently waiting&rdquo;, and ClockwiseMD
+        clinics whose check-in page says &ldquo;Currently 3 in line.&rdquo; instead of a wait. For those ClockwiseMD clinics
+        we publish only the number in line their page shows, not the time range ClockwiseMD&apos;s feed also carries. We show this as
         &ldquo;3 people in line&rdquo; or &ldquo;No one in line&rdquo;, in its own table. A head count is not a wait: three
         people ahead of you could mean ten minutes or an hour, depending on why they came and how many clinicians are
         working, and patients with appointments or more serious symptoms may be seen first. So patient counts are never

@@ -35,7 +35,7 @@ const SOURCES: { key: string; count: (c: ClinicWithWait) => boolean; name: strin
     count: (c) => c.source === "clockwise" && hiddenIds.has(c.source_id),
     name: "ClockwiseMD group wait feeds",
     url: "https://www.clockwisemd.com/",
-    what: "Many ClockwiseMD clinic groups, including large health systems, don't list their clinics on their public group page. ClockwiseMD also publishes a public wait feed for each group, with the same estimated wait range for every clinic in it. Because that feed also covers clinics that have chosen not to show patients a wait, we list a clinic from it only if the clinic's own public online check-in page shows the current walk-in wait, and we stop showing its figure if the check-in page stops showing it. The feed has no opening hours, so none are shown for these clinics.",
+    what: "Many ClockwiseMD clinic groups, including large health systems, don't list their clinics on their public group page. ClockwiseMD also publishes a public wait feed for each group, with the same estimated wait range for every clinic in it. Because that feed also covers clinics that have chosen not to show patients a wait, we list a clinic from it only if the clinic's own public online check-in page shows the current walk-in wait or the number of patients in line, we publish only the figure that page shows (for a clinic whose page shows the number in line, that count, under \u201cpatients in line\u201d, and never the feed's minutes), and we stop showing its figure if the check-in page stops showing it. The feed has no opening hours, so none are shown for these clinics.",
   },
   {
     key: "clockwise_api",
