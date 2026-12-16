@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageAlternates } from "@/lib/site";
+import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
 import { byCategory, byWait, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
 import { SearchBar } from "@/components/SearchBar";
@@ -11,6 +11,14 @@ import { formatUsTime } from "@/lib/utils";
 import { clinicMetric, type MetricType } from "@/lib/metrics";
 
 export const metadata: Metadata = { alternates: pageAlternates("/") };
+
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, inLanguage: "en-US" },
+    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon.png` },
+  ],
+};
 
 export default function HomePage() {
   const uc = byCategory("urgent_care");
@@ -30,6 +38,7 @@ export default function HomePage() {
 
   return (
     <div className="space-y-16 pb-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-brand-soft via-paper to-accent-soft/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
