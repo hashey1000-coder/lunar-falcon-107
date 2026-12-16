@@ -977,6 +977,33 @@
    ],
    "edRfvs": [],
    "note": "8 pediatric urgent cares. Format 0 (WaitTime/WaitTimeLower, no display string). While closed every department returned the same 25/10. Checked again open (2026-12-16 16:25 UTC): figures vary (25/10, 30/15, 35/20) but CanShowWaitInfo is off everywhere, so nothing is published; build-epic-clinics adds them if CHOA switches it on."
+  },
+  {
+   "key": "nch",
+   "name": "NCH Healthcare System",
+   "base": "https://www.mychart-nchmd.org/mychart",
+   "urgentRfvs": [
+    {
+     "categoryValue": "11",
+     "title": "Urgent Visit",
+     "departments": 1,
+     "withWait": 1
+    },
+    {
+     "categoryValue": "23",
+     "title": "Immediate Care Visit",
+     "departments": 3,
+     "withWait": 3
+    }
+   ],
+   "edRfvs": [],
+   "note": "Naples, FL. \"Urgent Visit\" lists NCH Urgent Care - Marco Health Center; \"Immediate Care Visit\" lists the NCH Medical Group Immediate Care clinics (Vanderbilt, Southeast, Ave Maria). All showed waits (WaitTimeFormat 0 and 2) when added in Dec 2026.",
+   "brands": [
+    {
+     "match": ".",
+     "name": "NCH"
+    }
+   ]
   }
  ],
  "noTimeWait": [
