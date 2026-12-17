@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_URL } from "@/lib/site";
 import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait, clinicWaitText, toLiveRow } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
 import { clinicMetric, isCountMetric, METRICS } from "@/lib/metrics";
 import { CATEGORY_LABEL } from "@/lib/categories";
-import { hostOf, telHref } from "@/lib/utils";
+import { hostOf, telHref, formatUsTime, formatWaitTime, peopleInLine } from "@/lib/utils";
+import { getDayOfWeek, compareWithArea, getWeekStats, MIN_DAYS, DAY_NAMES } from "@/lib/data/clinic-insights";
+import { DayOfWeekChart } from "@/components/DayOfWeekChart";
+import { FAQ } from "@/components/FAQ";
+import type { FAQItem } from "@/lib/faq-data";
 import { WaitValue } from "@/components/WaitValue";
 import { ClinicLiveFacts, ClinicLiveStatus } from "@/components/ClinicLive";
 import { WaitTrendChart } from "@/components/WaitTrendChart";
@@ -70,6 +73,70 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
   const st = SOURCE_TEXT[c.source] ?? { label: `${brand} listing`, button: "Visit the clinic's page", link: "Clinic page", source: METRICS[metric].source };
   const sourceLabel = st.label;
 
+  // ── Derived from our own readings ──────────────────────────────────────────
+  const days = getDayOfWeek(c);
+  const showDays = days.length >= MIN_DAYS;
+  const usableHours = hourly.filter((h) => h.n >= 3);
+  const showHours = usableHours.length >= 4;
+  const quietHour = showHours ? [...usableHours].sort((a, b) => a.avg - b.avg)[0] : null;
+  const busyHour = showHours ? [...usableHours].sort((a, b) => b.avg - a.avg)[0] : null;
+  const area = compareWithArea(c);
+  const week = getWeekStats().get(c.id) ?? null;
+  const fig = (v: number) => (isCount ? peopleInLine(Math.round(v)).replace("No one in line", "nobody in line") : formatWaitTime(Math.round(v)));
+  const hourName = (h: number) => (h === 0 ? "midnight" : h === 12 ? "noon" : h < 12 ? `${h} AM` : `${h - 12} PM`);
+  const kind = vet ? "emergency animal hospital" : "urgent care clinic";
+  const others = vet ? null : city ? city.count - 1 : null;
+  const nearest = nearby[0] ?? null;
+  const builtNow = hasWait(c);
+  const checkedAt = c.scraped_at ? formatUsTime(c.scraped_at, c.tz) : null;
+  const hoursAnswer = weekly
+    ? `${c.name} publishes these hours: ${DAY_ORDER.map((d) => `${d[0].toUpperCase()}${d.slice(1)} ${weekly[d] || "not listed"}`).join("; ")}. Hours can change on holidays, so call ahead if you can.`
+    : c.hours_text
+      ? `When we last checked, ${c.name}'s listing gave today's hours as ${c.hours_text}. Hours can differ by day and on holidays, so call ahead${c.phone ? ` on ${c.phone}` : ""} if you can.`
+      : `${c.name}'s ${sourceLabel} doesn't publish opening hours, so we can't show them. Call the clinic${c.phone ? ` on ${c.phone}` : ""} or check its own website before you go.`;
+  const faq: FAQItem[] = [
+    {
+      question: `What is the ${isCount ? "line" : "wait"} at ${c.name} right now?`,
+      answer: builtNow
+        ? `When we last checked${checkedAt ? ` (${checkedAt})` : ""}, ${c.name} was posting ${clinicWaitText(c)}. This page updates about every 30 minutes, and the figure at the top is the latest one. ${isCount ? "It is a head count, not a time." : "It is the clinic's own estimate, not a promise."}`
+        : `${c.name} wasn't posting a figure when we last checked${checkedAt ? ` (${checkedAt})` : ""}: it may have been closed, or not publishing at that moment. The top of this page shows the latest reading, updated about every 30 minutes.`,
+    },
+    { question: `What are ${c.name}'s hours?`, answer: hoursAnswer },
+    ...(c.checkin_url
+      ? [
+          {
+            question: `Can I check in online at ${c.name}?`,
+            answer:
+              c.source === "clockwise" || c.source === "epic"
+                ? `Yes. ${c.name} takes online check-in through its ${c.source === "epic" ? "MyChart On My Way page" : "ClockwiseMD check-in page"} (the button at the top of this page). Checking in online tells the clinic you're coming; it doesn't guarantee a time, and patients with more serious symptoms may be seen first.`
+                : `The button at the top of this page opens ${c.name}'s own page, where you can see its options for checking in or booking. Walk-ins are usually welcome at urgent care, but calling ahead is the safest way to check.`,
+          },
+        ]
+      : []),
+    ...(showHours && quietHour && busyHour
+      ? [
+          {
+            question: `When is ${c.name} least busy?`,
+            answer: `From the readings we've recorded, ${c.name}'s ${isCount ? "line is usually shortest" : "posted wait is usually shortest"} around ${hourName(quietHour.hour)} (about ${fig(quietHour.avg)}) and ${isCount ? "longest" : "longest"} around ${hourName(busyHour.hour)} (about ${fig(busyHour.avg)}), local time.${showDays ? ` By day of the week it has averaged ${isCount ? "busiest" : "longest"} on ${DAY_NAMES[[...days].sort((a, b) => b.avg - a.avg)[0].day]}s and ${isCount ? "quietest" : "shortest"} on ${DAY_NAMES[[...days].sort((a, b) => a.avg - b.avg)[0].day]}s.` : ""} These are averages: any given day can be different.`,
+          },
+        ]
+      : []),
+    {
+      question: `What does the figure on this page mean?`,
+      answer: `${METRICS[metric].long} It comes from the ${st.source}.`,
+    },
+    {
+      question: vet ? `Is ${c.name} open for emergencies?` : `Is ${c.name} an emergency room?`,
+      answer: vet
+        ? `${c.name} is listed as an emergency or urgent-care animal hospital. If your pet is having trouble breathing, has collapsed, is bleeding heavily or may have eaten something poisonous, call the hospital on the way${c.phone ? ` (${c.phone})` : ""} so it can prepare.`
+        : `No. ${c.name} is an urgent care clinic, for problems that need care today but aren't life-threatening. For chest pain, trouble breathing, stroke signs, severe bleeding or a serious injury, call 911 or go to an emergency room.`,
+    },
+    {
+      question: `Where is ${c.name}?`,
+      answer: `${c.name} is at ${[c.address, `${c.city}, ${c.state} ${c.zip ?? ""}`.trim()].filter(Boolean).join(", ")}.${nearest ? ` The nearest other ${vet ? "emergency vet" : "urgent care clinic"} we track is ${nearest.name}, about ${nearest.distance_mi.toFixed(1)} miles away.` : ""}`,
+    },
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": vet ? "VeterinaryCare" : "MedicalClinic",
@@ -85,11 +152,18 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
       addressCountry: "US",
     },
     geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lng },
+    ...(c.brand_name && c.brand_name !== c.name ? { parentOrganization: { "@type": "Organization", name: c.brand_name } } : {}),
+  };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
   };
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <div>
         <Breadcrumbs
           items={
@@ -155,10 +229,86 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
         </p>
       </section>
 
-      {hourly.filter((h) => h.n >= 3).length >= 4 && (
-        <HourlyBlock title={isCount ? "Typical number in line by time of day" : undefined}>
-          <HourlyChart stats={hourly} clinicName={c.name} unit={isCount ? "people" : "minutes"} />
-        </HourlyBlock>
+      <section className="card p-6">
+        <h2 className="text-xl font-bold mb-3">About {c.name}</h2>
+        <div className="space-y-3 text-ink/80 leading-relaxed">
+          <p>
+            {c.name} is {/^[aeiou]/i.test(kind) ? "an" : "a"} {kind} in {c.city}, {state.name}
+            {c.brand_name && c.brand_name !== c.name ? <>, part of {c.brand_name}</> : null}. The figure on this page is{" "}
+            {METRICS[metric].phrase.startsWith("the ") ? "" : "the "}
+            {METRICS[metric].phrase}, read from the {st.source} about every 30 minutes
+            {isCount ? ". It's a head count of patients waiting, not a time" : ""}.
+          </p>
+          <p>
+            {weekly
+              ? `It publishes opening hours for each day of the week (listed below). `
+              : c.hours_text
+                ? `When we last checked, its listing gave today's hours as ${c.hours_text}. `
+                : `Its listing doesn't publish opening hours, so call ahead before you go. `}
+            {others !== null && others > 0
+              ? `We track ${others} other urgent care ${others === 1 ? "clinic" : "clinics"} in ${c.city}`
+              : nearest
+                ? `The nearest other ${vet ? "emergency vet" : "urgent care clinic"} we track is ${nearest.name}, ${nearest.distance_mi.toFixed(1)} miles away`
+                : null}
+            {others !== null && others > 0 && nearest ? `; the nearest is ${nearest.name}, ${nearest.distance_mi.toFixed(1)} miles away` : ""}
+            {others !== null && others > 0 || nearest ? "." : ""}
+          </p>
+          {week && week.n >= 6 && (
+            <p>
+              Over the last 7 days, across {week.n} readings while it was posting, {c.name}&apos;s{" "}
+              {isCount ? "line averaged about " : "posted wait averaged about "}
+              {fig(week.avg)}
+              {isCount ? "" : " (the middle of the posted range)"}, and the {isCount ? "count" : "posted figures"} ranged from {fig(week.min)} to{" "}
+              {fig(week.max)}.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {(showHours || showDays) && (
+        <section className="card p-6 space-y-8">
+          <div>
+            <h2 className="text-xl font-bold">When is {c.name} busiest?</h2>
+            <p className="mt-1 text-sm text-ink/60">
+              Averages from the readings we&apos;ve recorded, in the clinic&apos;s local time. Patterns are a guide only: if you need care now, go
+              now.
+            </p>
+          </div>
+          {showHours && (
+            <div>
+              <h3 className="font-semibold mb-2">{isCount ? "Typical number in line by time of day" : "Typical wait by time of day"}</h3>
+              <HourlyChart stats={hourly} clinicName={c.name} unit={isCount ? "people" : "minutes"} />
+            </div>
+          )}
+          {showDays && (
+            <div>
+              <h3 className="font-semibold mb-2">By day of the week</h3>
+              <DayOfWeekChart stats={days} clinicName={c.name} unit={isCount ? "people" : "minutes"} />
+            </div>
+          )}
+        </section>
+      )}
+
+      {area && (
+        <section className="card p-6">
+          <h2 className="text-xl font-bold mb-3">{c.name} compared with clinics nearby</h2>
+          <p className="text-ink/80 leading-relaxed">
+            Over the last 7 days, {c.name}&apos;s {isCount ? "line" : "posted wait"} averaged about {fig(area.avg)}. The {area.peers} other{" "}
+            {vet ? "emergency vets" : "clinics"} within {area.miles} miles that publish the same kind of figure averaged about {fig(area.areaAvg)}{" "}
+            (the middle of their averages). That makes {c.name}{" "}
+            {area.verdict === "similar"
+              ? "about typical for the area"
+              : area.verdict === "shorter"
+                ? isCount
+                  ? "usually less busy than others nearby"
+                  : "usually quicker than others nearby"
+                : isCount
+                  ? "usually busier than others nearby"
+                  : "usually slower than others nearby"}
+            . Clinics that publish a different kind of figure aren&apos;t included, because the figures don&apos;t measure the same thing.
+            {area.verdict === "longer" ? " The nearby list below shows which are posting shorter figures right now." : ""}
+          </p>
+        </section>
       )}
 
       {!isCount && readings7d.filter((r) => r.status === "open" && r.wait_low !== null).length >= 3 && (
@@ -251,14 +401,63 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
               </li>
             ))}
           </ul>
-          {city && city.count > 1 && (
-            <p className="mt-4 text-sm">
+          <p className="mt-4 text-sm space-x-3">
+            {city && city.count > 1 && (
               <Link href={`/urgent-care/${state.slug}/${city.slug}/`} className="link">
                 All {city.count} urgent care clinics in {city.name}
               </Link>
-            </p>
-          )}
+            )}
+            <Link href={vet ? `/emergency-vet/${state.slug}/` : `/urgent-care/${state.slug}/`} className="link">
+              All {vet ? "emergency vets" : "urgent care"} in {state.name}
+            </Link>
+            <Link href="/near-me/" className="link">
+              Find by my location
+            </Link>
+          </p>
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold mb-4">Common questions about {c.name}</h2>
+        <FAQ items={faq} />
+      </section>
+
+      <section className="card p-6 text-sm text-ink/70 space-y-2">
+        <h2 className="text-base font-bold text-ink">Where this information comes from</h2>
+        <p>
+          The {isCount ? "patient count" : "wait figure"} comes from the {st.source}
+          {c.checkin_url ? (
+            <>
+              {" "}(
+              <a href={c.checkin_url} rel="noopener nofollow" className="link">
+                {hostOf(c.checkin_url)}
+              </a>
+              )
+            </>
+          ) : null}
+          . The address, phone and hours are as published in the clinic&apos;s {sourceLabel}. The charts and averages are worked out from readings we
+          recorded ourselves, about every 30 minutes; we keep 14 days of readings. Nothing is estimated or filled in.
+        </p>
+        <p>
+          UrgentWaits is an independent site. It isn&apos;t run by, endorsed by or affiliated with {c.brand_name ?? c.name} or the companies whose
+          systems publish these figures. See our{" "}
+          <Link href="/methodology/" className="link">
+            methodology
+          </Link>
+          ,{" "}
+          <Link href="/data-sources/" className="link">
+            data sources
+          </Link>{" "}
+          and{" "}
+          <Link href="/medical-disclaimer/" className="link">
+            medical disclaimer
+          </Link>
+          . Spotted something wrong?{" "}
+          <Link href="/contact/" className="link">
+            Tell us
+          </Link>
+          .
+        </p>
       </section>
 
       <EmergencyNote vet={vet} />
@@ -271,18 +470,25 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
           ·{" "}
           <Link href="/guides/what-urgent-care-treats/" className="link">
             What urgent care treats
+          </Link>{" "}
+          ·{" "}
+          <Link href="/guides/how-urgent-care-wait-times-work/" className="link">
+            How urgent care wait times work
+          </Link>{" "}
+          ·{" "}
+          <Link href="/guides/urgent-care-costs-and-insurance/" className="link">
+            Costs and insurance
+          </Link>
+        </p>
+      )}
+      {vet && (
+        <p className="text-sm text-ink/65">
+          Not sure whether to go now?{" "}
+          <Link href="/guides/emergency-vet-or-wait/" className="link">
+            Emergency vet or wait until morning
           </Link>
         </p>
       )}
     </div>
-  );
-}
-
-function HourlyBlock({ children, title = "Typical wait by time of day" }: { children: ReactNode; title?: string }) {
-  return (
-    <section className="card p-6">
-      <h2 className="text-xl font-bold mb-3">{title}</h2>
-      {children}
-    </section>
   );
 }
