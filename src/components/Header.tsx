@@ -49,13 +49,25 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="lg:hidden border-t border-line px-4 py-2 bg-paper" aria-label="Mobile">
-          {NAV_ITEMS.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block px-2 py-2 text-ink/80">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
+        // Drops down over the page instead of pushing it down. The header's
+        // backdrop-blur makes it the containing block for fixed children, so
+        // the dimmed backdrop is absolute and tall enough to cover the screen.
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            tabIndex={-1}
+            onClick={() => setOpen(false)}
+            className="lg:hidden absolute left-0 right-0 top-full h-screen bg-ink/30"
+          />
+          <nav className="lg:hidden absolute left-0 right-0 top-full border-t border-line px-4 py-2 bg-paper shadow-lg" aria-label="Mobile">
+            {NAV_ITEMS.map((n) => (
+              <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block px-2 py-3 text-ink/80 border-b border-line last:border-b-0">
+                {n.label}
+              </Link>
+            ))}
+          </nav>
+        </>
       )}
     </header>
   );
