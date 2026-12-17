@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/site";
 import { STATE_BY_CODE, stateBySlug } from "@/lib/states";
-import { byCategory, getCities, getCity, getClinicsInCity, hasWait, nearestTo } from "@/lib/data/clinics";
+import { byCategory, getCities, getCity, getClinicsInCity, hasWait, nearestTo, MIN_INDEXED_CITY_CLINICS } from "@/lib/data/clinics";
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
@@ -26,6 +26,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: `${c.name}, ${s.code} urgent care wait times (live)`,
     description: `Current wait estimates for ${c.count === 1 ? "the urgent care clinic" : `${c.count} urgent care clinics`} in ${c.name}, ${s.name}, plus nearby options, updated every 30 minutes from each clinic's own check-in system.`,
     alternates: pageAlternates(`/urgent-care/${s.slug}/${c.slug}/`),
+    // A one-clinic town's page mostly repeats that clinic's page: kept for
+    // visitors (and linked), but not offered to search engines (see sitemap.ts).
+    ...(c.count < MIN_INDEXED_CITY_CLINICS ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

@@ -5,6 +5,9 @@ import type { Category } from "../categories";
 import { hasWait, type Clinic, type ClinicWithWait, type WaitReading } from "./wait-logic";
 import { STATES, type StateInfo } from "../states";
 
+/** City pages with fewer clinics than this are noindex and left out of the sitemap. */
+export const MIN_INDEXED_CITY_CLINICS = 2;
+
 /** A reading older than this is not shown as current. */
 const FRESH_WINDOW = "-2 hours";
 

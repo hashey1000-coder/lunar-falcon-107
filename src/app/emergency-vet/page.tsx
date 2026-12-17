@@ -4,6 +4,7 @@ import { pageAlternates } from "@/lib/site";
 import { byCategory, getClinicsByState, statesWithClinics } from "@/lib/data/clinics";
 import { ClinicTable } from "@/components/ClinicTable";
 import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
+import { QuietNote } from "@/components/LiveSummary";
 import { NearMeClient } from "@/components/NearMeClient";
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export default function VetIndex() {
       <section>
         <h2 className="text-2xl font-bold">Posting a wait right now</h2>
         <div className="mt-4">
-          <ClinicTable clinics={vets} showState postingOnly limit={20} empty={<p className="text-ink/60">No emergency vet is posting a wait right now.</p>} />
+          <ClinicTable clinics={vets} showState postingOnly limit={20} empty={<QuietNote what="No emergency vet" overnight={false} />} />
         </div>
       </section>
       <section>

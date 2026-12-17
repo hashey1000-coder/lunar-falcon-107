@@ -19,7 +19,7 @@ export const LIVE_PATH = "/live/waits.json";
 export const TOP_PATH = "/live/top.json";
 export type LiveTop = Record<string, LiveRow[]>;
 /** Same rule as the build: a reading older than this is not shown as current. */
-const FRESH_MS = 2 * 60 * 60 * 1000;
+export const FRESH_MS = 2 * 60 * 60 * 1000;
 const REFRESH_MS = 5 * 60 * 1000;
 
 export type LiveReading = [Status, number | null, number | null, number | null, string | null, string | null, string];

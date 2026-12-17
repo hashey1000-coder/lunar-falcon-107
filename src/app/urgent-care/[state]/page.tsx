@@ -9,6 +9,7 @@ import { Breadcrumbs, EmergencyNote } from "@/components/Breadcrumbs";
 import { formatUsTime } from "@/lib/utils";
 import { clinicMetric, isCountMetric } from "@/lib/metrics";
 import { BestLines } from "@/components/BestLines";
+import { QuietNote } from "@/components/LiveSummary";
 
 export function generateStaticParams() {
   return statesWithClinics().map((s) => ({ state: s.slug }));
@@ -31,6 +32,10 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   const s = stateBySlug(state);
   if (!s) notFound();
   const clinics = getClinicsByState(s.code);
+  // The state's most common clinic time zone, for the overnight note.
+  const tzCount = new Map<string, number>();
+  for (const x of clinics) tzCount.set(x.tz, (tzCount.get(x.tz) ?? 0) + 1);
+  const stateTz = [...tzCount].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "America/New_York";
   if (!clinics.length) notFound();
   const posting = clinics.filter(hasWait);
   const cities = getCitiesByState(s.code);
@@ -68,7 +73,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
             clinics={clinics}
             postingOnly
             limit={15}
-            empty={<p className="text-ink/60">No clinic in {s.name} is posting a wait right now (most are probably closed).</p>}
+            empty={<QuietNote place={s.name} tz={stateTz} />}
           />
         </div>
       </section>

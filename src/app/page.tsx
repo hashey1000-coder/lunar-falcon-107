@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
-import { byCategory, topPosting, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
+import { byCategory, topPosting, toLiveRow, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
 import { SearchBar } from "@/components/SearchBar";
-import { LiveCheckedTime, LivePostingCount } from "@/components/LiveSummary";
+import { LiveCheckedTime, LivePostingSentence, LiveSection, QuietNote } from "@/components/LiveSummary";
 import { ClinicTable } from "@/components/ClinicTable";
 import { FAQ } from "@/components/FAQ";
 import { FAQ_ITEMS } from "@/lib/faq-data";
@@ -55,10 +55,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 text-lg text-ink/70 max-w-2xl">
               Live wait estimates from <strong className="text-ink">{uc.length.toLocaleString("en-US")}</strong> urgent care clinics
-              that publish them through their own check-in systems or websites. <strong className="text-ink">
-                <LivePostingCount built={posting.length} />
-              </strong>{" "}
-              were posting a wait when we last checked.
+              that publish them through their own check-in systems or websites. <LivePostingSentence built={posting.length} />
             </p>
             <div className="mt-7 max-w-xl">
               <SearchBar />
@@ -95,11 +92,12 @@ export default function HomePage() {
           system. A short wait far away won&apos;t help you: <Link href="/near-me/" className="link">check what&apos;s near you</Link>.
         </p>
         <div className="mt-6">
-          <ClinicTable clinics={shortestCw} liveTop="clockwise_range" showState postingOnly limit={12} empty={<p className="text-ink/60">No clinic is posting a wait right now.</p>} />
+          <ClinicTable clinics={shortestCw} liveTop="clockwise_range" showState postingOnly limit={12} empty={<QuietNote />} />
         </div>
       </section>
 
       {has("citymd_walkin") && (
+        <LiveSection metric="citymd_walkin" built={shortestCityMd.map(toLiveRow)}>
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">CityMD (New York and New Jersey): shortest posted walk-in waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -110,9 +108,11 @@ export default function HomePage() {
             <ClinicTable clinics={shortestCityMd} liveTop="citymd_walkin" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
+        </LiveSection>
       )}
 
       {has("epic_omw") && (
+        <LiveSection metric="epic_omw" built={shortestEpic.map(toLiveRow)}>
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Health system urgent cares: shortest waits in MyChart On My Way</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -125,9 +125,11 @@ export default function HomePage() {
             <ClinicTable clinics={shortestEpic} liveTop="epic_omw" showState postingOnly limit={8} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
+        </LiveSection>
       )}
 
       {has("pmp_walkin") && (
+        <LiveSection metric="pmp_walkin" built={shortestPmp.map(toLiveRow)}>
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">PM Pediatric Care: shortest estimated walk-in waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -139,9 +141,11 @@ export default function HomePage() {
             <ClinicTable clinics={shortestPmp} liveTop="pmp_walkin" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
+        </LiveSection>
       )}
 
       {has("website_posted") && (
+        <LiveSection metric="website_posted" built={shortestSite.map(toLiveRow)}>
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Health system websites: shortest posted waits</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
@@ -154,20 +158,23 @@ export default function HomePage() {
             <ClinicTable clinics={shortestSite} liveTop="website_posted" showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
+        </LiveSection>
       )}
 
       {has("patients_in_line") && (
+        <LiveSection metric="patients_in_line" built={fewestInLine.map(toLiveRow)}>
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold">Fewest patients in line right now</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
-            Some clinics publish how many patients are waiting instead of a time (Exer Urgent Care in California and several
-            health systems in MyChart). A head count isn&apos;t a wait time, so these clinics are ranked only against each
+            Some clinics publish how many patients are waiting instead of a time (Exer Urgent Care in California, several health
+            systems in MyChart, and ClockwiseMD clinics such as Total Access and GoHealth). A head count isn&apos;t a wait time, so these clinics are ranked only against each
             other, by fewest in line. <Link href="/methodology/" className="link">What a patient count tells you</Link>
           </p>
           <div className="mt-6">
             <ClinicTable clinics={fewestInLine} liveTop="patients_in_line" showState postingOnly limit={8} empty={<p className="text-ink/60">None posting right now.</p>} />
           </div>
         </section>
+        </LiveSection>
       )}
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
