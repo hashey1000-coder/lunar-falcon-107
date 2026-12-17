@@ -335,7 +335,16 @@ async function main() {
   async function exer(): Promise<SourceResult> {
     const ts = Date.now();
     const rows = bySource("exer");
-    const page = await fetchExerPage();
+    // Exer's page sometimes comes back with an empty or partial location list
+    // (seen at different times of day): try again once before using it.
+    let page = await fetchExerPage();
+    let tries = 1;
+    if (Object.keys(page.solv).length < rows.size / 2) {
+      await new Promise((r) => setTimeout(r, 20_000));
+      page = await fetchExerPage();
+      tries++;
+    }
+    const short = Object.keys(page.solv).length < rows.size / 2;
     let n = 0;
     const errors: string[] = [];
     db.transaction(() => {
@@ -349,7 +358,7 @@ async function main() {
       }
     })();
     const missing = rows.size - n;
-    return { name: "Exer Urgent Care", key: "exer", ok: true, readings: n, requests: 1, seconds: (Date.now() - ts) / 1000, message: [`${Object.keys(page.solv).length} locations`, ...(missing ? [`${missing} listed clinics missing`] : []), ...errors].slice(0, 5).join("; "), errors };
+    return { name: "Exer Urgent Care", key: "exer", ok: !short, readings: n, requests: tries, seconds: (Date.now() - ts) / 1000, message: [`${Object.keys(page.solv).length} locations${short ? " (page incomplete after a retry)" : ""}`, ...(missing ? [`${missing} listed clinics missing`] : []), ...errors].slice(0, 5).join("; "), errors };
   }
 
   // ── Health-system websites ─────────────────────────────────────────────────

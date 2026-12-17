@@ -432,6 +432,16 @@ async function main() {
   const nowIds = new Set(mine.map((c) => c.id));
   for (const c of prevMine.values()) if (!nowIds.has(c.id)) console.warn(`  previously listed ${c.id} (${c.name}) not kept`);
 
+  // Same name twice (Fast Pace calls three Knoxville clinics "Fast Pace
+  // Health – Knoxville, TN"): add the street so a list can tell them apart.
+  const nameCount = new Map<string, number>();
+  for (const c of [...others, ...mine]) nameCount.set(c.name, (nameCount.get(c.name) ?? 0) + 1);
+  for (const c of mine) {
+    if ((nameCount.get(c.name) ?? 0) < 2 || !c.address) continue;
+    const street = streetName(c.address);
+    if (street) c.name = `${c.name} (${street})`;
+  }
+
   // Slugs: keep old ones, give new rows name + city + state, unique site-wide.
   const used = new Set(others.map((c) => c.slug));
   for (const c of mine) if (c.slug && !used.has(c.slug)) used.add(c.slug);
@@ -460,6 +470,11 @@ async function main() {
   }
   if (dupes.length) console.log(`\nDuplicates skipped (${dupes.length}):\n  ` + dupes.join("\n  "));
   console.log(`\nSite-sourced clinics: ${mine.length} (was ${prevMine.size}); directory now ${all.length} clinics (${Math.round((Date.now() - t0) / 1000)}s)`);
+}
+
+/** "7403 Middlebrook Pike, Suite 3" → "7403 Middlebrook Pike"; null when there's nothing to show. */
+export function streetName(address: string): string | null {
+  return address.split(",")[0].replace(/\s*\b(suite|ste|unit|bldg|building)\b.*$/i, "").trim() || null;
 }
 
 main().catch((e) => {

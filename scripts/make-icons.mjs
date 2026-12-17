@@ -54,7 +54,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="225" y="187" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="${INK}">UrgentWaits</text>
   <text x="90" y="345" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="${INK}">Live urgent care wait times</text>
   <text x="90" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="70" font-weight="800" fill="${BRAND}">near you</text>
-  <text x="90" y="535" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#5a5470">2,000+ clinics across the US, as published by the clinics themselves</text>
+  <text x="90" y="535" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#5a5470">2,900+ clinics across the US, as published by the clinics themselves</text>
   <text x="1110" y="595" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="${BRAND}">urgentwaits.com</text>
 </svg>`;
 

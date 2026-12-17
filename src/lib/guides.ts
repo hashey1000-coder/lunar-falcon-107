@@ -193,11 +193,11 @@ This page is general information, not financial or legal advice. Your plan's doc
     content: `
 ## Where the numbers come from
 
-Many urgent care clinics use an online check-in system. The system keeps track of who is waiting and estimates how long a new patient will wait to be seen. Clinics that use ClockwiseMD (made by Experity) can publish that estimate as a range, such as "10–25 min", along with how many patients are in line. CityMD and PM Pediatric Care publish their own walk-in wait figures on their websites, Ohio State Wexner Medical Center and Nationwide Children's Hospital post their urgent care waits on theirs, and many health systems show waits on their Epic MyChart "On My Way" page.
+Many urgent care clinics use an online check-in system. The system keeps track of who is waiting and estimates how long a new patient will wait to be seen. Clinics that use ClockwiseMD (made by Experity) can publish that estimate as a range, such as "10–25 min", along with how many patients are in line. CityMD and PM Pediatric Care publish their own walk-in wait figures on their websites, Ohio State Wexner Medical Center, Nationwide Children's Hospital and MetroHealth post their urgent care waits on theirs, and many health systems show waits on their Epic MyChart "On My Way" page.
 
 ## When a clinic shows people in line instead of a time
 
-Some clinics publish only how many patients are waiting: Exer Urgent Care in California, and some health systems' MyChart pages ("3 patients currently waiting"). We show that as "3 people in line" or "No one in line". It tells you how busy the clinic is, not how long you'll wait: each visit takes a different amount of time, the number of clinicians working varies, and patients with appointments or more serious symptoms may be seen first. That's why these clinics are listed in their own table, sorted by fewest in line, and never ranked against clinics that post a wait time.
+Some clinics publish only how many patients are waiting: Exer Urgent Care in California, ClockwiseMD clinics whose check-in page says "Currently 3 in line.", and some health systems' MyChart pages ("3 patients currently waiting"). We show that as "3 people in line" or "No one in line". It tells you how busy the clinic is, not how long you'll wait: each visit takes a different amount of time, the number of clinicians working varies, and patients with appointments or more serious symptoms may be seen first. That's why these clinics are listed in their own table, sorted by fewest in line, and never ranked against clinics that post a wait time.
 
 We collect these published figures about every 30 minutes and show them with a label saying exactly what each one is. We never make up a figure for a clinic that doesn't publish one.
 
@@ -216,7 +216,7 @@ A clinic may stop posting an estimate when it is closed, when it has stopped acc
 
 - **Check in online** if the clinic offers it. Each clinic page on this site links to the clinic's own check-in page.
 - **Go early.** Many clinics stop accepting walk-ins before closing time.
-- **Look at the time-of-day chart** on each clinic page once we've collected enough readings. It shows when that clinic's posted wait has usually been shortest.
+- **Look at the "When is it busiest?" charts** on each clinic page once we've collected enough readings. They show the times of day and days of the week when that clinic's posted wait has usually been shortest.
 - **Don't drive past help.** If you're seriously unwell, go to the nearest appropriate care, not the one with the shortest posted wait.
 `,
   },

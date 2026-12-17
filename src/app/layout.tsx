@@ -17,7 +17,9 @@ export const metadata: Metadata = {
   description:
     "Live estimated wait times for urgent care clinics across the US, taken from each clinic's own online check-in system and labeled with exactly what the number means.",
   metadataBase: new URL(SITE_URL),
-  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, url: "/" },
+  // No og:url here: it would make every page share as the homepage. Share
+  // targets fall back to each page's canonical URL.
+  openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME },
   robots: { index: true, follow: true },
 };
 

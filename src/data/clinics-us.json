@@ -5771,8 +5771,8 @@
   "slug": "atrium-health-one-health-primary-care-center-square-mooresville-nc",
   "category": "urgent_care",
   "brand": {
-   "name": "One Health",
-   "slug": "one-health"
+   "name": "Atrium Health",
+   "slug": "atrium-health"
   },
   "address": "138 Center Square Drive",
   "city": "Mooresville",
@@ -5797,8 +5797,8 @@
   "slug": "atrium-health-one-health-urgent-care-antiquity-cornelius-nc",
   "category": "urgent_care",
   "brand": {
-   "name": "One Health",
-   "slug": "one-health"
+   "name": "Atrium Health",
+   "slug": "atrium-health"
   },
   "address": "20036 Zion Avenue",
   "city": "Cornelius",
@@ -5823,8 +5823,8 @@
   "slug": "atrium-health-one-health-urgent-care-birkdale-huntersville-nc",
   "category": "urgent_care",
   "brand": {
-   "name": "One Health",
-   "slug": "one-health"
+   "name": "Atrium Health",
+   "slug": "atrium-health"
   },
   "address": "16645 Birkdale Commons Parkway",
   "city": "Huntersville",
@@ -5849,8 +5849,8 @@
   "slug": "atrium-health-one-health-urgent-care-link-landing-denver-nc",
   "category": "urgent_care",
   "brand": {
-   "name": "One Health",
-   "slug": "one-health"
+   "name": "Atrium Health",
+   "slug": "atrium-health"
   },
   "address": "409 Olin Way, Suite 1200",
   "city": "Denver",
@@ -5875,8 +5875,8 @@
   "slug": "atrium-health-one-health-urgent-care-noda-charlotte-nc",
   "category": "urgent_care",
   "brand": {
-   "name": "One Health",
-   "slug": "one-health"
+   "name": "Atrium Health",
+   "slug": "atrium-health"
   },
   "address": "136 E 36th St. Suite 200",
   "city": "Charlotte",
@@ -11207,8 +11207,8 @@
   "slug": "carenow-bandera-trails-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "9207 N Loop 1604 W",
   "city": "San Antonio",
@@ -11232,8 +11232,8 @@
   "slug": "carenow-bee-cave-austin-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "14426 State Highway 71",
   "city": "Austin",
@@ -11257,8 +11257,8 @@
   "slug": "carenow-blanco-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "11811 Blanco Rd",
   "city": "San Antonio",
@@ -11307,8 +11307,8 @@
   "slug": "carenow-broadway-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "1007 NE Loop 410, Suite 100",
   "city": "San Antonio",
@@ -11332,8 +11332,8 @@
   "slug": "carenow-brushy-creek-austin-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "16191 Ranch Rd 620 N",
   "city": "Austin",
@@ -11382,8 +11382,8 @@
   "slug": "carenow-burnet-burnett-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "101 Leffingwell Lane",
   "city": "Burnett",
@@ -11482,8 +11482,8 @@
   "slug": "carenow-culebra-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "6530 W Loop 1604 N, Suite 105",
   "city": "San Antonio",
@@ -11507,8 +11507,8 @@
   "slug": "carenow-dove-creek-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "335 W Loop 1604 N",
   "city": "San Antonio",
@@ -11532,8 +11532,8 @@
   "slug": "carenow-dripping-springs-austin-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "164 Belterra Village Way, Suite X200",
   "city": "Austin",
@@ -11557,8 +11557,8 @@
   "slug": "carenow-eisenhauer-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "7460 IH 35 N",
   "city": "San Antonio",
@@ -11582,8 +11582,8 @@
   "slug": "carenow-forum-selma-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "8341 Agora Pkwy",
   "city": "Selma",
@@ -11707,8 +11707,8 @@
   "slug": "carenow-hutto-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "440 Chris Kelley Blvd",
   "city": "Hutto",
@@ -11732,8 +11732,8 @@
   "slug": "carenow-ingram-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "6570 Ingram Road",
   "city": "San Antonio",
@@ -11757,8 +11757,8 @@
   "slug": "carenow-jarrell-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "113 Slowbes Way",
   "city": "Jarrell",
@@ -11782,8 +11782,8 @@
   "slug": "carenow-leon-springs-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "23611 W IH-10, Suite 101",
   "city": "San Antonio",
@@ -11807,8 +11807,8 @@
   "slug": "carenow-liberty-hill-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "13140 W State Highway 29",
   "city": "Liberty Hill",
@@ -11832,8 +11832,8 @@
   "slug": "carenow-lockhart-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "1701 S Colorado St",
   "city": "Lockhart",
@@ -11957,8 +11957,8 @@
   "slug": "carenow-new-braunfels-frontage-rd-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "958 IH 35 N",
   "city": "New Braunfels",
@@ -12007,8 +12007,8 @@
   "slug": "carenow-north-austin-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "12319 N MoPac Expy",
   "city": "Austin",
@@ -12032,8 +12032,8 @@
   "slug": "carenow-north-kyle-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "19055 S I-35 Frontage Rd, Unit 4",
   "city": "Kyle",
@@ -12057,8 +12057,8 @@
   "slug": "carenow-north-round-rock-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "4851 N IH 35",
   "city": "Round Rock",
@@ -12082,8 +12082,8 @@
   "slug": "carenow-oak-run-new-braunfels-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "1922 State Highway 46 W",
   "city": "New Braunfels",
@@ -12107,8 +12107,8 @@
   "slug": "carenow-pflugerville-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "1501 FM 685",
   "city": "Pflugerville",
@@ -12182,8 +12182,8 @@
   "slug": "carenow-se-military-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "1111 Southeast Military Dr",
   "city": "San Antonio",
@@ -12232,8 +12232,8 @@
   "slug": "carenow-sonterra-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "323 N Loop 1604 W",
   "city": "San Antonio",
@@ -12257,8 +12257,8 @@
   "slug": "carenow-southpark-meadows-austin-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "9900 S IH 35",
   "city": "Austin",
@@ -12332,8 +12332,8 @@
   "slug": "carenow-spring-branch-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "426 Singing Oaks",
   "city": "Spring Branch",
@@ -12382,8 +12382,8 @@
   "slug": "carenow-stevens-ranch-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "14609 Potranco Rd",
   "city": "San Antonio",
@@ -12407,8 +12407,8 @@
   "slug": "carenow-stotzer-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "8519 State Highway 151",
   "city": "San Antonio",
@@ -12432,8 +12432,8 @@
   "slug": "carenow-sw-military-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "2530 SW Military Dr",
   "city": "San Antonio",
@@ -12532,8 +12532,8 @@
   "slug": "carenow-west-manor-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "10104 US-290",
   "city": "Manor",
@@ -12582,8 +12582,8 @@
   "slug": "carenow-wurzbach-san-antonio-tx",
   "category": "urgent_care",
   "brand": {
-   "name": "HCATM",
-   "slug": "hcatm"
+   "name": "CareNow",
+   "slug": "carenow"
   },
   "address": "9885 IH-10 W",
   "city": "San Antonio",
@@ -20040,10 +20040,7 @@
   "name": "Colton Urgent Care",
   "slug": "colton-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "1181 Mt. Vernon Ave.",
   "city": "Colton",
   "citySlug": "colton",
@@ -20167,12 +20164,12 @@
   "sourceId": "16932",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Anderson",
-  "slug": "community-anderson-in",
+  "name": "Community Health Network – Anderson",
+  "slug": "community-health-network-anderson-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "3125 South Scatterfield Road, Suite 100",
   "city": "Anderson",
@@ -20193,12 +20190,12 @@
   "sourceId": "17427",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Carmel",
-  "slug": "community-carmel-in",
+  "name": "Community Health Network – Carmel",
+  "slug": "community-health-network-carmel-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "12751  N Pennsylvania St, Ste 120",
   "city": "Carmel",
@@ -20219,12 +20216,12 @@
   "sourceId": "16937",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Castleton",
-  "slug": "community-castleton-indianapolis-in",
+  "name": "Community Health Network – Castleton",
+  "slug": "community-health-network-castleton-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "8177 Clearvista Parkway, Suite B",
   "city": "Indianapolis",
@@ -20271,12 +20268,12 @@
   "sourceId": "18157",
   "gid": 4970,
   "feed": true,
-  "name": "Community – East Southport",
-  "slug": "community-east-southport-indianapolis-in",
+  "name": "Community Health Network – East Southport",
+  "slug": "community-health-network-east-southport-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "5160 E Southport Road",
   "city": "Indianapolis",
@@ -20297,12 +20294,12 @@
   "sourceId": "16934",
   "gid": 4970,
   "feed": true,
-  "name": "Community – East Washington",
-  "slug": "community-east-washington-indianapolis-in",
+  "name": "Community Health Network – East Washington",
+  "slug": "community-health-network-east-washington-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "10863 E. Washington St.",
   "city": "Indianapolis",
@@ -20348,12 +20345,12 @@
   "sourceId": "16935",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Fishers",
-  "slug": "community-fishers-in",
+  "name": "Community Health Network – Fishers",
+  "slug": "community-health-network-fishers-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "8890 E. 116th St, Suite 160",
   "city": "Fishers",
@@ -20374,12 +20371,12 @@
   "sourceId": "18154",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Girls School",
-  "slug": "community-girls-school-indianapolis-in",
+  "name": "Community Health Network – Girls School",
+  "slug": "community-health-network-girls-school-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "650 North Girls School Road",
   "city": "Indianapolis",
@@ -20400,12 +20397,12 @@
   "sourceId": "16933",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Greenwood",
-  "slug": "community-greenwood-in",
+  "name": "Community Health Network – Greenwood",
+  "slug": "community-health-network-greenwood-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "489 S. State Road 135, Suite F",
   "city": "Greenwood",
@@ -20426,12 +20423,12 @@
   "sourceId": "16936",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Noblesville",
-  "slug": "community-noblesville-in",
+  "name": "Community Health Network – Noblesville",
+  "slug": "community-health-network-noblesville-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "9669 E. 146th Street, Suite 100",
   "city": "Noblesville",
@@ -20452,12 +20449,12 @@
   "sourceId": "18153",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Nora",
-  "slug": "community-nora-indianapolis-in",
+  "name": "Community Health Network – Nora",
+  "slug": "community-health-network-nora-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "860 East 86th St",
   "city": "Indianapolis",
@@ -20478,12 +20475,12 @@
   "sourceId": "18156",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Pendleton",
-  "slug": "community-pendleton-indianapolis-in",
+  "name": "Community Health Network – Pendleton",
+  "slug": "community-health-network-pendleton-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "10950 Pendleton Pike",
   "city": "Indianapolis",
@@ -20504,12 +20501,12 @@
   "sourceId": "18155",
   "gid": 4970,
   "feed": true,
-  "name": "Community – US 31 South",
-  "slug": "community-us-31-south-indianapolis-in",
+  "name": "Community Health Network – US 31 South",
+  "slug": "community-health-network-us-31-south-indianapolis-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "675 East Hickory Lane",
   "city": "Indianapolis",
@@ -20530,12 +20527,12 @@
   "sourceId": "19761",
   "gid": 4970,
   "feed": true,
-  "name": "Community – Westfield",
-  "slug": "community-westfield-in",
+  "name": "Community Health Network – Westfield",
+  "slug": "community-health-network-westfield-in",
   "category": "urgent_care",
   "brand": {
-   "name": "Community",
-   "slug": "community"
+   "name": "Community Health Network",
+   "slug": "community-health-network"
   },
   "address": "124 W Spring Mill Pointe Drive, Suite D",
   "city": "Westfield",
@@ -21856,8 +21853,8 @@
   "slug": "covington-urgent-care-wa",
   "category": "urgent_care",
   "brand": {
-   "name": "VMC",
-   "slug": "vmc"
+   "name": "Valley Medical Center",
+   "slug": "valley-medical-center"
   },
   "address": "27500 168th Place SE",
   "city": "Covington",
@@ -26217,7 +26214,7 @@
   "source": "clockwise",
   "sourceId": "15979",
   "gid": null,
-  "name": "Fast Pace Health – Bardstown, KY",
+  "name": "Fast Pace Health – Bardstown, KY (110 W John Rowan Blvd)",
   "slug": "fast-pace-health-bardstown-ky",
   "category": "urgent_care",
   "brand": {
@@ -26250,7 +26247,7 @@
   "source": "clockwise",
   "sourceId": "6981",
   "gid": null,
-  "name": "Fast Pace Health – Bardstown, KY",
+  "name": "Fast Pace Health – Bardstown, KY (1095 Morton Ave)",
   "slug": "fast-pace-health-bardstown-ky-2",
   "category": "urgent_care",
   "brand": {
@@ -27174,7 +27171,7 @@
   "source": "clockwise",
   "sourceId": "15118",
   "gid": null,
-  "name": "Fast Pace Health – Chattanooga, TN",
+  "name": "Fast Pace Health – Chattanooga, TN (6680 Lee Highway)",
   "slug": "fast-pace-health-chattanooga-tn",
   "category": "urgent_care",
   "brand": {
@@ -27207,7 +27204,7 @@
   "source": "clockwise",
   "sourceId": "8250",
   "gid": null,
-  "name": "Fast Pace Health – Chattanooga, TN",
+  "name": "Fast Pace Health – Chattanooga, TN (8187 East Brainerd Road)",
   "slug": "fast-pace-health-chattanooga-tn-2",
   "category": "urgent_care",
   "brand": {
@@ -27669,7 +27666,7 @@
   "source": "clockwise",
   "sourceId": "15980",
   "gid": null,
-  "name": "Fast Pace Health – Corbin, KY",
+  "name": "Fast Pace Health – Corbin, KY (521 E Cumberland Gap Pkwy)",
   "slug": "fast-pace-health-corbin-ky",
   "category": "urgent_care",
   "brand": {
@@ -27702,7 +27699,7 @@
   "source": "clockwise",
   "sourceId": "8850",
   "gid": null,
-  "name": "Fast Pace Health – Corbin, KY",
+  "name": "Fast Pace Health – Corbin, KY (1871 Cumberland Falls Highway)",
   "slug": "fast-pace-health-corbin-ky-2",
   "category": "urgent_care",
   "brand": {
@@ -30540,7 +30537,7 @@
   "source": "clockwise",
   "sourceId": "7185",
   "gid": null,
-  "name": "Fast Pace Health – Knoxville, TN",
+  "name": "Fast Pace Health – Knoxville, TN (7403 Middlebrook Pike)",
   "slug": "fast-pace-health-knoxville-tn",
   "category": "urgent_care",
   "brand": {
@@ -30573,7 +30570,7 @@
   "source": "clockwise",
   "sourceId": "7685",
   "gid": null,
-  "name": "Fast Pace Health – Knoxville, TN",
+  "name": "Fast Pace Health – Knoxville, TN (206 Cedar Lane)",
   "slug": "fast-pace-health-knoxville-tn-2",
   "category": "urgent_care",
   "brand": {
@@ -30606,7 +30603,7 @@
   "source": "clockwise",
   "sourceId": "7253",
   "gid": null,
-  "name": "Fast Pace Health – Knoxville, TN",
+  "name": "Fast Pace Health – Knoxville, TN (5326 Western Avenue)",
   "slug": "fast-pace-health-knoxville-tn-3",
   "category": "urgent_care",
   "brand": {
@@ -30837,7 +30834,7 @@
   "source": "clockwise",
   "sourceId": "6110",
   "gid": null,
-  "name": "Fast Pace Health – Lake Charles, LA",
+  "name": "Fast Pace Health – Lake Charles, LA (2640 Country Club Road)",
   "slug": "fast-pace-health-lake-charles-la",
   "category": "urgent_care",
   "brand": {
@@ -30870,7 +30867,7 @@
   "source": "clockwise",
   "sourceId": "6834",
   "gid": null,
-  "name": "Fast Pace Health – Lake Charles, LA",
+  "name": "Fast Pace Health – Lake Charles, LA (2900 Gerstner Memorial Drive)",
   "slug": "fast-pace-health-lake-charles-la-2",
   "category": "urgent_care",
   "brand": {
@@ -31431,7 +31428,7 @@
   "source": "clockwise",
   "sourceId": "15988",
   "gid": null,
-  "name": "Fast Pace Health – Madisonville, KY",
+  "name": "Fast Pace Health – Madisonville, KY (1350 N Main St)",
   "slug": "fast-pace-health-madisonville-ky",
   "category": "urgent_care",
   "brand": {
@@ -31464,7 +31461,7 @@
   "source": "clockwise",
   "sourceId": "6664",
   "gid": null,
-  "name": "Fast Pace Health – Madisonville, KY",
+  "name": "Fast Pace Health – Madisonville, KY (919 North Main Street)",
   "slug": "fast-pace-health-madisonville-ky-2",
   "category": "urgent_care",
   "brand": {
@@ -34368,7 +34365,7 @@
   "source": "clockwise",
   "sourceId": "15083",
   "gid": null,
-  "name": "Fast Pace Health – Smyrna, TN",
+  "name": "Fast Pace Health – Smyrna, TN (1923 Almaville Road)",
   "slug": "fast-pace-health-smyrna-tn",
   "category": "urgent_care",
   "brand": {
@@ -34401,7 +34398,7 @@
   "source": "clockwise",
   "sourceId": "8878",
   "gid": null,
-  "name": "Fast Pace Health – Smyrna, TN",
+  "name": "Fast Pace Health – Smyrna, TN (890 Isabella Lane)",
   "slug": "fast-pace-health-smyrna-tn-2",
   "category": "urgent_care",
   "brand": {
@@ -34467,7 +34464,7 @@
   "source": "clockwise",
   "sourceId": "15993",
   "gid": null,
-  "name": "Fast Pace Health – Somerset, KY",
+  "name": "Fast Pace Health – Somerset, KY (2520 S Hwy 27)",
   "slug": "fast-pace-health-somerset-ky",
   "category": "urgent_care",
   "brand": {
@@ -34500,7 +34497,7 @@
   "source": "clockwise",
   "sourceId": "6967",
   "gid": null,
-  "name": "Fast Pace Health – Somerset, KY",
+  "name": "Fast Pace Health – Somerset, KY (150 N Hwy 127)",
   "slug": "fast-pace-health-somerset-ky-2",
   "category": "urgent_care",
   "brand": {
@@ -34764,7 +34761,7 @@
   "source": "clockwise",
   "sourceId": "6844",
   "gid": null,
-  "name": "Fast Pace Health – Sulphur, LA",
+  "name": "Fast Pace Health – Sulphur, LA (3439 Highway 1256)",
   "slug": "fast-pace-health-sulphur-la",
   "category": "urgent_care",
   "brand": {
@@ -34797,7 +34794,7 @@
   "source": "clockwise",
   "sourceId": "6112",
   "gid": null,
-  "name": "Fast Pace Health – Sulphur, LA",
+  "name": "Fast Pace Health – Sulphur, LA (1429 Beglis Parkway)",
   "slug": "fast-pace-health-sulphur-la-2",
   "category": "urgent_care",
   "brand": {
@@ -42974,10 +42971,7 @@
   "name": "Hemet Urgent Care",
   "slug": "hemet-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "3853 W. Stetson Ave, STE 100",
   "city": "Hemet",
   "citySlug": "hemet",
@@ -43507,8 +43501,8 @@
   "slug": "immediate-care-by-pma-health-at-clarendon-arlington-va",
   "category": "urgent_care",
   "brand": {
-   "name": ".",
-   "slug": ""
+   "name": "PMA Health",
+   "slug": "pma-health"
   },
   "address": "3301 Wilson Blvd",
   "city": "Arlington",
@@ -43532,8 +43526,8 @@
   "slug": "immediate-care-by-pma-health-at-falls-church-va",
   "category": "urgent_care",
   "brand": {
-   "name": ".",
-   "slug": ""
+   "name": "PMA Health",
+   "slug": "pma-health"
   },
   "address": "510 W. Annandale Rd. Suite 100",
   "city": "Falls Church",
@@ -45950,8 +45944,8 @@
   "slug": "maple-valley-urgent-care-wa",
   "category": "urgent_care",
   "brand": {
-   "name": "VMC",
-   "slug": "vmc"
+   "name": "Valley Medical Center",
+   "slug": "valley-medical-center"
   },
   "address": "26458 Maple Valley Black Diamond Rd. SE",
   "city": "Maple Valley",
@@ -52562,8 +52556,8 @@
   "slug": "monte-bello-medical-llc-las-cruces-nm",
   "category": "urgent_care",
   "brand": {
-   "name": "Monte Bello Medical, LLC",
-   "slug": "monte-bello-medical-llc"
+   "name": "Monte Bello Medical",
+   "slug": "monte-bello-medical"
   },
   "address": "3851 E Lohman Avenue, Suite 4",
   "city": "Las Cruces",
@@ -52690,10 +52684,7 @@
   "name": "Moreno Beach Urgent Care",
   "slug": "moreno-beach-urgent-care-moreno-valley-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "27640 Eucalyptus Ave",
   "city": "Moreno Valley",
   "citySlug": "moreno-valley",
@@ -53571,10 +53562,7 @@
   "name": "Norco Urgent Care",
   "slug": "norco-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "1295 Hamner Ave., Suite C",
   "city": "Norco",
   "citySlug": "norco",
@@ -63367,10 +63355,7 @@
   "name": "Redlands Urgent Care",
   "slug": "redlands-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "301 W. Redlands Blvd.",
   "city": "Redlands",
   "citySlug": "redlands",
@@ -64093,10 +64078,7 @@
   "name": "Riverside Urgent Care",
   "slug": "riverside-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "18876 Van Buren Blvd., Suite 101",
   "city": "Riverside",
   "citySlug": "riverside",
@@ -69294,33 +69276,6 @@
   "metric": "patients_in_line"
  },
  {
-  "id": "cw-12615",
-  "source": "clockwise",
-  "sourceId": "12615",
-  "gid": 3124,
-  "feed": true,
-  "name": "Total Access Urgent Care - Sunset Hills - Closed",
-  "slug": "total-access-urgent-care-sunset-hills-closed-saint-louis-mo",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Total Access Urgent Care",
-   "slug": "total-access-urgent-care"
-  },
-  "address": "3802 S Lindbergh Blvd",
-  "city": "Saint Louis",
-  "citySlug": "saint-louis",
-  "state": "MO",
-  "zip": "63127",
-  "phone": "(314) 756-2041",
-  "lat": 38.549804,
-  "lng": -90.40588729999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/12615/visits/new",
-  "website": null,
-  "weeklyHours": null,
-  "metric": "patients_in_line"
- },
- {
   "id": "cw-12614",
   "source": "clockwise",
   "sourceId": "12614",
@@ -69489,8 +69444,8 @@
   "slug": "trinity-health-iha-urgent-care-brooklyn-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "212 S. Main St. Suite A",
   "city": "Brooklyn",
@@ -69514,8 +69469,8 @@
   "slug": "trinity-health-iha-urgent-care-canton-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "1600 S. Canton Center Road",
   "city": "Canton",
@@ -69539,8 +69494,8 @@
   "slug": "trinity-health-iha-urgent-care-chelsea-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "14288 E Old US Highway 12, Suite 400",
   "city": "Chelsea",
@@ -69564,8 +69519,8 @@
   "slug": "trinity-health-iha-urgent-care-dominos-farms-ann-arbor-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "4200 Whitehall Drive, Suite 150",
   "city": "Ann Arbor",
@@ -69589,8 +69544,8 @@
   "slug": "trinity-health-iha-urgent-care-east-brighton-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "5505 S. Old US 23, Suite 200",
   "city": "Brighton",
@@ -69614,8 +69569,8 @@
   "slug": "trinity-health-iha-urgent-care-emu-ypsilanti-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "1065 North Huron River Drive",
   "city": "Ypsilanti",
@@ -69639,8 +69594,8 @@
   "slug": "trinity-health-iha-urgent-care-hamburg-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "10020 Professional Center Drive, Suite 120",
   "city": "Hamburg",
@@ -69664,8 +69619,8 @@
   "slug": "trinity-health-iha-urgent-care-howell-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "202 West Highland Road",
   "city": "Howell",
@@ -69689,8 +69644,8 @@
   "slug": "trinity-health-iha-urgent-care-milan-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "870 E Arkona Rd Suite 105",
   "city": "Milan",
@@ -69714,8 +69669,8 @@
   "slug": "trinity-health-iha-urgent-care-oxford-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "999 S. Lapeer Rd.",
   "city": "Oxford",
@@ -69739,8 +69694,8 @@
   "slug": "trinity-health-iha-urgent-care-rochester-hills-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "1854 W. Auburn Rd., Suite 100A",
   "city": "Rochester Hills",
@@ -69764,8 +69719,8 @@
   "slug": "trinity-health-iha-urgent-care-saline-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "7115 E Michigan Ave, Suite 200",
   "city": "Saline",
@@ -69789,8 +69744,8 @@
   "slug": "trinity-health-iha-urgent-care-schoolcraft-campus-livonia-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "19000 St. Joe's Pkwy, Ste 140",
   "city": "Livonia",
@@ -69814,8 +69769,8 @@
   "slug": "trinity-health-iha-urgent-care-south-lyon-south-lyon-48178-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "23200 Pontiac Trail",
   "city": "South Lyon 48178",
@@ -69839,8 +69794,8 @@
   "slug": "trinity-health-iha-urgent-care-southeast-livonia-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "29370 Plymouth Rd.",
   "city": "Livonia",
@@ -69864,8 +69819,8 @@
   "slug": "trinity-health-iha-urgent-care-waterford-waterford-township-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "4400 Highland Road",
   "city": "Waterford Township",
@@ -69889,8 +69844,8 @@
   "slug": "trinity-health-iha-urgent-care-west-arbor-ann-arbor-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "4350 Jackson Road, Suite 230",
   "city": "Ann Arbor",
@@ -69965,8 +69920,8 @@
   "slug": "trinity-health-virtual-urgent-care-ann-arbor-mi",
   "category": "urgent_care",
   "brand": {
-   "name": "IHA",
-   "slug": "iha"
+   "name": "Trinity Health IHA Urgent Care",
+   "slug": "trinity-health-iha-urgent-care"
   },
   "address": "24 Frank Lloyd Wright Dr, Suite J2000",
   "city": "Ann Arbor",
@@ -74119,28 +74074,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-475",
-  "source": "clockwise",
-  "sourceId": "475",
-  "gid": 65,
-  "name": "Urgent care – Baybrook",
-  "slug": "urgent-care-baybrook-webster-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "1535 West Bay Area Blvd",
-  "city": "Webster",
-  "citySlug": "webster",
-  "state": "TX",
-  "zip": "77598",
-  "phone": "(281) 954-3654",
-  "lat": 29.5381666,
-  "lng": -95.1497474,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/475/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-ochsner-urgent-care-bossier-city",
   "source": "epic",
   "sourceId": "ochsner:urgent-care-bossier-city",
@@ -74270,28 +74203,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-472",
-  "source": "clockwise",
-  "sourceId": "472",
-  "gid": 65,
-  "name": "Urgent care – Copperfield",
-  "slug": "urgent-care-copperfield-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "6860 Highway 6, Suite A",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77084",
-  "phone": "(281) 500-9605",
-  "lat": 29.8766498,
-  "lng": -95.6453009,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/472/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-froedtert-urgent-care-drexel-town-square-health-center",
   "source": "epic",
   "sourceId": "froedtert:urgent-care-drexel-town-square-health-center",
@@ -74369,28 +74280,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-468",
-  "source": "clockwise",
-  "sourceId": "468",
-  "gid": 65,
-  "name": "Urgent care – FM 1960",
-  "slug": "urgent-care-fm-1960-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "6927 FM 1960 W, Suite D",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77069",
-  "phone": "(281) 377-5256",
-  "lat": 29.96915509999999,
-  "lng": -95.532155,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/468/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-froedtert-urgent-care-froedtert-kenosha-clinic",
   "source": "epic",
   "sourceId": "froedtert:urgent-care-froedtert-kenosha-clinic",
@@ -74412,50 +74301,6 @@
   "lng": -87.819485,
   "tz": "America/Chicago",
   "checkinUrl": "https://mychart.froedtertsouth.com/mychartFS/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-470",
-  "source": "clockwise",
-  "sourceId": "470",
-  "gid": 65,
-  "name": "Urgent care – Gulfgate",
-  "slug": "urgent-care-gulfgate-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "2903 Woodridge Dr., Suite 190",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77087",
-  "phone": "(832) 742-1187",
-  "lat": 29.7001618,
-  "lng": -95.29600579999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/470/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-466",
-  "source": "clockwise",
-  "sourceId": "466",
-  "gid": 65,
-  "name": "Urgent care – Humble",
-  "slug": "urgent-care-humble-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "9745 W. FM 1960 Bypass",
-  "city": "Humble",
-  "citySlug": "humble",
-  "state": "TX",
-  "zip": "77338",
-  "phone": "(832) 412-1028",
-  "lat": 30.0027569,
-  "lng": -95.2809803,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/466/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -74509,28 +74354,6 @@
   "website": null,
   "weeklyHours": null,
   "metric": "patients_in_line"
- },
- {
-  "id": "cw-471",
-  "source": "clockwise",
-  "sourceId": "471",
-  "gid": 65,
-  "name": "Urgent care – Mariner's Village",
-  "slug": "urgent-care-mariners-village-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "6463 Westheimer Rd",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77057",
-  "phone": "(832) 742-1142",
-  "lat": 29.7375434,
-  "lng": -95.49887700000001,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/471/visits/new",
-  "website": null,
-  "weeklyHours": null
  },
  {
   "id": "epic-coxhealth-urgent-care-monett",
@@ -74631,28 +74454,6 @@
   "lng": -88.071,
   "tz": "America/Chicago",
   "checkinUrl": "https://mychart.froedtertsouth.com/mychartFS/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-467",
-  "source": "clockwise",
-  "sourceId": "467",
-  "gid": 65,
-  "name": "Urgent care – North Houston",
-  "slug": "urgent-care-north-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "10701 North Freeway, Suite E",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77037",
-  "phone": "(281) 971-9340",
-  "lat": 29.9167283,
-  "lng": -95.4127599,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/467/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -74808,28 +74609,6 @@
   "metric": "patients_in_line"
  },
  {
-  "id": "cw-474",
-  "source": "clockwise",
-  "sourceId": "474",
-  "gid": 65,
-  "name": "Urgent care – Pearland",
-  "slug": "urgent-care-pearland-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "10223 Broadway Suite J",
-  "city": "Pearland",
-  "citySlug": "pearland",
-  "state": "TX",
-  "zip": "77584",
-  "phone": "(281) 971-9332",
-  "lat": 29.556661,
-  "lng": -95.37986199999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/474/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-coxhealth-urgent-care-republic",
   "source": "epic",
   "sourceId": "coxhealth:urgent-care-republic",
@@ -74854,28 +74633,6 @@
   "website": null,
   "weeklyHours": null,
   "metric": "patients_in_line"
- },
- {
-  "id": "cw-473",
-  "source": "clockwise",
-  "sourceId": "473",
-  "gid": 65,
-  "name": "Urgent care – Royal Oaks",
-  "slug": "urgent-care-royal-oaks-houston-tx",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "11700 Westheimer RD, STE J",
-  "city": "Houston",
-  "citySlug": "houston",
-  "state": "TX",
-  "zip": "77077",
-  "phone": "(832) 590-3016",
-  "lat": 29.7371953,
-  "lng": -95.5845775,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/473/visits/new",
-  "website": null,
-  "weeklyHours": null
  },
  {
   "id": "epic-ochsner-urgent-care-shreveport",
@@ -78775,10 +78532,7 @@
   "name": "Yucaipa Urgent Care",
   "slug": "yucaipa-urgent-care-ca",
   "category": "urgent_care",
-  "brand": {
-   "name": "Yucaipa",
-   "slug": "yucaipa"
-  },
+  "brand": null,
   "address": "33487 Yucaipa Blvd",
   "city": "Yucaipa",
   "citySlug": "yucaipa",
