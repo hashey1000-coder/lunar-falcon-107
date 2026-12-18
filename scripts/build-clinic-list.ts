@@ -19,6 +19,7 @@ import { checkinUrl, decodeEntities, parseWaitRange, stripTags, type HspInfo } f
 import { JUNK, JUNK_PLACE, GENERIC_GROUP, realGroup, junkPhone, titleCaseCity, formatPhone, nameClinic } from "../src/lib/scrape/clockwise-naming";
 import { fetchCityMdLocations, parseCityMdAddress, DAYS } from "../src/lib/scrape/citymd";
 import type { MetricType } from "../src/lib/metrics";
+import { applyCheckins, CHECKINS_PATH, type CheckinState } from "../src/lib/scrape/clockwise-checkins";
 
 export interface DirectoryClinic {
   id: string;
@@ -268,7 +269,15 @@ async function main() {
     JSON.stringify(clinics.map(({ hadWait, ...c }) => (void hadWait, c)), null, 1)
   );
 
-  const published = clinics.filter((c) => PUBLISHED_CATEGORIES.includes(c.category));
+  // What each clinic's own check-in page shows (scripts/check-group-checkins.ts).
+  const checkinsFile = path.join(process.cwd(), CHECKINS_PATH);
+  const checkins: CheckinState = fs.existsSync(checkinsFile) ? JSON.parse(fs.readFileSync(checkinsFile, "utf8")) : { about: "", checks: {} };
+  const applied = applyCheckins(
+    clinics.filter((c) => PUBLISHED_CATEGORIES.includes(c.category)),
+    checkins,
+  );
+  for (let i = 0; i < applied.dropped.length; i++) bump("neither its group page nor its check-in page shows a wait");
+  const published = applied.rows;
 
   // Rows from other builders (Epic On My Way: build-epic-list.ts; chain-site
   // ClockwiseMD ids, PM Pediatric Care, Exer, health-system websites:

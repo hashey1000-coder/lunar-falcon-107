@@ -23,6 +23,13 @@ export default function MethodologyPage() {
       <ul>
         <li>are in one of the 50 states or the District of Columbia and have map coordinates;</li>
         <li>had wait display switched on and were posting a numeric estimate when we built the directory;</li>
+        <li>
+          show patients a figure, on the group&apos;s public locations page or on the clinic&apos;s own online check-in
+          page. Group pages don&apos;t always print the figure their data carries (some print the number in line, a
+          &ldquo;Next available&rdquo; time or nothing), so we read what each page actually shows: we publish the wait if
+          either page shows it, the number in line if either shows that instead, and leave the clinic out if neither
+          shows a figure. Both are re-checked about every four weeks;
+        </li>
         <li>are not marked as deactivated, demo, training or test locations, and are not duplicates of another listing.</li>
       </ul>
       <p>
@@ -102,7 +109,8 @@ export default function MethodologyPage() {
       <p>
         Some clinics publish how many patients are waiting instead of a time: Exer Urgent Care&apos;s website, several
         health systems whose MyChart On My Way page says &ldquo;3 patients currently waiting&rdquo;, and ClockwiseMD
-        clinics whose check-in page says &ldquo;Currently 3 in line.&rdquo; instead of a wait. For those ClockwiseMD clinics
+        clinics whose locations page says &ldquo;3 in line.&rdquo; or whose check-in page says &ldquo;Currently 3 in
+        line.&rdquo; and neither shows a wait. For those ClockwiseMD clinics
         we publish only the number in line their page shows, not the time range ClockwiseMD&apos;s feed also carries. We show this as
         &ldquo;3 people in line&rdquo; or &ldquo;No one in line&rdquo;, in its own table. A head count is not a wait: three
         people ahead of you could mean ten minutes or an hour, depending on why they came and how many clinicians are

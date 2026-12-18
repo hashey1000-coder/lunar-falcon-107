@@ -153,3 +153,11 @@ export const TOP_LIMIT = 12;
 export function topPosting<T extends WaitFields>(clinics: T[], m: string, n = TOP_LIMIT): T[] {
   return clinics.filter((c) => clinicMetric(c) === m && hasWait(c)).sort(byWait).slice(0, n);
 }
+
+/** /live/top.json key for a metric's longest-wait list. */
+export const longestKey = (m: string) => `longest:${m}`;
+
+/** Longest posted figures for one metric, longest first. */
+export function longestPosting<T extends WaitFields>(clinics: T[], m: string, n = TOP_LIMIT): T[] {
+  return clinics.filter((c) => clinicMetric(c) === m && hasWait(c)).sort((a, b) => byWait(b, a)).slice(0, n);
+}

@@ -131,3 +131,87 @@ export function compareWithArea(c: ClinicWithWait): AreaComparison | null {
   const verdict = mine.avg < mid - tol ? "shorter" : mine.avg > mid + tol ? "longer" : "similar";
   return { avg: mine.avg, areaAvg: mid, peers: peers.length, miles: COMPARE_MILES, verdict };
 }
+
+/** Readings an hour (or day-and-hour cell) needs before it's shown nationally. */
+export const MIN_NATIONAL_READINGS = 100;
+/** Different dates an hour must be seen on (a single busy round can't make an hour). */
+export const MIN_HOUR_DATES = 3;
+/** Days of readings before the national chart is shown at all. */
+export const MIN_NATIONAL_DAYS = 5;
+/** Days of readings before the day-by-hour grid is shown (each weekday seen twice). */
+export const MIN_GRID_DAYS = 13;
+
+export interface NationalPattern {
+  /** Average posted ClockwiseMD wait by clinic-local hour. */
+  byHour: { hour: number; n: number; avg: number }[];
+  /** Day (0 = Sunday) × hour cells, only once MIN_GRID_DAYS of readings exist. */
+  grid: { day: number; hour: number; n: number; avg: number }[] | null;
+  /** Distinct dates the readings cover, total readings, clinics contributing. */
+  days: number;
+  readings: number;
+  clinics: number;
+}
+
+let _national: NationalPattern | null = null;
+
+/**
+ * When posted urgent care waits run longest and shortest across the country,
+ * from every ClockwiseMD estimate we've recorded (the last 14 days), by each
+ * clinic's local time. One kind of figure only, so nothing is mixed. Hours
+ * with too few readings are left out.
+ */
+export function getNationalPattern(): NationalPattern {
+  if (_national) return _national;
+  const tz = new Map(getAllClinics().filter((c) => c.category === "urgent_care").map((c) => [c.id, c.tz]));
+  const rows = getDb()
+    .prepare(
+      `SELECT clinic_id, scraped_at, wait_low, wait_high FROM wait_readings
+       WHERE status = 'open' AND metric = 'clockwise_range' AND (wait_low IS NOT NULL OR wait_high IS NOT NULL)`
+    )
+    .all() as { clinic_id: string; scraped_at: string; wait_low: number | null; wait_high: number | null }[];
+  const fmts = new Map<string, Intl.DateTimeFormat>();
+  const fmtFor = (z: string) => {
+    let f = fmts.get(z);
+    if (!f) fmts.set(z, (f = new Intl.DateTimeFormat("en-US", { timeZone: z, weekday: "short", hour: "numeric", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" })));
+    return f;
+  };
+  const idx: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  const hour = new Map<number, [number, number]>();
+  const cell = new Map<number, [number, number]>();
+  const hourDates = new Map<number, Set<string>>();
+  const cellDates = new Map<number, Set<string>>();
+  const dates = new Set<string>();
+  const clinics = new Set<string>();
+  let readings = 0;
+  for (const r of rows) {
+    const z = tz.get(r.clinic_id);
+    if (!z) continue;
+    const parts = Object.fromEntries(fmtFor(z).formatToParts(new Date(r.scraped_at.replace(" ", "T") + "Z")).map((p) => [p.type, p.value]));
+    const h = Number(parts.hour) % 24;
+    const d = idx[parts.weekday];
+    const v = ((r.wait_low ?? r.wait_high)! + (r.wait_high ?? r.wait_low)!) / 2;
+    const a = hour.get(h) ?? [0, 0];
+    hour.set(h, [a[0] + 1, a[1] + v]);
+    const k = d * 24 + h;
+    const b = cell.get(k) ?? [0, 0];
+    cell.set(k, [b[0] + 1, b[1] + v]);
+    const date = `${parts.year}-${parts.month}-${parts.day}`;
+    dates.add(date);
+    if (!hourDates.has(h)) hourDates.set(h, new Set());
+    hourDates.get(h)!.add(date);
+    if (!cellDates.has(k)) cellDates.set(k, new Set());
+    cellDates.get(k)!.add(date);
+    clinics.add(r.clinic_id);
+    readings++;
+  }
+  const byHour = [...hour]
+    .filter(([h, [n]]) => dates.size >= MIN_NATIONAL_DAYS && n >= MIN_NATIONAL_READINGS && hourDates.get(h)!.size >= MIN_HOUR_DATES)
+    .map(([h, [n, s]]) => ({ hour: h, n, avg: s / n }))
+    .sort((a, b) => a.hour - b.hour);
+  const grid =
+    dates.size >= MIN_GRID_DAYS
+      ? [...cell].filter(([k, [n]]) => n >= MIN_NATIONAL_READINGS / 2 && cellDates.get(k)!.size >= 2).map(([k, [n, s]]) => ({ day: Math.floor(k / 24), hour: k % 24, n, avg: s / n }))
+      : null;
+  _national = { byHour, grid, days: dates.size, readings, clinics: clinics.size };
+  return _national;
+}

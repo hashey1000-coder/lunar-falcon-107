@@ -37,7 +37,7 @@ export const FAQ_ITEMS: FAQItem[] = [
   {
     question: "What does \"3 people in line\" mean?",
     answer:
-      "Some clinics publish how many patients are waiting instead of a wait time (Exer Urgent Care, some health systems in MyChart On My Way, and ClockwiseMD clinics whose check-in page shows the number in line, such as Total Access Urgent Care and several GoHealth locations). It's a head count, not minutes: three people ahead of you could mean a short wait or a long one, depending on why they came and how many clinicians are working, and patients with appointments or more serious symptoms may be seen first. We show these counts in their own table, sorted by fewest in line, and never rank them against wait times.",
+      "Some clinics publish how many patients are waiting instead of a wait time (Exer Urgent Care, some health systems in MyChart On My Way, and ClockwiseMD clinics whose locations page or check-in page shows the number in line, such as MD Now, CareFirst, CareNow, Total Access and several GoHealth locations). It's a head count, not minutes: three people ahead of you could mean a short wait or a long one, depending on why they came and how many clinicians are working, and patients with appointments or more serious symptoms may be seen first. We show these counts in their own table, sorted by fewest in line, and never rank them against wait times.",
   },
   {
     question: "How often is the data updated?",

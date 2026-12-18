@@ -126,31 +126,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-5961",
-  "source": "clockwise",
-  "sourceId": "5961",
-  "gid": 859,
-  "name": "AcuteKids Pediatric Urgent Care - Webster",
-  "slug": "acutekids-pediatric-urgent-care-webster-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AcuteKids Pediatric Urgent Care",
-   "slug": "acutekids-pediatric-urgent-care"
-  },
-  "address": "1243 Bay Road",
-  "city": "Webster",
-  "citySlug": "webster",
-  "state": "NY",
-  "zip": "14580",
-  "phone": "(585) 787-4073",
-  "lat": 43.1905787,
-  "lng": -77.5052899,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5961/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-3612",
   "source": "clockwise",
   "sourceId": "3612",
@@ -801,31 +776,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-4005",
-  "source": "clockwise",
-  "sourceId": "4005",
-  "gid": 589,
-  "name": "AED Urgent Care - Newark",
-  "slug": "aed-urgent-care-newark-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AED Urgent Care",
-   "slug": "aed-urgent-care"
-  },
-  "address": "5763 Stevenson Blvd",
-  "city": "Newark",
-  "citySlug": "newark",
-  "state": "CA",
-  "zip": "94560",
-  "phone": "(510) 656-5700",
-  "lat": 37.5198374,
-  "lng": -121.990829,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4005/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-11719",
   "source": "clockwise",
   "sourceId": "11719",
@@ -951,7 +901,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/1122/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8737",
@@ -1053,31 +1004,6 @@
   "lng": -97.83753899999999,
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/9215/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-9276",
-  "source": "clockwise",
-  "sourceId": "9276",
-  "gid": 612,
-  "name": "AFC Bayside",
-  "slug": "afc-bayside-queens-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care - Mount Vernon",
-   "slug": "afc-urgent-care-mount-vernon"
-  },
-  "address": "213-04 Northern Blvd",
-  "city": "Queens",
-  "citySlug": "queens",
-  "state": "NY",
-  "zip": "11361",
-  "phone": "(929) 744-1197",
-  "lat": 40.75963550000001,
-  "lng": -73.7700879,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/9276/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -1493,31 +1419,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-9284",
-  "source": "clockwise",
-  "sourceId": "9284",
-  "gid": 612,
-  "name": "AFC East Bronx",
-  "slug": "afc-east-bronx-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care - Mount Vernon",
-   "slug": "afc-urgent-care-mount-vernon"
-  },
-  "address": "3400 Boston Road",
-  "city": "Bronx",
-  "citySlug": "bronx",
-  "state": "NY",
-  "zip": "11469",
-  "phone": "(718) 301-8787",
-  "lat": 40.8753624,
-  "lng": -73.8504624,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/9284/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-9332",
   "source": "clockwise",
   "sourceId": "9332",
@@ -1618,7 +1519,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/6845/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8795",
@@ -2108,31 +2010,6 @@
   "lng": -86.4845704,
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8738/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5678",
-  "source": "clockwise",
-  "sourceId": "5678",
-  "gid": 612,
-  "name": "AFC Hartsdale",
-  "slug": "afc-hartsdale-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care - Mount Vernon",
-   "slug": "afc-urgent-care-mount-vernon"
-  },
-  "address": "359 N Central Avenue",
-  "city": "Hartsdale",
-  "citySlug": "hartsdale",
-  "state": "NY",
-  "zip": "10530",
-  "phone": "(914) 448-2273",
-  "lat": 41.0292481,
-  "lng": -73.79072049999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5678/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -2654,31 +2531,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-8093",
-  "source": "clockwise",
-  "sourceId": "8093",
-  "gid": 1150,
-  "name": "AFC Morton Grove",
-  "slug": "afc-morton-grove-il",
-  "category": "urgent_care",
-  "brand": {
-   "name": "ZIL02 AFC Morton Grove (IL)",
-   "slug": "zil02-afc-morton-grove-il"
-  },
-  "address": "6841 Dempster Street",
-  "city": "Morton Grove",
-  "citySlug": "morton-grove",
-  "state": "IL",
-  "zip": "60053",
-  "phone": "(224) 233-0299",
-  "lat": 42.03917149999999,
-  "lng": -87.7975979,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8093/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-8464",
   "source": "clockwise",
   "sourceId": "8464",
@@ -3142,31 +2994,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-9285",
-  "source": "clockwise",
-  "sourceId": "9285",
-  "gid": 612,
-  "name": "AFC Queens Village",
-  "slug": "afc-queens-village-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care - Mount Vernon",
-   "slug": "afc-urgent-care-mount-vernon"
-  },
-  "address": "233-15 Hillside Avenue",
-  "city": "Queens",
-  "citySlug": "queens",
-  "state": "NY",
-  "zip": "11427",
-  "phone": "(718) 210-1940",
-  "lat": 40.7337158,
-  "lng": -73.7366021,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/9285/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-9068",
   "source": "clockwise",
   "sourceId": "9068",
@@ -3374,31 +3201,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-8162",
-  "source": "clockwise",
-  "sourceId": "8162",
-  "gid": 1175,
-  "name": "AFC Spring Cypress 290",
-  "slug": "afc-spring-cypress-290-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "ZTX01 - AFC Urgent Care - Spring Cypress 290",
-   "slug": "ztx01-afc-urgent-care-spring-cypress-290"
-  },
-  "address": "13621 Skinner Road, Suite 100",
-  "city": "Cypress",
-  "citySlug": "cypress",
-  "state": "TX",
-  "zip": "77429",
-  "phone": "(281) 754-3034",
-  "lat": 29.972797,
-  "lng": -95.68781200000001,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8162/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-8461",
   "source": "clockwise",
   "sourceId": "8461",
@@ -3421,31 +3223,6 @@
   "lng": -86.91674549999999,
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8461/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-981",
-  "source": "clockwise",
-  "sourceId": "981",
-  "gid": 168,
-  "name": "AFC Springfield",
-  "slug": "afc-springfield-ma",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care Springfield",
-   "slug": "afc-urgent-care-springfield"
-  },
-  "address": "415 Cooley Street",
-  "city": "Springfield",
-  "citySlug": "springfield",
-  "state": "MA",
-  "zip": "01128",
-  "phone": "(413) 782-4878",
-  "lat": 42.0913962,
-  "lng": -72.49844519999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/981/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -3628,7 +3405,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2725/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3478",
@@ -3680,7 +3458,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2722/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-5635",
@@ -3786,7 +3565,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2723/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-5688",
@@ -3811,7 +3591,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5688/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8520",
@@ -3890,7 +3671,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2724/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8521",
@@ -3942,7 +3724,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2720/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2721",
@@ -3967,7 +3750,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2721/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3860",
@@ -4017,7 +3801,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3833/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2098",
@@ -4095,31 +3880,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-4185",
-  "source": "clockwise",
-  "sourceId": "4185",
-  "gid": 612,
-  "name": "AFC Urgent Care Mt. Vernon",
-  "slug": "afc-urgent-care-mt-vernon-mount-vernon-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "AFC Urgent Care - Mount Vernon",
-   "slug": "afc-urgent-care-mount-vernon"
-  },
-  "address": "203 Gramatan Avenue, Suite A",
-  "city": "Mount Vernon",
-  "citySlug": "mount-vernon",
-  "state": "NY",
-  "zip": "10550",
-  "phone": "(914) 202-4830",
-  "lat": 40.9158105,
-  "lng": -73.8372997,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4185/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-5816",
   "source": "clockwise",
   "sourceId": "5816",
@@ -4193,7 +3953,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4544/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7912",
@@ -4295,7 +4056,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7898/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-5955",
@@ -5432,7 +5194,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2186/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15317",
@@ -6839,7 +6602,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18582/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18617",
@@ -6864,7 +6628,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18617/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18620",
@@ -6889,7 +6654,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18620/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18581",
@@ -6914,7 +6680,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18581/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18618",
@@ -6939,7 +6706,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18618/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18583",
@@ -6964,7 +6732,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18583/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18586",
@@ -6989,7 +6758,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18586/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18584",
@@ -7014,7 +6784,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18584/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18591",
@@ -7039,7 +6810,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18591/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18621",
@@ -7064,7 +6836,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18621/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18589",
@@ -7089,7 +6862,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18589/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18587",
@@ -7114,7 +6888,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18587/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18616",
@@ -7139,7 +6914,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18616/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18590",
@@ -7164,7 +6940,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18590/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18592",
@@ -7189,7 +6966,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18592/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18619",
@@ -7214,7 +6992,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18619/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18588",
@@ -7239,7 +7018,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18588/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-hendricks-avon-immediate-care-center",
@@ -9494,31 +9274,6 @@
   "metric": "patients_in_line"
  },
  {
-  "id": "cw-5683",
-  "source": "clockwise",
-  "sourceId": "5683",
-  "gid": 810,
-  "name": "Braselton Urgent Care",
-  "slug": "braselton-urgent-care-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Advanced Urgent Care & Aesthetics",
-   "slug": "advanced-urgent-care-and-aesthetics"
-  },
-  "address": "2620 OLD WINDER HWY STE 300",
-  "city": "Braselton",
-  "citySlug": "braselton",
-  "state": "GA",
-  "zip": "30517",
-  "phone": "(678) 821-2401",
-  "lat": 34.11991,
-  "lng": -83.82614,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5683/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-5452",
   "source": "clockwise",
   "sourceId": "5452",
@@ -9665,56 +9420,6 @@
   "lng": -86.35603,
   "tz": "America/New_York",
   "checkinUrl": "https://mychart.hendricks.org/mychart/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-16800",
-  "source": "clockwise",
-  "sourceId": "16800",
-  "gid": 537,
-  "name": "Brunswick Urgent Care East Brunswick",
-  "slug": "brunswick-urgent-care-east-brunswick-nj",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Brunswick Urgent Care",
-   "slug": "brunswick-urgent-care"
-  },
-  "address": "641 Route 18 South",
-  "city": "East Brunswick",
-  "citySlug": "east-brunswick",
-  "state": "NJ",
-  "zip": "08816",
-  "phone": "(732) 955-6765",
-  "lat": 40.4328937,
-  "lng": -74.3881181,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/16800/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-16801",
-  "source": "clockwise",
-  "sourceId": "16801",
-  "gid": 537,
-  "name": "Brunswick Urgent Care Franklin Park",
-  "slug": "brunswick-urgent-care-franklin-park-nj",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Brunswick Urgent Care",
-   "slug": "brunswick-urgent-care"
-  },
-  "address": "3185 State Route 27",
-  "city": "Franklin Park",
-  "citySlug": "franklin-park",
-  "state": "NJ",
-  "zip": "08823",
-  "phone": "(732) 422-4889",
-  "lat": 40.4344861,
-  "lng": -74.54545860000002,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/16801/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -9924,56 +9629,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-2118",
-  "source": "clockwise",
-  "sourceId": "2118",
-  "gid": 300,
-  "name": "Care One Urgent Care Center - County Line",
-  "slug": "care-one-urgent-care-center-county-line-spring-hill-fl",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Care One Urgent Care Center",
-   "slug": "care-one-urgent-care-center"
-  },
-  "address": "11115 Countyline Rd",
-  "city": "Spring Hill",
-  "citySlug": "spring-hill",
-  "state": "FL",
-  "zip": "34609",
-  "phone": "(352) 683-1982",
-  "lat": 28.434469,
-  "lng": -82.539508,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2118/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2119",
-  "source": "clockwise",
-  "sourceId": "2119",
-  "gid": 300,
-  "name": "Care One Urgent Care Center - Hudson",
-  "slug": "care-one-urgent-care-center-hudson-fl",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Care One Urgent Care Center",
-   "slug": "care-one-urgent-care-center"
-  },
-  "address": "7117 State Road 52",
-  "city": "Hudson",
-  "citySlug": "hudson",
-  "state": "FL",
-  "zip": "34667",
-  "phone": "(727) 378-4477",
-  "lat": 28.3316497,
-  "lng": -82.6969063,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2119/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-10862",
   "source": "clockwise",
   "sourceId": "10862",
@@ -9996,7 +9651,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/10862/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7330",
@@ -10021,7 +9677,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7330/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-20429",
@@ -10046,7 +9703,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/20429/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7329",
@@ -10071,7 +9729,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7329/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7321",
@@ -10096,7 +9755,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7321/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15748",
@@ -10121,7 +9781,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15748/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15749",
@@ -10146,7 +9807,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15749/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7331",
@@ -10171,7 +9833,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7331/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7803",
@@ -10196,7 +9859,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7803/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7794",
@@ -10221,7 +9885,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7794/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7332",
@@ -10246,7 +9911,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7332/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19275",
@@ -10271,7 +9937,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19275/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7333",
@@ -10296,7 +9963,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7333/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15750",
@@ -10321,7 +9989,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15750/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7796",
@@ -10346,7 +10015,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7796/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7798",
@@ -10371,7 +10041,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7798/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7334",
@@ -10396,7 +10067,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7334/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7335",
@@ -10421,7 +10093,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7335/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7336",
@@ -10446,7 +10119,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7336/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12090",
@@ -10471,7 +10145,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12090/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7337",
@@ -10496,7 +10171,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7337/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7338",
@@ -10521,7 +10197,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7338/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7339",
@@ -10546,7 +10223,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7339/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7340",
@@ -10571,7 +10249,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7340/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7802",
@@ -10596,7 +10275,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7802/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7341",
@@ -10621,7 +10301,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7341/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12384",
@@ -10646,7 +10327,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12384/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7342",
@@ -10671,7 +10353,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7342/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7799",
@@ -10696,7 +10379,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7799/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-14696",
@@ -10721,7 +10405,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/14696/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7800",
@@ -10746,7 +10431,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7800/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7343",
@@ -10771,7 +10457,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7343/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7797",
@@ -10796,7 +10483,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7797/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8960",
@@ -10821,7 +10509,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8960/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7345",
@@ -10846,7 +10535,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7345/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-20430",
@@ -10871,7 +10561,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/20430/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7346",
@@ -10896,7 +10587,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7346/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12091",
@@ -10921,7 +10613,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12091/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7795",
@@ -10946,7 +10639,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7795/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7347",
@@ -10971,7 +10665,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7347/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7348",
@@ -10996,7 +10691,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7348/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7801",
@@ -11021,7 +10717,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7801/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-10861",
@@ -11046,7 +10743,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/10861/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7350",
@@ -11071,7 +10769,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7350/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7352",
@@ -11096,7 +10795,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7352/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7355",
@@ -11121,7 +10821,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7355/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12385",
@@ -11146,7 +10847,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12385/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13324",
@@ -11171,7 +10873,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13324/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12885",
@@ -11196,7 +10899,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12885/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19553",
@@ -11221,7 +10925,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19553/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19531",
@@ -11246,7 +10951,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19531/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19554",
@@ -11271,7 +10977,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19554/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19842",
@@ -11296,7 +11003,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19842/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19555",
@@ -11321,7 +11029,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19555/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19544",
@@ -11346,7 +11055,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19544/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18061",
@@ -11396,7 +11106,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19532/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12880",
@@ -11421,7 +11132,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12880/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12890",
@@ -11446,7 +11158,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12890/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12882",
@@ -11471,7 +11184,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12882/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19556",
@@ -11496,7 +11210,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19556/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19557",
@@ -11521,7 +11236,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19557/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19533",
@@ -11546,7 +11262,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19533/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19558",
@@ -11571,7 +11288,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19558/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19559",
@@ -11596,7 +11314,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19559/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12887",
@@ -11621,7 +11340,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12887/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18914",
@@ -11671,7 +11391,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13318/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12891",
@@ -11696,7 +11417,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12891/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19534",
@@ -11721,7 +11443,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19534/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19560",
@@ -11746,7 +11469,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19560/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19537",
@@ -11771,7 +11495,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19537/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19561",
@@ -11796,7 +11521,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19561/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19539",
@@ -11821,7 +11547,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19539/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19540",
@@ -11846,7 +11573,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19540/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13306",
@@ -11871,7 +11599,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13306/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12884",
@@ -11896,7 +11625,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12884/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13323",
@@ -11921,7 +11651,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13323/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13321",
@@ -11946,7 +11677,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13321/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19562",
@@ -11971,7 +11703,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19562/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13313",
@@ -11996,7 +11729,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13313/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19542",
@@ -12021,7 +11755,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19542/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19538",
@@ -12046,7 +11781,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19538/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19535",
@@ -12071,7 +11807,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19535/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19563",
@@ -12096,7 +11833,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19563/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19543",
@@ -12121,7 +11859,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19543/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18059",
@@ -12171,7 +11910,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12889/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19565",
@@ -12196,7 +11936,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19565/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12888",
@@ -12221,7 +11962,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12888/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19567",
@@ -12246,7 +11988,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19567/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19536",
@@ -12271,7 +12014,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19536/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18060",
@@ -12321,7 +12065,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12886/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19566",
@@ -12346,7 +12091,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19566/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12881",
@@ -12371,7 +12117,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12881/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19564",
@@ -12396,7 +12143,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19564/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19568",
@@ -12421,7 +12169,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19568/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19569",
@@ -12446,7 +12195,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19569/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13415",
@@ -12471,7 +12221,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13415/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-14067",
@@ -12496,7 +12247,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/14067/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13322",
@@ -12521,7 +12273,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13322/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19541",
@@ -12546,7 +12299,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19541/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12883",
@@ -12571,7 +12325,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12883/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19570",
@@ -12596,7 +12351,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19570/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7547",
@@ -12621,7 +12377,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7547/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18812",
@@ -12646,7 +12403,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18812/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8834",
@@ -12671,7 +12429,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8834/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-17999",
@@ -12696,7 +12455,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/17999/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19087",
@@ -12721,7 +12481,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19087/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-10167",
@@ -12746,7 +12507,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/10167/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8833",
@@ -12771,7 +12533,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8833/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-16686",
@@ -12796,7 +12559,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16686/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12395",
@@ -12821,7 +12585,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12395/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15520",
@@ -12846,7 +12611,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15520/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19088",
@@ -12871,7 +12637,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19088/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8775",
@@ -12896,7 +12663,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8775/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-16865",
@@ -12921,7 +12689,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16865/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-9159",
@@ -12946,7 +12715,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/9159/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18000",
@@ -12971,7 +12741,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18000/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12512",
@@ -12996,7 +12767,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12512/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-9162",
@@ -13021,7 +12793,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/9162/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-10168",
@@ -13046,7 +12819,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/10168/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12513",
@@ -13071,7 +12845,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12513/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8198",
@@ -13096,7 +12871,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8198/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-10169",
@@ -13121,7 +12897,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/10169/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19089",
@@ -13146,7 +12923,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19089/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-12595",
@@ -13171,7 +12949,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/12595/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-16289",
@@ -13196,7 +12975,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16289/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8776",
@@ -13221,7 +13001,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8776/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-8777",
@@ -13246,7 +13027,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8777/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-clevelandclinic-carrollton-urgent-care",
@@ -20033,28 +19815,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-3746",
-  "source": "clockwise",
-  "sourceId": "3746",
-  "gid": 407,
-  "name": "Colton Urgent Care",
-  "slug": "colton-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "1181 Mt. Vernon Ave.",
-  "city": "Colton",
-  "citySlug": "colton",
-  "state": "CA",
-  "zip": "92324",
-  "phone": "(909) 639-8800",
-  "lat": 34.0494126,
-  "lng": -117.3096259,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3746/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-commonspirit-commonspirit-convenient-care-hot-springs-mcgowan-ct",
   "source": "epic",
   "sourceId": "commonspirit:commonspirit-convenient-care-hot-springs-mcgowan-ct",
@@ -22295,31 +22055,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-7179",
-  "source": "clockwise",
-  "sourceId": "7179",
-  "gid": 810,
-  "name": "Cumming Urgent Care",
-  "slug": "cumming-urgent-care-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Advanced Urgent Care & Aesthetics",
-   "slug": "advanced-urgent-care-and-aesthetics"
-  },
-  "address": "5610 Bethelview Road, Ste 500",
-  "city": "Cumming",
-  "citySlug": "cumming",
-  "state": "GA",
-  "zip": "30040",
-  "phone": "(678) 821-5376",
-  "lat": 34.1703579,
-  "lng": -84.1821447,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/7179/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-18949",
   "source": "clockwise",
   "sourceId": "18949",
@@ -23053,31 +22788,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-7178",
-  "source": "clockwise",
-  "sourceId": "7178",
-  "gid": 810,
-  "name": "Duluth Urgent Care",
-  "slug": "duluth-urgent-care-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Advanced Urgent Care & Aesthetics",
-   "slug": "advanced-urgent-care-and-aesthetics"
-  },
-  "address": "2320 Peachtree Industrial Blvd, Ste 101",
-  "city": "Duluth",
-  "citySlug": "duluth",
-  "state": "GA",
-  "zip": "30097",
-  "phone": "(678) 821-5377",
-  "lat": 34.1320451,
-  "lng": -84.00765129999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/7178/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-2120",
   "source": "clockwise",
   "sourceId": "2120",
@@ -23202,181 +22912,6 @@
   "lng": -95.09415349999999,
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/302/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3864",
-  "source": "clockwise",
-  "sourceId": "3864",
-  "gid": 547,
-  "name": "Elliot at Bedford Urgent Care Center",
-  "slug": "elliot-at-bedford-urgent-care-center-nh",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Elliot Urgent Care",
-   "slug": "elliot-urgent-care"
-  },
-  "address": "25 Leavy Drive",
-  "city": "Bedford",
-  "citySlug": "bedford",
-  "state": "NH",
-  "zip": "03110",
-  "phone": "(603) 472-1772",
-  "lat": 42.95914260000001,
-  "lng": -71.5059031,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3864/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3863",
-  "source": "clockwise",
-  "sourceId": "3863",
-  "gid": 547,
-  "name": "Elliot at Londonderry Urgent Care Center",
-  "slug": "elliot-at-londonderry-urgent-care-center-nh",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Elliot Urgent Care",
-   "slug": "elliot-urgent-care"
-  },
-  "address": "40 Buttrick Road",
-  "city": "Londonderry",
-  "citySlug": "londonderry",
-  "state": "NH",
-  "zip": "03053",
-  "phone": "(603) 552-1550",
-  "lat": 42.8496623,
-  "lng": -71.3617474,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3863/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3862",
-  "source": "clockwise",
-  "sourceId": "3862",
-  "gid": 547,
-  "name": "Elliot at River’s Edge Urgent Care Center",
-  "slug": "elliot-at-rivers-edge-urgent-care-center-manchester-nh",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Elliot Urgent Care",
-   "slug": "elliot-urgent-care"
-  },
-  "address": "185 Queen City Ave",
-  "city": "Manchester",
-  "citySlug": "manchester",
-  "state": "NH",
-  "zip": "03101",
-  "phone": "(603) 663-7227",
-  "lat": 42.9743441,
-  "lng": -71.4684319,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3862/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2311",
-  "source": "clockwise",
-  "sourceId": "2311",
-  "gid": 331,
-  "name": "Emergency One, Hyde Park, NY",
-  "slug": "emergency-one-hyde-park-ny-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Emergency One",
-   "slug": "emergency-one"
-  },
-  "address": "4274 Albany Post Rd, Ste 1",
-  "city": "Hyde Park",
-  "citySlug": "hyde-park",
-  "state": "NY",
-  "zip": "12538",
-  "phone": "(845) 229-2602",
-  "lat": 41.7830901,
-  "lng": -73.93244589999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2311/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2310",
-  "source": "clockwise",
-  "sourceId": "2310",
-  "gid": 331,
-  "name": "Emergency One, Kingston, NY",
-  "slug": "emergency-one-kingston-ny-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Emergency One",
-   "slug": "emergency-one"
-  },
-  "address": "40 Hurley Ave, Ste 4",
-  "city": "Kingston",
-  "citySlug": "kingston",
-  "state": "NY",
-  "zip": "12401",
-  "phone": "(845) 338-5600",
-  "lat": 41.93457129999999,
-  "lng": -74.0472214,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2310/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2312",
-  "source": "clockwise",
-  "sourceId": "2312",
-  "gid": 331,
-  "name": "Emergency One, New Windsor, NY",
-  "slug": "emergency-one-new-windsor-ny-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Emergency One",
-   "slug": "emergency-one"
-  },
-  "address": "306 Windsor Hwy",
-  "city": "New Windsor",
-  "citySlug": "new-windsor",
-  "state": "NY",
-  "zip": "12553",
-  "phone": "(845) 787-1400",
-  "lat": 41.4655102,
-  "lng": -74.05075769999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2312/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4140",
-  "source": "clockwise",
-  "sourceId": "4140",
-  "gid": 331,
-  "name": "Emergency One, Poughkeepsie, NY",
-  "slug": "emergency-one-poughkeepsie-ny-ny",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Emergency One",
-   "slug": "emergency-one"
-  },
-  "address": "2555 South Rd",
-  "city": "Poughkeepsie",
-  "citySlug": "poughkeepsie",
-  "state": "NY",
-  "zip": "12601",
-  "phone": "(845) 330-3200",
-  "lat": 41.6634957,
-  "lng": -73.9306089,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4140/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -23807,31 +23342,6 @@
   "lng": -76.1525453,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/777/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-15853",
-  "source": "clockwise",
-  "sourceId": "15853",
-  "gid": 841,
-  "name": "Epic Urgent Care Streamwood",
-  "slug": "epic-urgent-care-streamwood-il",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Epic Urgent and Family Care",
-   "slug": "epic-urgent-and-family-care"
-  },
-  "address": "644 S Sutton Rd",
-  "city": "Streamwood",
-  "citySlug": "streamwood",
-  "state": "IL",
-  "zip": "60107",
-  "phone": "(630) 703-2711",
-  "lat": 42.020495,
-  "lng": -88.2037246,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/15853/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -39873,7 +39383,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/815/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-821",
@@ -41223,7 +40734,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/813/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3368",
@@ -41656,7 +41168,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2683/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4073",
@@ -42560,7 +42073,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18989/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19545",
@@ -42585,7 +42099,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19545/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-20280",
@@ -42610,7 +42125,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/20280/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19546",
@@ -42635,7 +42151,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19546/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19547",
@@ -42660,7 +42177,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19547/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19548",
@@ -42685,7 +42203,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19548/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19549",
@@ -42710,7 +42229,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19549/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19550",
@@ -42735,7 +42255,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19550/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18990",
@@ -42760,7 +42281,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18990/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18987",
@@ -42785,7 +42307,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18987/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19551",
@@ -42810,7 +42333,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19551/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-18988",
@@ -42835,7 +42359,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18988/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19552",
@@ -42860,7 +42385,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19552/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13121",
@@ -42885,7 +42411,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13121/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19740",
@@ -42961,29 +42488,8 @@
   "tz": "America/Detroit",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3955/visits/new",
   "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-16404",
-  "source": "clockwise",
-  "sourceId": "16404",
-  "gid": 407,
-  "name": "Hemet Urgent Care",
-  "slug": "hemet-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "3853 W. Stetson Ave, STE 100",
-  "city": "Hemet",
-  "citySlug": "hemet",
-  "state": "CA",
-  "zip": "92545",
-  "phone": "(951) 929-6900",
-  "lat": 33.72821,
-  "lng": -117.0114026,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/16404/visits/new",
-  "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-17030",
@@ -43008,56 +42514,6 @@
   "lng": -110.2990925,
   "tz": "America/Phoenix",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/17030/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2718",
-  "source": "clockwise",
-  "sourceId": "2718",
-  "gid": 433,
-  "name": "High Lakes Urgent Care- Bend",
-  "slug": "high-lakes-urgent-care-bend-or",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Same Day Services",
-   "slug": "same-day-services"
-  },
-  "address": "1140 Simpson Ave., Ste 110",
-  "city": "Bend",
-  "citySlug": "bend",
-  "state": "OR",
-  "zip": "97702",
-  "phone": "(541) 389-7741",
-  "lat": 44.0485834,
-  "lng": -121.3276791,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2718/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-11189",
-  "source": "clockwise",
-  "sourceId": "11189",
-  "gid": 433,
-  "name": "High Lakes Urgent Care - Redmond",
-  "slug": "high-lakes-urgent-care-redmond-or",
-  "category": "urgent_care",
-  "brand": {
-   "name": "High Lakes Urgent Care",
-   "slug": "high-lakes-urgent-care"
-  },
-  "address": "645 NW 4th St",
-  "city": "Redmond",
-  "citySlug": "redmond",
-  "state": "OR",
-  "zip": "97756",
-  "phone": "(541) 389-7741",
-  "lat": 44.2818615,
-  "lng": -121.1724785,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/11189/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -43590,56 +43046,6 @@
   "lng": -124.238428,
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://mychart.stcharleshealthcare.org/mychart/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-30",
-  "source": "clockwise",
-  "sourceId": "30",
-  "gid": 8,
-  "name": "Immediate Clinic – Redmond (Rose Hill)",
-  "slug": "immediate-clinic-redmond-rose-hill-kirkland-wa",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Immediate Clinic",
-   "slug": "immediate-clinic"
-  },
-  "address": "13131 NE 85th St",
-  "city": "Kirkland",
-  "citySlug": "kirkland",
-  "state": "WA",
-  "zip": "98033",
-  "phone": "(425) 702-8002",
-  "lat": 47.6792246,
-  "lng": -122.1642594,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/30/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-13235",
-  "source": "clockwise",
-  "sourceId": "13235",
-  "gid": 1225,
-  "name": "IN202 - Mercy Urgent Care – Jasper",
-  "slug": "in202-mercy-urgent-care-jasper-in",
-  "category": "urgent_care",
-  "brand": {
-   "name": "IN202 - Mercy Urgent Care",
-   "slug": "in202-mercy-urgent-care"
-  },
-  "address": "607 West 6th Street, Suite B",
-  "city": "Jasper",
-  "citySlug": "jasper",
-  "state": "IN",
-  "zip": "47546",
-  "phone": "(812) 803-3775",
-  "lat": 38.3909998,
-  "lng": -86.9382325,
-  "tz": "America/Indiana/Indianapolis",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/13235/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -44203,7 +43609,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/155/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2966",
@@ -44228,7 +43635,8 @@
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2966/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15878",
@@ -44710,7 +44118,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/779/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-leehealth-lee-convenient-care-at-bonita-health-center",
@@ -44860,7 +44269,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2211/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-1016",
@@ -45040,7 +44450,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2212/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13797",
@@ -45245,7 +44656,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3777/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4431",
@@ -45270,7 +44682,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4431/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-6291",
@@ -45295,7 +44708,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/6291/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7881",
@@ -45320,7 +44734,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7881/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2574",
@@ -45345,7 +44760,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2574/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7481",
@@ -45370,7 +44786,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7481/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7480",
@@ -45395,7 +44812,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7480/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4430",
@@ -45420,7 +44838,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4430/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7182",
@@ -45445,7 +44864,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7182/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-6292",
@@ -45470,7 +44890,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/6292/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3935",
@@ -45495,7 +44916,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3935/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4367",
@@ -45520,7 +44942,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4367/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3553",
@@ -45545,7 +44968,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3553/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-clevelandclinic-lyndhurst-urgent-care",
@@ -46138,7 +45562,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13590/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13327",
@@ -46163,7 +45588,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13327/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13325",
@@ -46188,7 +45614,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13325/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13513",
@@ -46213,7 +45640,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13513/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13531",
@@ -46238,7 +45666,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13531/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13532",
@@ -46263,7 +45692,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13532/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13560",
@@ -46288,7 +45718,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13560/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13517",
@@ -46313,7 +45744,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13517/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13567",
@@ -46338,7 +45770,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13567/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13574",
@@ -46363,7 +45796,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13574/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13578",
@@ -46388,7 +45822,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13578/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13583",
@@ -46413,7 +45848,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13583/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-17131",
@@ -46438,7 +45874,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/17131/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13487",
@@ -46463,7 +45900,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13487/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13514",
@@ -46488,7 +45926,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13514/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13511",
@@ -46513,7 +45952,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13511/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13494",
@@ -46538,7 +45978,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13494/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13518",
@@ -46563,7 +46004,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13518/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13503",
@@ -46588,7 +46030,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13503/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13497",
@@ -46613,7 +46056,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13497/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13502",
@@ -46638,7 +46082,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13502/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13593",
@@ -46663,7 +46108,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13593/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13537",
@@ -46688,7 +46134,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13537/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13544",
@@ -46713,7 +46160,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13544/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13587",
@@ -46738,7 +46186,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13587/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13542",
@@ -46763,7 +46212,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13542/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13535",
@@ -46788,7 +46238,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13535/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13570",
@@ -46813,7 +46264,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13570/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13555",
@@ -46838,7 +46290,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13555/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13528",
@@ -46863,7 +46316,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13528/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13523",
@@ -46888,7 +46342,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13523/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13562",
@@ -46913,7 +46368,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13562/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13495",
@@ -46938,7 +46394,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13495/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13552",
@@ -46963,7 +46420,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13552/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13547",
@@ -46988,7 +46446,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13547/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13554",
@@ -47013,7 +46472,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13554/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13534",
@@ -47038,7 +46498,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13534/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13525",
@@ -47063,7 +46524,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13525/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13499",
@@ -47088,7 +46550,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13499/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13566",
@@ -47113,7 +46576,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13566/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13522",
@@ -47138,7 +46602,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13522/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13572",
@@ -47163,7 +46628,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13572/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13500",
@@ -47188,7 +46654,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13500/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13521",
@@ -47213,7 +46680,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13521/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13571",
@@ -47238,7 +46706,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13571/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13507",
@@ -47263,7 +46732,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13507/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13540",
@@ -47288,7 +46758,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13540/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13512",
@@ -47313,7 +46784,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13512/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13582",
@@ -47338,7 +46810,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13582/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13527",
@@ -47363,7 +46836,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13527/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13579",
@@ -47388,7 +46862,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13579/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13575",
@@ -47413,7 +46888,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13575/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13563",
@@ -47438,7 +46914,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13563/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13520",
@@ -47463,7 +46940,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13520/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13493",
@@ -47488,7 +46966,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13493/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13488",
@@ -47513,7 +46992,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13488/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13515",
@@ -47538,7 +47018,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13515/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13519",
@@ -47563,7 +47044,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13519/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13486",
@@ -47588,7 +47070,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13486/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13538",
@@ -47613,7 +47096,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13538/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13564",
@@ -47638,7 +47122,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13564/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13492",
@@ -47663,7 +47148,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13492/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13561",
@@ -47688,7 +47174,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13561/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13508",
@@ -47713,7 +47200,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13508/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13509",
@@ -47738,7 +47226,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13509/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13524",
@@ -47763,7 +47252,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13524/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13580",
@@ -47788,7 +47278,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13580/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13485",
@@ -47813,7 +47304,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13485/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13573",
@@ -47838,7 +47330,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13573/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13541",
@@ -47863,7 +47356,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13541/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13589",
@@ -47888,7 +47382,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13589/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13530",
@@ -47913,7 +47408,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13530/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13576",
@@ -47938,7 +47434,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13576/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13491",
@@ -47963,7 +47460,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13491/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13516",
@@ -47988,7 +47486,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13516/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13577",
@@ -48013,7 +47512,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13577/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13490",
@@ -48038,7 +47538,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13490/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-14986",
@@ -48063,7 +47564,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/14986/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13553",
@@ -48088,7 +47590,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13553/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13549",
@@ -48113,7 +47616,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13549/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13551",
@@ -48138,7 +47642,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13551/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13529",
@@ -48163,7 +47668,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13529/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13550",
@@ -48188,7 +47694,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13550/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13591",
@@ -48213,7 +47720,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13591/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13581",
@@ -48238,7 +47746,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13581/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13545",
@@ -48263,7 +47772,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13545/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13526",
@@ -48288,7 +47798,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13526/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13569",
@@ -48313,7 +47824,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13569/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13585",
@@ -48338,7 +47850,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13585/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13559",
@@ -48363,7 +47876,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13559/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-16375",
@@ -48388,7 +47902,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16375/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13489",
@@ -48413,7 +47928,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13489/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13496",
@@ -48438,7 +47954,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13496/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13326",
@@ -48463,7 +47980,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13326/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13548",
@@ -48488,7 +48006,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13548/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13556",
@@ -48513,7 +48032,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13556/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13506",
@@ -48538,7 +48058,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13506/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13505",
@@ -48563,7 +48084,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13505/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13546",
@@ -48588,7 +48110,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13546/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13543",
@@ -48613,7 +48136,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13543/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13536",
@@ -48638,7 +48162,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13536/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13568",
@@ -48663,7 +48188,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13568/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13539",
@@ -48688,7 +48214,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13539/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13510",
@@ -48713,7 +48240,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13510/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13586",
@@ -48738,7 +48266,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13586/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13533",
@@ -48763,7 +48292,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13533/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13498",
@@ -48788,7 +48318,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13498/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13501",
@@ -48813,7 +48344,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13501/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13584",
@@ -48838,7 +48370,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13584/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-13588",
@@ -48863,7 +48396,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/13588/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-177",
@@ -48963,7 +48497,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19002/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19004",
@@ -48988,7 +48523,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19004/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19000",
@@ -49013,7 +48549,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19000/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19001",
@@ -49038,7 +48575,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19001/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19092",
@@ -49063,7 +48601,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19092/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-6912",
@@ -50124,56 +49663,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-8389",
-  "source": "clockwise",
-  "sourceId": "8389",
-  "gid": 1225,
-  "name": "Mercy Urgent Care - Newburgh",
-  "slug": "mercy-urgent-care-newburgh-in",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Mercy Urgent Care",
-   "slug": "mercy-urgent-care"
-  },
-  "address": "8211 West State Rt 66, Suite A",
-  "city": "Newburgh",
-  "citySlug": "newburgh",
-  "state": "IN",
-  "zip": "47630",
-  "phone": "(812) 490-0463",
-  "lat": 37.9761665,
-  "lng": -87.39925029999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8389/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-8416",
-  "source": "clockwise",
-  "sourceId": "8416",
-  "gid": 1225,
-  "name": "Mercy Urgent Care - S Evansville",
-  "slug": "mercy-urgent-care-s-evansville-in",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Mercy Urgent Care",
-   "slug": "mercy-urgent-care"
-  },
-  "address": "710 S Green River Rd",
-  "city": "Evansville",
-  "citySlug": "evansville",
-  "state": "IN",
-  "zip": "47715",
-  "phone": "(812) 901-5780",
-  "lat": 37.96717659999999,
-  "lng": -87.4921583,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8416/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-methodist-lb-methodist-minor-medical-center-cordova",
   "source": "epic",
   "sourceId": "methodist-lb:methodist-minor-medical-center-cordova",
@@ -50568,31 +50057,6 @@
   }
  },
  {
-  "id": "cw-3933",
-  "source": "clockwise",
-  "sourceId": "3933",
-  "gid": 570,
-  "name": "MHealth Urgent Care-Waterford",
-  "slug": "mhealth-urgent-care-waterford-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "MyHealth Urgent Care, P.C.",
-   "slug": "myhealth-urgent-care-p-c"
-  },
-  "address": "2446 Elizabeth Lake Road",
-  "city": "Waterford",
-  "citySlug": "waterford",
-  "state": "MI",
-  "zip": "48328",
-  "phone": "(248) 309-3344",
-  "lat": 42.64023400000001,
-  "lng": -83.33419099999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3933/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-advocate-michigan-avenue-immediate-care",
   "source": "epic",
   "sourceId": "advocate:michigan-avenue-immediate-care",
@@ -50892,7 +50356,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5565/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-clevelandclinic-middleburg-heights-urgent-care",
@@ -52677,28 +52142,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-2486",
-  "source": "clockwise",
-  "sourceId": "2486",
-  "gid": 407,
-  "name": "Moreno Beach Urgent Care",
-  "slug": "moreno-beach-urgent-care-moreno-valley-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "27640 Eucalyptus Ave",
-  "city": "Moreno Valley",
-  "citySlug": "moreno-valley",
-  "state": "CA",
-  "zip": "92555",
-  "phone": "(951) 243-2200",
-  "lat": 33.9384802,
-  "lng": -117.1809334,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2486/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-5731",
   "source": "clockwise",
   "sourceId": "5731",
@@ -52799,31 +52242,6 @@
   "lng": -80.75286969999999,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4235/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5653",
-  "source": "clockwise",
-  "sourceId": "5653",
-  "gid": 504,
-  "name": "MyHealth Urgent Care - Campbell",
-  "slug": "myhealth-urgent-care-campbell-royal-oak-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "MyHealth Urgent Care",
-   "slug": "myhealth-urgent-care"
-  },
-  "address": "1010 N Campbell Road",
-  "city": "Royal Oak",
-  "citySlug": "royal-oak",
-  "state": "MI",
-  "zip": "48067",
-  "phone": "(248) 850-8395",
-  "lat": 42.498352,
-  "lng": -83.124643,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5653/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -53555,28 +52973,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-2403",
-  "source": "clockwise",
-  "sourceId": "2403",
-  "gid": 407,
-  "name": "Norco Urgent Care",
-  "slug": "norco-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "1295 Hamner Ave., Suite C",
-  "city": "Norco",
-  "citySlug": "norco",
-  "state": "CA",
-  "zip": "92860",
-  "phone": "(951) 272-6500",
-  "lat": 33.9001593,
-  "lng": -117.5616753,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2403/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-4209",
   "source": "clockwise",
   "sourceId": "4209",
@@ -53724,56 +53120,6 @@
   "lng": -81.8965,
   "tz": "America/New_York",
   "checkinUrl": "https://mychart.clevelandclinic.org/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-338",
-  "source": "clockwise",
-  "sourceId": "338",
-  "gid": 96,
-  "name": "Northwestern Urgent Care - Georgia",
-  "slug": "northwestern-urgent-care-georgia-vt",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Northwestern Urgent Care",
-   "slug": "northwestern-urgent-care"
-  },
-  "address": "927 Ethan Allen Highway / Route 7, Suite 2",
-  "city": "Georgia",
-  "citySlug": "georgia",
-  "state": "VT",
-  "zip": "05468",
-  "phone": "(802) 524-8911",
-  "lat": 44.713611,
-  "lng": -73.110556,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/338/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-559",
-  "source": "clockwise",
-  "sourceId": "559",
-  "gid": 96,
-  "name": "Northwestern Urgent Care - St Albans",
-  "slug": "northwestern-urgent-care-st-albans-vt",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Northwestern Urgent Care",
-   "slug": "northwestern-urgent-care"
-  },
-  "address": "133 Fairfield Street, New Medical Office Building right off Fairfield Street",
-  "city": "St Albans",
-  "citySlug": "st-albans",
-  "state": "VT",
-  "zip": "05478",
-  "phone": "(802) 524-8911",
-  "lat": 44.807652,
-  "lng": -73.072328,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/559/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -54250,7 +53596,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/696/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-unc-nsh-urgent-care-rocky-mount",
@@ -59317,7 +58664,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2210/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "pmp-pennsylvania-abington",
@@ -62294,56 +61642,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-8351",
-  "source": "clockwise",
-  "sourceId": "8351",
-  "gid": 780,
-  "name": "Preferred Urgent Care – FM 1463 | Fulshear Location",
-  "slug": "preferred-urgent-care-fm-1463-fulshear-location-katy-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Preferred Urgent Care",
-   "slug": "preferred-urgent-care"
-  },
-  "address": "4030 FM 1463, Suite 108",
-  "city": "Katy",
-  "citySlug": "katy",
-  "state": "TX",
-  "zip": "77494",
-  "phone": "(281) 916-1444",
-  "lat": 29.732282,
-  "lng": -95.8470152,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8351/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5492",
-  "source": "clockwise",
-  "sourceId": "5492",
-  "gid": 780,
-  "name": "Preferred Urgent Care - Katy",
-  "slug": "preferred-urgent-care-katy-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Preferred Urgent Care",
-   "slug": "preferred-urgent-care"
-  },
-  "address": "1450 Grand Pkwy South Suite M",
-  "city": "Katy",
-  "citySlug": "katy",
-  "state": "TX",
-  "zip": "77494",
-  "phone": "(281) 916-1444",
-  "lat": 29.7588346,
-  "lng": -95.77822460000002,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5492/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-16698",
   "source": "clockwise",
   "sourceId": "16698",
@@ -62366,7 +61664,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16698/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2213",
@@ -62391,7 +61690,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/2213/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-froedtert-primary-care-walk-in-clinic-harbor-town-campus",
@@ -63348,303 +62648,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-2346",
-  "source": "clockwise",
-  "sourceId": "2346",
-  "gid": 407,
-  "name": "Redlands Urgent Care",
-  "slug": "redlands-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "301 W. Redlands Blvd.",
-  "city": "Redlands",
-  "citySlug": "redlands",
-  "state": "CA",
-  "zip": "92373",
-  "phone": "(909) 335-1900",
-  "lat": 34.0570631,
-  "lng": -117.1859832,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2346/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6749",
-  "source": "clockwise",
-  "sourceId": "6749",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Arlington",
-  "slug": "redmed-urgent-care-arlington-tn",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "5389 Airline Road",
-  "city": "Arlington",
-  "citySlug": "arlington",
-  "state": "TN",
-  "zip": "38002",
-  "phone": "(901) 209-4978",
-  "lat": 35.2733365,
-  "lng": -89.66745929999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6749/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6751",
-  "source": "clockwise",
-  "sourceId": "6751",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Crosstown",
-  "slug": "redmed-urgent-care-crosstown-atoka-tn",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "11611 US 51 S",
-  "city": "Atoka",
-  "citySlug": "atoka",
-  "state": "TN",
-  "zip": "38004",
-  "phone": "(901) 842-1760",
-  "lat": 35.4427044,
-  "lng": -89.79337369999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6751/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-8043",
-  "source": "clockwise",
-  "sourceId": "8043",
-  "gid": 951,
-  "name": "RedMed Urgent Care – Fulton",
-  "slug": "redmed-urgent-care-fulton-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "407 Interchange Dr",
-  "city": "Fulton",
-  "citySlug": "fulton",
-  "state": "MS",
-  "zip": "38843",
-  "phone": "(662) 205-5775",
-  "lat": 34.2409364,
-  "lng": -88.4002435,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8043/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6748",
-  "source": "clockwise",
-  "sourceId": "6748",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Hernando",
-  "slug": "redmed-urgent-care-hernando-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "1250 E Commerce St",
-  "city": "Hernando",
-  "citySlug": "hernando",
-  "state": "MS",
-  "zip": "38632",
-  "phone": "(662) 298-2238",
-  "lat": 34.8243373,
-  "lng": -89.9702999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6748/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6752",
-  "source": "clockwise",
-  "sourceId": "6752",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Lakewood",
-  "slug": "redmed-urgent-care-lakewood-batesville-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "171 Lakewood Dr",
-  "city": "Batesville",
-  "citySlug": "batesville",
-  "state": "MS",
-  "zip": "38606",
-  "phone": "(662) 655-0311",
-  "lat": 34.3108413,
-  "lng": -89.92426479999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6752/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6756",
-  "source": "clockwise",
-  "sourceId": "6756",
-  "gid": 951,
-  "name": "RedMed Urgent Care - New Albany",
-  "slug": "redmed-urgent-care-new-albany-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "188 Starlyn Lane",
-  "city": "New Albany",
-  "citySlug": "new-albany",
-  "state": "MS",
-  "zip": "38652",
-  "phone": "(662) 486-2700",
-  "lat": 34.4958409,
-  "lng": -89.0359466,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6756/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-14424",
-  "source": "clockwise",
-  "sourceId": "14424",
-  "gid": 951,
-  "name": "RedMed Urgent Care - North Oxford",
-  "slug": "redmed-urgent-care-north-oxford-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "705 Sisk Ave, Suite 105",
-  "city": "Oxford",
-  "citySlug": "oxford",
-  "state": "MS",
-  "zip": "38655",
-  "phone": "(662) 638-1002",
-  "lat": 34.3735148,
-  "lng": -89.49636009999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14424/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6750",
-  "source": "clockwise",
-  "sourceId": "6750",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Olive Branch",
-  "slug": "redmed-urgent-care-olive-branch-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "6674 Goodman Rd",
-  "city": "Olive Branch",
-  "citySlug": "olive-branch",
-  "state": "MS",
-  "zip": "38654",
-  "phone": "(662) 985-7806",
-  "lat": 34.9629214,
-  "lng": -89.8720778,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6750/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6755",
-  "source": "clockwise",
-  "sourceId": "6755",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Oxford",
-  "slug": "redmed-urgent-care-oxford-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "1902 B Jackson Ave",
-  "city": "Oxford",
-  "citySlug": "oxford",
-  "state": "MS",
-  "zip": "38655",
-  "phone": "(662) 234-6464",
-  "lat": 34.3639997,
-  "lng": -89.55577559999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6755/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6753",
-  "source": "clockwise",
-  "sourceId": "6753",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Pontotoc",
-  "slug": "redmed-urgent-care-pontotoc-ponotoc-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "12 Brookes Crossing",
-  "city": "Ponotoc",
-  "citySlug": "ponotoc",
-  "state": "MS",
-  "zip": "38863",
-  "phone": "(662) 489-4044",
-  "lat": 34.2489375,
-  "lng": -88.9925325,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6753/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6754",
-  "source": "clockwise",
-  "sourceId": "6754",
-  "gid": 951,
-  "name": "RedMed Urgent Care - Senatobia",
-  "slug": "redmed-urgent-care-senatobia-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "105 Quality Ln",
-  "city": "Senatobia",
-  "citySlug": "senatobia",
-  "state": "MS",
-  "zip": "38668",
-  "phone": "(662) 298-2144",
-  "lat": 34.62778670000001,
-  "lng": -89.9659402,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6754/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-6155",
   "source": "clockwise",
   "sourceId": "6155",
@@ -64071,28 +63074,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-4192",
-  "source": "clockwise",
-  "sourceId": "4192",
-  "gid": 407,
-  "name": "Riverside Urgent Care",
-  "slug": "riverside-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "18876 Van Buren Blvd., Suite 101",
-  "city": "Riverside",
-  "citySlug": "riverside",
-  "state": "CA",
-  "zip": "92508",
-  "phone": "(951) 429-6002",
-  "lat": 33.88783,
-  "lng": -117.333048,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4192/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-riverside-va-riverside-urgent-care-gloucester",
   "source": "epic",
   "sourceId": "riverside-va:riverside-urgent-care-gloucester",
@@ -64143,31 +63124,6 @@
   "website": null,
   "weeklyHours": null,
   "metric": "patients_in_line"
- },
- {
-  "id": "cw-10140",
-  "source": "clockwise",
-  "sourceId": "10140",
-  "gid": 407,
-  "name": "Riverside Urgent Care - La Sierra",
-  "slug": "riverside-urgent-care-la-sierra-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Riverside Urgent Care",
-   "slug": "riverside-urgent-care"
-  },
-  "address": "3480 La Sierra Ave",
-  "city": "Riverside",
-  "citySlug": "riverside",
-  "state": "CA",
-  "zip": "92503",
-  "phone": "(951) 588-8901",
-  "lat": 33.8985053,
-  "lng": -117.4732342,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/10140/visits/new",
-  "website": null,
-  "weeklyHours": null
  },
  {
   "id": "cw-5438",
@@ -64624,56 +63580,6 @@
   "lng": -80.4996583,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/1022/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-19609",
-  "source": "clockwise",
-  "sourceId": "19609",
-  "gid": 433,
-  "name": "Same Day Services – High Lakes Shevlin",
-  "slug": "same-day-services-high-lakes-shevlin-bend-or",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Same Day Services",
-   "slug": "same-day-services"
-  },
-  "address": "2175 NW Shevlin Park RD",
-  "city": "Bend",
-  "citySlug": "bend",
-  "state": "OR",
-  "zip": "97703",
-  "phone": "(541) 278-8375",
-  "lat": 44.0640236,
-  "lng": -121.345566,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/19609/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-19608",
-  "source": "clockwise",
-  "sourceId": "19608",
-  "gid": 433,
-  "name": "Same Day Services – High Lakes Upper Mill",
-  "slug": "same-day-services-high-lakes-upper-mill-bend-or",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Same Day Services",
-   "slug": "same-day-services"
-  },
-  "address": "929 SW Simpson Ave",
-  "city": "Bend",
-  "citySlug": "bend",
-  "state": "OR",
-  "zip": "97702",
-  "phone": "(541) 389-7741",
-  "lat": 44.0474024,
-  "lng": -121.3235316,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/19608/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -65150,7 +64056,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8727/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-7957",
@@ -66157,31 +65064,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-3850",
-  "source": "clockwise",
-  "sourceId": "3850",
-  "gid": 411,
-  "name": "SJC Pooler Health Center",
-  "slug": "sjc-pooler-health-center-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "101 St. Joseph’s/Candler Drive, Suite 100",
-  "city": "Pooler",
-  "citySlug": "pooler",
-  "state": "GA",
-  "zip": "31322",
-  "phone": "(912) 737-2250",
-  "lat": 32.089634,
-  "lng": -81.27544879999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3850/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-4588",
   "source": "clockwise",
   "sourceId": "4588",
@@ -66329,31 +65211,6 @@
   "lng": -80.85970820000001,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5561/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2503",
-  "source": "clockwise",
-  "sourceId": "2503",
-  "gid": 411,
-  "name": "South Georgia Immediate Care Center",
-  "slug": "south-georgia-immediate-care-center-statesboro-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "1096 Bermuda Run Road",
-  "city": "Statesboro",
-  "citySlug": "statesboro",
-  "state": "GA",
-  "zip": "30458",
-  "phone": "(912) 871-5150",
-  "lat": 32.413766,
-  "lng": -81.772128,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2503/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -66818,206 +65675,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-16374",
-  "source": "clockwise",
-  "sourceId": "16374",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Black Creek",
-  "slug": "st-josephs-candler-urgent-care-black-creek-ellabell-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "64 Oracal Parkway Bldg 1, Suite 102",
-  "city": "Ellabell",
-  "citySlug": "ellabell",
-  "state": "GA",
-  "zip": "31308",
-  "phone": "(912) 214-7920",
-  "lat": 32.1834332,
-  "lng": -81.4544451,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/16374/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2576",
-  "source": "clockwise",
-  "sourceId": "2576",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Bluffton",
-  "slug": "st-josephs-candler-urgent-care-bluffton-sc",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "3 Progressive Street",
-  "city": "Bluffton",
-  "citySlug": "bluffton",
-  "state": "SC",
-  "zip": "29910",
-  "phone": "(843) 548-0533",
-  "lat": 32.264978,
-  "lng": -81.221606,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2576/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-12377",
-  "source": "clockwise",
-  "sourceId": "12377",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Heartwood",
-  "slug": "st-josephs-candler-urgent-care-heartwood-richmond-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "3866 Belfast Keller Road, Building A Suite 104",
-  "city": "Richmond",
-  "citySlug": "richmond",
-  "state": "GA",
-  "zip": "31324",
-  "phone": "(912) 910-2720",
-  "lat": 31.8556473,
-  "lng": -81.33022609999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/12377/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2820",
-  "source": "clockwise",
-  "sourceId": "2820",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Hinesville",
-  "slug": "st-josephs-candler-urgent-care-hinesville-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "780 E Oglethorpe Hwy",
-  "city": "Hinesville",
-  "citySlug": "hinesville",
-  "state": "GA",
-  "zip": "31313",
-  "phone": "(912) 385-0801",
-  "lat": 31.85376,
-  "lng": -81.57911,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2820/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2575",
-  "source": "clockwise",
-  "sourceId": "2575",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Pooler",
-  "slug": "st-josephs-candler-urgent-care-pooler-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "107 Canal Street",
-  "city": "Pooler",
-  "citySlug": "pooler",
-  "state": "GA",
-  "zip": "31322",
-  "phone": "(912) 450-1945",
-  "lat": 32.1342625,
-  "lng": -81.2540774,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2575/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-7436",
-  "source": "clockwise",
-  "sourceId": "7436",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Richmond Hill",
-  "slug": "st-josephs-candler-urgent-care-richmond-hill-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "13314 Highway 144",
-  "city": "Richmond Hill",
-  "citySlug": "richmond-hill",
-  "state": "GA",
-  "zip": "31324",
-  "phone": "(912) 910-2010",
-  "lat": 31.9607879,
-  "lng": -81.33007440000002,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/7436/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2502",
-  "source": "clockwise",
-  "sourceId": "2502",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Rincon",
-  "slug": "st-josephs-candler-urgent-care-rincon-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "5621 Hwy 21 South",
-  "city": "Rincon",
-  "citySlug": "rincon",
-  "state": "GA",
-  "zip": "31326",
-  "phone": "(912) 295-5860",
-  "lat": 32.4737318,
-  "lng": -81.410522,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2502/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2821",
-  "source": "clockwise",
-  "sourceId": "2821",
-  "gid": 411,
-  "name": "St. Joseph's/Candler Urgent Care - Savannah",
-  "slug": "st-josephs-candler-urgent-care-savannah-ga",
-  "category": "urgent_care",
-  "brand": {
-   "name": "St. Joseph's/Candler Urgent Care",
-   "slug": "st-josephs-candler-urgent-care"
-  },
-  "address": "361 Commercial Drive",
-  "city": "Savannah",
-  "citySlug": "savannah",
-  "state": "GA",
-  "zip": "31406",
-  "phone": "(912) 355-6221",
-  "lat": 32.0077582,
-  "lng": -81.1072155,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2821/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "epic-providence-orca-st-jude-heritage-medical-group-urgent-care-anaheim-hills",
   "source": "epic",
   "sourceId": "providence-orca:st-jude-heritage-medical-group-urgent-care-anaheim-hills",
@@ -67369,31 +66026,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-4107",
-  "source": "clockwise",
-  "sourceId": "4107",
-  "gid": 592,
-  "name": "Staunton Urgent Care",
-  "slug": "staunton-urgent-care-va",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Augusta Health Urgent Care",
-   "slug": "augusta-health-urgent-care"
-  },
-  "address": "851 Statler Blvd",
-  "city": "Staunton",
-  "citySlug": "staunton",
-  "state": "VA",
-  "zip": "24401",
-  "phone": "(540) 245-7470",
-  "lat": 38.1385387,
-  "lng": -79.06578549999999,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4107/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-1024",
   "source": "clockwise",
   "sourceId": "1024",
@@ -67542,7 +66174,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/4450/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3676",
@@ -67567,7 +66200,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3676/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3679",
@@ -67592,7 +66226,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3679/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3682",
@@ -67617,7 +66252,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3682/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3678",
@@ -67642,7 +66278,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/3678/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-5563",
@@ -67667,7 +66304,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5563/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-5564",
@@ -67692,7 +66330,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5564/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "epic-clevelandclinic-stow-urgent-care",
@@ -67766,31 +66405,6 @@
   "lng": -80.24555,
   "tz": "America/New_York",
   "checkinUrl": "https://mychart.clevelandclinic.org/scheduling/onmyway",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4108",
-  "source": "clockwise",
-  "sourceId": "4108",
-  "gid": 592,
-  "name": "Stuarts Draft Urgent Care",
-  "slug": "stuarts-draft-urgent-care-va",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Augusta Health Urgent Care",
-   "slug": "augusta-health-urgent-care"
-  },
-  "address": "2570 Stuarts Draft Hwy, Suite 100",
-  "city": "Stuarts Draft",
-  "citySlug": "stuarts-draft",
-  "state": "VA",
-  "zip": "24477",
-  "phone": "(540) 245-7880",
-  "lat": 38.0341854,
-  "lng": -79.0400088,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4108/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -67991,81 +66605,6 @@
   "lng": -95.8097454,
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/8842/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-8353",
-  "source": "clockwise",
-  "sourceId": "8353",
-  "gid": 888,
-  "name": "Superior Urgent Care - Arlington",
-  "slug": "superior-urgent-care-arlington-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Superior Urgent Care",
-   "slug": "superior-urgent-care"
-  },
-  "address": "8021 Matlock Road, STE 131",
-  "city": "Arlington",
-  "citySlug": "arlington",
-  "state": "TX",
-  "zip": "76002",
-  "phone": "(817) 583-6570",
-  "lat": 32.6149768,
-  "lng": -97.1162274,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8353/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6148",
-  "source": "clockwise",
-  "sourceId": "6148",
-  "gid": 888,
-  "name": "Superior Urgent Care- Keller",
-  "slug": "superior-urgent-care-keller-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Superior Urgent Care",
-   "slug": "superior-urgent-care"
-  },
-  "address": "2122 Rufe Snow Drive Suite #132",
-  "city": "Keller",
-  "citySlug": "keller",
-  "state": "TX",
-  "zip": "76248",
-  "phone": "(817) 576-4050",
-  "lat": 32.8950883,
-  "lng": -97.2409662,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6148/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6149",
-  "source": "clockwise",
-  "sourceId": "6149",
-  "gid": 888,
-  "name": "Superior Urgent Care- Saginaw",
-  "slug": "superior-urgent-care-saginaw-tx",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Superior Urgent Care",
-   "slug": "superior-urgent-care"
-  },
-  "address": "7236 North Blue Mound Road Suite 100",
-  "city": "Saginaw",
-  "citySlug": "saginaw",
-  "state": "TX",
-  "zip": "76131",
-  "phone": "(817) 386-4505",
-  "lat": 32.872419,
-  "lng": -97.341694,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6149/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -68379,131 +66918,6 @@
   "website": null,
   "weeklyHours": null,
   "metric": "patients_in_line"
- },
- {
-  "id": "cw-14027",
-  "source": "clockwise",
-  "sourceId": "14027",
-  "gid": 103,
-  "name": "The Urgent Care - Gretna",
-  "slug": "the-urgent-care-gretna-la",
-  "category": "urgent_care",
-  "brand": {
-   "name": "The Urgent Care",
-   "slug": "the-urgent-care"
-  },
-  "address": "148 Wall Blvd.",
-  "city": "Gretna",
-  "citySlug": "gretna",
-  "state": "LA",
-  "zip": "70056",
-  "phone": "(504) 393-2273",
-  "lat": 29.8869424,
-  "lng": -90.03152999999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14027/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-14030",
-  "source": "clockwise",
-  "sourceId": "14030",
-  "gid": 103,
-  "name": "The Urgent Care - Harvey",
-  "slug": "the-urgent-care-harvey-la",
-  "category": "urgent_care",
-  "brand": {
-   "name": "The Urgent Care",
-   "slug": "the-urgent-care"
-  },
-  "address": "4001 Lapalco Blvd. Ste 10",
-  "city": "Harvey",
-  "citySlug": "harvey",
-  "state": "LA",
-  "zip": "70058",
-  "phone": "(504) 420-2273",
-  "lat": 29.8726745,
-  "lng": -90.08839019999999,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14030/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-14028",
-  "source": "clockwise",
-  "sourceId": "14028",
-  "gid": 103,
-  "name": "The Urgent Care - LaPlace",
-  "slug": "the-urgent-care-laplace-la",
-  "category": "urgent_care",
-  "brand": {
-   "name": "The Urgent Care",
-   "slug": "the-urgent-care"
-  },
-  "address": "309 Belle Terre Blvd",
-  "city": "Laplace",
-  "citySlug": "laplace",
-  "state": "LA",
-  "zip": "70068",
-  "phone": "(985) 359-2273",
-  "lat": 30.0806444,
-  "lng": -90.5026189,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14028/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-14029",
-  "source": "clockwise",
-  "sourceId": "14029",
-  "gid": 103,
-  "name": "The Urgent Care - Mid-City",
-  "slug": "the-urgent-care-mid-city-new-orleans-la",
-  "category": "urgent_care",
-  "brand": {
-   "name": "The Urgent Care",
-   "slug": "the-urgent-care"
-  },
-  "address": "231 N Carrollton Ave",
-  "city": "New Orleans",
-  "citySlug": "new-orleans",
-  "state": "LA",
-  "zip": "70119",
-  "phone": "(504) 370-2273",
-  "lat": 29.9760449,
-  "lng": -90.0996117,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14029/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-13763",
-  "source": "clockwise",
-  "sourceId": "13763",
-  "gid": 103,
-  "name": "The Urgent Care - Uptown",
-  "slug": "the-urgent-care-uptown-new-orleans-la",
-  "category": "urgent_care",
-  "brand": {
-   "name": "The Urgent Care",
-   "slug": "the-urgent-care"
-  },
-  "address": "4907 Prytania St",
-  "city": "New Orleans",
-  "citySlug": "new-orleans",
-  "state": "LA",
-  "zip": "70115",
-  "phone": "(504) 318-2273",
-  "lat": 29.9250168,
-  "lng": -90.1083616,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/13763/visits/new",
-  "website": null,
-  "weeklyHours": null
  },
  {
   "id": "cw-9410",
@@ -69433,432 +67847,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16699/visits/new",
   "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5968",
-  "source": "clockwise",
-  "sourceId": "5968",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Brooklyn",
-  "slug": "trinity-health-iha-urgent-care-brooklyn-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "212 S. Main St. Suite A",
-  "city": "Brooklyn",
-  "citySlug": "brooklyn",
-  "state": "MI",
-  "zip": "49230",
-  "phone": "(517) 938-6085",
-  "lat": 42.1013758,
-  "lng": -84.2483764,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5968/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5597",
-  "source": "clockwise",
-  "sourceId": "5597",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Canton",
-  "slug": "trinity-health-iha-urgent-care-canton-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "1600 S. Canton Center Road",
-  "city": "Canton",
-  "citySlug": "canton",
-  "state": "MI",
-  "zip": "48188",
-  "phone": "(734) 844-8743",
-  "lat": 42.297842,
-  "lng": -83.48683,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5597/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-14192",
-  "source": "clockwise",
-  "sourceId": "14192",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Chelsea",
-  "slug": "trinity-health-iha-urgent-care-chelsea-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "14288 E Old US Highway 12, Suite 400",
-  "city": "Chelsea",
-  "citySlug": "chelsea",
-  "state": "MI",
-  "zip": "48118",
-  "phone": "(734) 475-8677",
-  "lat": 42.3048337,
-  "lng": -84.01245469999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/14192/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-650",
-  "source": "clockwise",
-  "sourceId": "650",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Domino's Farms",
-  "slug": "trinity-health-iha-urgent-care-dominos-farms-ann-arbor-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "4200 Whitehall Drive, Suite 150",
-  "city": "Ann Arbor",
-  "citySlug": "ann-arbor",
-  "state": "MI",
-  "zip": "48105",
-  "phone": "(734) 995-0308",
-  "lat": 42.3122754,
-  "lng": -83.6783287,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/650/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4383",
-  "source": "clockwise",
-  "sourceId": "4383",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - East Brighton",
-  "slug": "trinity-health-iha-urgent-care-east-brighton-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "5505 S. Old US 23, Suite 200",
-  "city": "Brighton",
-  "citySlug": "brighton",
-  "state": "MI",
-  "zip": "48116",
-  "phone": "(810) 494-6810",
-  "lat": 42.5223198,
-  "lng": -83.7588031,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4383/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4280",
-  "source": "clockwise",
-  "sourceId": "4280",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - EMU",
-  "slug": "trinity-health-iha-urgent-care-emu-ypsilanti-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "1065 North Huron River Drive",
-  "city": "Ypsilanti",
-  "citySlug": "ypsilanti",
-  "state": "MI",
-  "zip": "48197",
-  "phone": "(734) 896-4112",
-  "lat": 42.255177,
-  "lng": -83.6254941,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4280/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-649",
-  "source": "clockwise",
-  "sourceId": "649",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Hamburg",
-  "slug": "trinity-health-iha-urgent-care-hamburg-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "10020 Professional Center Drive, Suite 120",
-  "city": "Hamburg",
-  "citySlug": "hamburg",
-  "state": "MI",
-  "zip": "48139",
-  "phone": "(810) 231-6080",
-  "lat": 42.4566198,
-  "lng": -83.80797869999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/649/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3937",
-  "source": "clockwise",
-  "sourceId": "3937",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Howell",
-  "slug": "trinity-health-iha-urgent-care-howell-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "202 West Highland Road",
-  "city": "Howell",
-  "citySlug": "howell",
-  "state": "MI",
-  "zip": "48843",
-  "phone": "(517) 338-9084",
-  "lat": 42.6230938,
-  "lng": -83.9302521,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3937/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2307",
-  "source": "clockwise",
-  "sourceId": "2307",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Milan",
-  "slug": "trinity-health-iha-urgent-care-milan-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "870 E Arkona Rd Suite 105",
-  "city": "Milan",
-  "citySlug": "milan",
-  "state": "MI",
-  "zip": "48160",
-  "phone": "(734) 222-4150",
-  "lat": 42.098156,
-  "lng": -83.68068629999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2307/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-19836",
-  "source": "clockwise",
-  "sourceId": "19836",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care – Oxford",
-  "slug": "trinity-health-iha-urgent-care-oxford-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "999 S. Lapeer Rd.",
-  "city": "Oxford",
-  "citySlug": "oxford",
-  "state": "MI",
-  "zip": "48371",
-  "phone": "(248) 883-0056",
-  "lat": 42.8110283,
-  "lng": -83.2513379,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/19836/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-19835",
-  "source": "clockwise",
-  "sourceId": "19835",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Rochester Hills",
-  "slug": "trinity-health-iha-urgent-care-rochester-hills-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "1854 W. Auburn Rd., Suite 100A",
-  "city": "Rochester Hills",
-  "citySlug": "rochester-hills",
-  "state": "MI",
-  "zip": "48309",
-  "phone": "(248) 696-3403",
-  "lat": 42.6356443,
-  "lng": -83.16832520000001,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/19835/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-10325",
-  "source": "clockwise",
-  "sourceId": "10325",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Saline",
-  "slug": "trinity-health-iha-urgent-care-saline-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "7115 E Michigan Ave, Suite 200",
-  "city": "Saline",
-  "citySlug": "saline",
-  "state": "MI",
-  "zip": "48176",
-  "phone": "(734) 995-0771",
-  "lat": 42.1839047,
-  "lng": -83.7402087,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/10325/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3638",
-  "source": "clockwise",
-  "sourceId": "3638",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Schoolcraft Campus",
-  "slug": "trinity-health-iha-urgent-care-schoolcraft-campus-livonia-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "19000 St. Joe's Pkwy, Ste 140",
-  "city": "Livonia",
-  "citySlug": "livonia",
-  "state": "MI",
-  "zip": "48152",
-  "phone": "(734) 213-3688",
-  "lat": 42.422019,
-  "lng": -83.4257525,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3638/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-6164",
-  "source": "clockwise",
-  "sourceId": "6164",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - South Lyon",
-  "slug": "trinity-health-iha-urgent-care-south-lyon-south-lyon-48178-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "23200 Pontiac Trail",
-  "city": "South Lyon 48178",
-  "citySlug": "south-lyon-48178",
-  "state": "MI",
-  "zip": "48178",
-  "phone": "(248) 486-3310",
-  "lat": 42.4523971,
-  "lng": -83.6500477,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/6164/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-7688",
-  "source": "clockwise",
-  "sourceId": "7688",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Southeast Livonia",
-  "slug": "trinity-health-iha-urgent-care-southeast-livonia-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "29370 Plymouth Rd.",
-  "city": "Livonia",
-  "citySlug": "livonia",
-  "state": "MI",
-  "zip": "48150",
-  "phone": "(734) 884-5212",
-  "lat": 42.369788,
-  "lng": -83.33242919999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/7688/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5212",
-  "source": "clockwise",
-  "sourceId": "5212",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - Waterford",
-  "slug": "trinity-health-iha-urgent-care-waterford-waterford-township-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "4400 Highland Road",
-  "city": "Waterford Township",
-  "citySlug": "waterford-township",
-  "state": "MI",
-  "zip": "48328",
-  "phone": "(248) 599-6190",
-  "lat": 42.6555253,
-  "lng": -83.3735132,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5212/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-1068",
-  "source": "clockwise",
-  "sourceId": "1068",
-  "gid": 113,
-  "name": "Trinity Health IHA Urgent Care - West Arbor",
-  "slug": "trinity-health-iha-urgent-care-west-arbor-ann-arbor-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "4350 Jackson Road, Suite 230",
-  "city": "Ann Arbor",
-  "citySlug": "ann-arbor",
-  "state": "MI",
-  "zip": "48103",
-  "phone": "(734) 887-4396",
-  "lat": 42.2858989,
-  "lng": -83.8168092,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/1068/visits/new",
-  "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-9405",
@@ -69883,56 +67873,6 @@
   "lng": -72.813176,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/9405/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-20278",
-  "source": "clockwise",
-  "sourceId": "20278",
-  "gid": 113,
-  "name": "Trinity Health Urgent Care - Belleville",
-  "slug": "trinity-health-urgent-care-belleville-van-buren-township-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health Urgent Care",
-   "slug": "trinity-health-urgent-care"
-  },
-  "address": "51341 W Huron River Dr.",
-  "city": "Van Buren Township",
-  "citySlug": "van-buren-township",
-  "state": "MI",
-  "zip": "48111",
-  "phone": "(734) 545-1378",
-  "lat": 42.203309,
-  "lng": -83.54225269999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/20278/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5329",
-  "source": "clockwise",
-  "sourceId": "5329",
-  "gid": 113,
-  "name": "Trinity Health Virtual Urgent Care",
-  "slug": "trinity-health-virtual-urgent-care-ann-arbor-mi",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Trinity Health IHA Urgent Care",
-   "slug": "trinity-health-iha-urgent-care"
-  },
-  "address": "24 Frank Lloyd Wright Dr, Suite J2000",
-  "city": "Ann Arbor",
-  "citySlug": "ann-arbor",
-  "state": "MI",
-  "zip": "48105",
-  "phone": "(734) 995-0308",
-  "lat": 42.3174853,
-  "lng": -83.68279249999999,
-  "tz": "America/Detroit",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5329/visits/new",
   "website": null,
   "weeklyHours": null
  },
@@ -69986,7 +67926,8 @@
   "tz": "America/Detroit",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/18845/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-15130",
@@ -70011,7 +67952,8 @@
   "tz": "America/Detroit",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15130/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-2815",
@@ -74458,81 +72400,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-8345",
-  "source": "clockwise",
-  "sourceId": "8345",
-  "gid": 951,
-  "name": "Urgent Care of Booneville",
-  "slug": "urgent-care-of-booneville-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "1002 North 2nd Street",
-  "city": "Booneville",
-  "citySlug": "booneville",
-  "state": "MS",
-  "zip": "38829",
-  "phone": "(662) 340-4375",
-  "lat": 34.673093,
-  "lng": -88.5611746,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8345/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-8344",
-  "source": "clockwise",
-  "sourceId": "8344",
-  "gid": 951,
-  "name": "Urgent Care of Corinth",
-  "slug": "urgent-care-of-corinth-ms",
-  "category": "urgent_care",
-  "brand": {
-   "name": "RedMed Urgent Care",
-   "slug": "redmed-urgent-care"
-  },
-  "address": "2601 Getwell Road, Suite 1",
-  "city": "Corinth",
-  "citySlug": "corinth",
-  "state": "MS",
-  "zip": "38834",
-  "phone": "(662) 287-7138",
-  "lat": 34.8975491,
-  "lng": -89.938025,
-  "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/8344/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-3794",
-  "source": "clockwise",
-  "sourceId": "3794",
-  "gid": 534,
-  "name": "Urgent Care of Holden",
-  "slug": "urgent-care-of-holden-ma",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Urgent Care Specialists, PC – Central Mass",
-   "slug": "urgent-care-specialists-pc-central-mass"
-  },
-  "address": "5 Shrewsbury St, Suite D, Chaffin's Corner Plaza",
-  "city": "Holden",
-  "citySlug": "holden",
-  "state": "MA",
-  "zip": "01520",
-  "phone": "(508) 829-3800",
-  "lat": 42.3362081,
-  "lng": -71.8348733,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3794/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-16251",
   "source": "clockwise",
   "sourceId": "16251",
@@ -77117,7 +74984,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/274/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4352",
@@ -77243,7 +75111,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/7463/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-16001",
@@ -77268,7 +75137,8 @@
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/16001/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-3828",
@@ -77368,7 +75238,8 @@
   "tz": "America/Denver",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/5949/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-17132",
@@ -78073,31 +75944,6 @@
   "metric": "patients_in_line"
  },
  {
-  "id": "cw-4060",
-  "source": "clockwise",
-  "sourceId": "4060",
-  "gid": 592,
-  "name": "Waynesboro Urgent Care",
-  "slug": "waynesboro-urgent-care-va",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Augusta Health Urgent Care",
-   "slug": "augusta-health-urgent-care"
-  },
-  "address": "201 Lew Dewitt Blvd, Suite A",
-  "city": "Waynesboro",
-  "citySlug": "waynesboro",
-  "state": "VA",
-  "zip": "22980",
-  "phone": "(540) 245-7940",
-  "lat": 38.0804412,
-  "lng": -78.9331555,
-  "tz": "America/New_York",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4060/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-8829",
   "source": "clockwise",
   "sourceId": "8829",
@@ -78399,106 +76245,6 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-3772",
-  "source": "clockwise",
-  "sourceId": "3772",
-  "gid": 532,
-  "name": "Xpress Urgent Care - Costa Mesa",
-  "slug": "xpress-urgent-care-costa-mesa-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Xpress Urgent Care",
-   "slug": "xpress-urgent-care"
-  },
-  "address": "131 East 17th Street",
-  "city": "Costa Mesa",
-  "citySlug": "costa-mesa",
-  "state": "CA",
-  "zip": "92627-3792",
-  "phone": "(949) 548-8400",
-  "lat": 33.6367575,
-  "lng": -117.9211014,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/3772/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4316",
-  "source": "clockwise",
-  "sourceId": "4316",
-  "gid": 532,
-  "name": "Xpress Urgent Care - Huntington Beach",
-  "slug": "xpress-urgent-care-huntington-beach-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Xpress Urgent Care",
-   "slug": "xpress-urgent-care"
-  },
-  "address": "5888 Edinger Avenue",
-  "city": "Huntington Beach",
-  "citySlug": "huntington-beach",
-  "state": "CA",
-  "zip": "92649",
-  "phone": "(714) 867-7900",
-  "lat": 33.7285499,
-  "lng": -118.0262707,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4316/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-5611",
-  "source": "clockwise",
-  "sourceId": "5611",
-  "gid": 532,
-  "name": "Xpress Urgent Care - Los Alamitos",
-  "slug": "xpress-urgent-care-los-alamitos-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Xpress Urgent Care",
-   "slug": "xpress-urgent-care"
-  },
-  "address": "4332 Katella Ave",
-  "city": "Los Alamitos",
-  "citySlug": "los-alamitos",
-  "state": "CA",
-  "zip": "90720",
-  "phone": "(562) 554-7500",
-  "lat": 33.8025956,
-  "lng": -118.0571296,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/5611/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-4212",
-  "source": "clockwise",
-  "sourceId": "4212",
-  "gid": 532,
-  "name": "Xpress Urgent Care - Stanton",
-  "slug": "xpress-urgent-care-stanton-ca",
-  "category": "urgent_care",
-  "brand": {
-   "name": "Xpress Urgent Care",
-   "slug": "xpress-urgent-care"
-  },
-  "address": "12860 Beach Blvd., Suite E",
-  "city": "Stanton",
-  "citySlug": "stanton",
-  "state": "CA",
-  "zip": "90680",
-  "phone": "(714) 698-4902",
-  "lat": 33.7745637,
-  "lng": -117.991347,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/4212/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
   "id": "cw-6257",
   "source": "clockwise",
   "sourceId": "6257",
@@ -78521,28 +76267,6 @@
   "lng": -120.4763278,
   "tz": "America/Los_Angeles",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/6257/visits/new",
-  "website": null,
-  "weeklyHours": null
- },
- {
-  "id": "cw-2217",
-  "source": "clockwise",
-  "sourceId": "2217",
-  "gid": 407,
-  "name": "Yucaipa Urgent Care",
-  "slug": "yucaipa-urgent-care-ca",
-  "category": "urgent_care",
-  "brand": null,
-  "address": "33487 Yucaipa Blvd",
-  "city": "Yucaipa",
-  "citySlug": "yucaipa",
-  "state": "CA",
-  "zip": "92399",
-  "phone": "(909) 797-8900",
-  "lat": 34.0327185,
-  "lng": -117.074046,
-  "tz": "America/Los_Angeles",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/2217/visits/new",
   "website": null,
   "weeklyHours": null
  }

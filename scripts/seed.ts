@@ -8,7 +8,7 @@ import clinicsJson from "../src/data/clinics-us.json";
 import type { DirectoryClinic } from "./build-clinic-list";
 import { metricForSource } from "../src/lib/metrics";
 
-export function seed(): { clinics: number; brands: number; removed: number } {
+export function seed(): { clinics: number; brands: number; removed: number; metricChanged: number } {
   const db = getDb();
   const list = clinicsJson as unknown as DirectoryClinic[];
   const upsertBrand = db.prepare(
@@ -23,6 +23,7 @@ export function seed(): { clinics: number; brands: number; removed: number } {
        checkin_url = excluded.checkin_url, website = excluded.website, weekly_hours = excluded.weekly_hours, wait_metric = excluded.wait_metric`
   );
   let removed = 0;
+  let metricChanged = 0;
   const tx = db.transaction(() => {
     const keep = new Set(list.map((c) => c.id));
     const existing = db.prepare("SELECT id FROM clinics").all() as { id: string }[];
@@ -33,6 +34,18 @@ export function seed(): { clinics: number; brands: number; removed: number } {
       db.prepare("DELETE FROM hourly_stats WHERE clinic_id = ?").run(id);
       db.prepare("DELETE FROM clinics WHERE id = ?").run(id);
       removed++;
+    }
+    // A clinic whose kind of figure changed (minutes ↔ patients in line): its
+    // history is in the old kind, so drop it rather than mix the two.
+    const prevMetric = new Map((db.prepare("SELECT id, wait_metric FROM clinics").all() as { id: string; wait_metric: string | null }[]).map((r) => [r.id, r.wait_metric]));
+    for (const c of list) {
+      const m = c.metric ?? metricForSource(c.source);
+      const was = prevMetric.get(c.id);
+      if (!was || was === m) continue;
+      db.prepare("DELETE FROM wait_readings WHERE clinic_id = ? AND metric != ?").run(c.id, m);
+      db.prepare("DELETE FROM latest WHERE clinic_id = ?").run(c.id);
+      db.prepare("DELETE FROM hourly_stats WHERE clinic_id = ?").run(c.id);
+      metricChanged++;
     }
     // Slugs are unique: clear them first so renames between rows can't collide.
     db.prepare("UPDATE clinics SET slug = 'tmp-' || id").run();
@@ -65,10 +78,10 @@ export function seed(): { clinics: number; brands: number; removed: number } {
   });
   tx();
   const brands = (db.prepare("SELECT COUNT(*) c FROM brands").get() as { c: number }).c;
-  return { clinics: list.length, brands, removed };
+  return { clinics: list.length, brands, removed, metricChanged };
 }
 
 if (process.argv[1]?.endsWith("seed.ts")) {
   const r = seed();
-  console.log(`Seeded ${r.clinics} clinics, ${r.brands} brands (removed ${r.removed})`);
+  console.log(`Seeded ${r.clinics} clinics, ${r.brands} brands (removed ${r.removed}; ${r.metricChanged} changed kind of figure, history cleared)`);
 }

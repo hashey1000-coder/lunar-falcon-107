@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_NAME, SITE_URL } from "@/lib/site";
-import { byCategory, topPosting, toLiveRow, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState } from "@/lib/data/clinics";
+import { byCategory, topPosting, longestPosting, longestKey, toLiveRow, getCities, getLatestScrapeTime, hasWait, statesWithClinics, getClinicsByState, getBrands } from "@/lib/data/clinics";
+import { getNationalPattern } from "@/lib/data/clinic-insights";
+import { HourlyChart } from "@/components/HourlyChart";
+import { BusyHeatmap } from "@/components/BusyHeatmap";
 import { STATE_BY_CODE } from "@/lib/states";
 import { SearchBar } from "@/components/SearchBar";
-import { LiveCheckedTime, LivePostingSentence, LiveSection, QuietNote } from "@/components/LiveSummary";
+import { LiveCheckedTime, LivePostingCount, LivePostingSentence, LiveSection, QuietNote } from "@/components/LiveSummary";
 import { ClinicTable } from "@/components/ClinicTable";
 import { FAQ } from "@/components/FAQ";
 import { FAQ_ITEMS } from "@/lib/faq-data";
+
+const HOME_FAQ = FAQ_ITEMS.slice(0, 6);
 import { clinicMetric, type MetricType } from "@/lib/metrics";
 
 export const metadata: Metadata = { alternates: pageAlternates("/") };
@@ -40,10 +45,23 @@ export default function HomePage() {
   const fewestInLine = best("patients_in_line");
   const states = statesWithClinics().map((s) => ({ s, n: getClinicsByState(s.code).length, p: getClinicsByState(s.code).filter(hasWait).length }));
   const topCities = [...getCities()].sort((a, b) => b.count - a.count).slice(0, 18);
+  const longestCw = has("clockwise_range") ? longestPosting(uc, "clockwise_range", 6) : [];
+  const brands = getBrands().filter((b) => b.category === "urgent_care");
+  const bigBrands = [...brands]
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 12)
+    .map((b) => ({ b }));
+  const pattern = getNationalPattern();
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: HOME_FAQ.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  };
 
   return (
     <div className="space-y-16 pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-brand-soft via-paper to-accent-soft/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
@@ -57,7 +75,21 @@ export default function HomePage() {
               Live wait estimates from <strong className="text-ink">{uc.length.toLocaleString("en-US")}</strong> urgent care clinics
               that publish them through their own check-in systems or websites. <LivePostingSentence built={posting.length} />
             </p>
-            <div className="mt-7 max-w-xl">
+            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-line px-3 py-1 text-ink/75">
+                <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                Straight from each clinic&apos;s own check-in system or website
+              </li>
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-line px-3 py-1 text-ink/75">
+                <svg className="h-4 w-4 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                Every figure labeled with what it measures
+              </li>
+            </ul>
+            <div className="mt-6 max-w-xl">
               <SearchBar />
             </div>
             <p className="mt-4 text-sm text-ink/60">
@@ -66,9 +98,9 @@ export default function HomePage() {
                 Urgent care near me
               </Link>{" "}
               ·{" "}
-              <Link href="/methodology/" className="link">
+              <a href="#approach" className="link">
                 Where the numbers come from
-              </Link>
+              </a>
             </p>
           </div>
           <div className="card p-6 shadow-sm">
@@ -85,6 +117,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section aria-label="At a glance" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 -mt-6">
+        <dl className="grid grid-cols-2 md:grid-cols-5 gap-3 [&>div:last-child]:col-span-2 md:[&>div:last-child]:col-span-1">
+          {[
+            { k: "Clinics tracked", v: uc.length.toLocaleString("en-US"), note: "urgent care clinics" },
+            { k: "Posting now", v: <LivePostingCount built={posting.length} />, note: "with a current figure" },
+            { k: "States & DC", v: states.length, note: "with listed clinics" },
+            { k: "Chains & systems", v: brands.length, note: "with 2+ locations" },
+            { k: "Emergency vets", v: vets.length, note: "animal hospitals" },
+          ].map((x) => (
+            <div key={x.k} className="card px-4 py-4">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{x.k}</dt>
+              <dd className="mt-1 font-display text-2xl font-bold text-ink">{x.v}</dd>
+              <dd className="text-xs text-ink/50">{x.note}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Shortest posted waits right now</h2>
         <p className="mt-1 text-ink/65 max-w-3xl">
@@ -95,6 +145,22 @@ export default function HomePage() {
           <ClinicTable clinics={shortestCw} liveTop="clockwise_range" showState postingOnly limit={12} empty={<QuietNote />} />
         </div>
       </section>
+
+      {has("clockwise_range") && (
+        <LiveSection metric={longestKey("clockwise_range")} built={longestCw.map(toLiveRow)}>
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-bold">Longest posted waits right now</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            The clinics posting the longest estimated waits at the moment, from the same ClockwiseMD estimates as the list
+            above. If one of these is your nearest clinic, it may be worth looking at others nearby or checking in online
+            to hold your place.
+          </p>
+          <div className="mt-6">
+            <ClinicTable clinics={longestCw} liveTop={longestKey("clockwise_range")} sort={false} showState postingOnly limit={6} empty={<p className="text-ink/60">None posting right now.</p>} />
+          </div>
+        </section>
+        </LiveSection>
+      )}
 
       {has("citymd_walkin") && (
         <LiveSection metric="citymd_walkin" built={shortestCityMd.map(toLiveRow)}>
@@ -167,7 +233,7 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold">Fewest patients in line right now</h2>
           <p className="mt-1 text-ink/65 max-w-3xl">
             Some clinics publish how many patients are waiting instead of a time (Exer Urgent Care in California, several health
-            systems in MyChart, and ClockwiseMD clinics such as Total Access and GoHealth). A head count isn&apos;t a wait time, so these clinics are ranked only against each
+            systems in MyChart, and ClockwiseMD chains such as MD Now, CareFirst, CareNow and Total Access). A head count isn&apos;t a wait time, so these clinics are ranked only against each
             other, by fewest in line. <Link href="/methodology/" className="link">What a patient count tells you</Link>
           </p>
           <div className="mt-6">
@@ -176,6 +242,58 @@ export default function HomePage() {
         </section>
         </LiveSection>
       )}
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">How it works</p>
+        <h2 className="mt-1 text-3xl font-bold">Find the shortest wait near you</h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              t: "Search your city or use your location",
+              d: "Type a city or clinic name, or use your location on the near-me page. Your location stays in your browser; we don't store it.",
+            },
+            {
+              t: "Compare clinics nearby",
+              d: "Each clinic shows its latest posted wait and exactly what that figure means: a range, a single estimate or the number of patients in line.",
+            },
+            {
+              t: "Check the clinic's page, then check in",
+              d: "See its address, phone, hours where published and recent waits, then check in online on the clinic's own system, where it offers that, to hold your place.",
+            },
+          ].map((x, i) => (
+            <li key={x.t} className="card p-5">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">{i + 1}</span>
+              <h3 className="mt-3 font-semibold text-lg">{x.t}</h3>
+              <p className="mt-1 text-sm text-ink/65">{x.d}</p>
+            </li>
+          ))}
+        </ol>
+        <Link href="/near-me/" className="mt-5 inline-block rounded-full bg-ink px-6 py-3 font-semibold text-white hover:bg-brand-dark">
+          Find urgent care near me
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-3xl font-bold">Biggest chains and health systems we track</h2>
+            <p className="mt-1 text-ink/65 max-w-3xl">Every location of each, with its current posted wait.</p>
+          </div>
+          <Link href="/brands/" className="link text-sm font-semibold">
+            All {brands.length} chains and systems
+          </Link>
+        </div>
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          {bigBrands.map(({ b }) => (
+            <Link key={b.id} href={`/brands/${b.slug}/`} className="card px-4 py-3 hover:border-brand">
+              <span className="block font-semibold">{b.name}</span>
+              <span className="block text-xs text-ink/55">
+                {b.count} locations · {b.states.length === 1 ? b.states[0] : `${b.states.length} states`}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold">Browse by state</h2>
@@ -223,9 +341,65 @@ export default function HomePage() {
         </section>
       )}
 
+      {pattern.byHour.length >= 6 && (
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-brand">Timing matters</p>
+          <h2 className="mt-1 text-3xl font-bold">When are urgent care waits shortest?</h2>
+          <p className="mt-1 text-ink/65 max-w-3xl">
+            Average posted wait across every ClockwiseMD clinic we track, by the clinic&apos;s local time, from{" "}
+            {pattern.readings.toLocaleString("en-US")} readings at {pattern.clinics.toLocaleString("en-US")} clinics over the last{" "}
+            {pattern.days} days. Every clinic is different: its own page shows its own pattern.
+          </p>
+          <div className="mt-6 card p-5">
+            {pattern.grid && pattern.grid.length >= 20 ? <BusyHeatmap cells={pattern.grid} /> : <HourlyChart stats={pattern.byHour} minN={1} clinicName="urgent care clinics nationwide" />}
+          </div>
+          <p className="mt-3 text-sm">
+            <Link href="/guides/how-urgent-care-wait-times-work/" className="link">
+              How urgent care wait times work
+            </Link>
+          </p>
+        </section>
+      )}
+
+      <section id="approach" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 scroll-mt-28">
+        <p className="text-xs font-bold uppercase tracking-wider text-brand">Our approach</p>
+        <h2 className="mt-1 text-3xl font-bold">Where the numbers come from</h2>
+        <p className="mt-1 text-ink/65 max-w-3xl">Every figure is the clinic&apos;s own, timestamped and labeled so you can judge it yourself.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="card p-5">
+            <h3 className="font-semibold text-lg">Straight from the clinic</h3>
+            <p className="mt-1 text-sm text-ink/65">
+              We read the waits clinics already publish for their patients: ClockwiseMD check-in pages, health systems&apos;
+              MyChart On My Way pages, and the wait boards on chain and hospital websites. We never estimate or fill in a
+              figure a clinic didn&apos;t post.
+            </p>
+          </div>
+          <div className="card p-5">
+            <h3 className="font-semibold text-lg">Labeled and timestamped</h3>
+            <p className="mt-1 text-sm text-ink/65">
+              A range, a single estimate and a head count aren&apos;t the same thing, so each kind is labeled and ranked only
+              against its own kind. Every reading shows when we took it, and anything over two hours old isn&apos;t shown as
+              current.
+            </p>
+          </div>
+          <div className="card p-5">
+            <h3 className="font-semibold text-lg">Independent</h3>
+            <p className="mt-1 text-sm text-ink/65">
+              {SITE_NAME} isn&apos;t affiliated with any clinic, health system or software company, and nobody pays to be
+              listed or ranked. Clinics are listed because they publish a wait, not because of who they are.
+            </p>
+          </div>
+        </div>
+        <p className="mt-4 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink/70">
+          <strong className="text-ink">Check it yourself:</strong> every clinic page links to the clinic&apos;s own check-in page or
+          website, where the figure comes from. See the <Link href="/methodology/" className="link">methodology</Link> and{" "}
+          <Link href="/data-sources/" className="link">data sources</Link>.
+        </p>
+      </section>
+
       <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold mb-4">Common questions</h2>
-        <FAQ items={FAQ_ITEMS.slice(0, 5)} />
+        <FAQ items={HOME_FAQ} />
         <p className="mt-4 text-sm">
           <Link href="/faq/" className="link">
             More questions

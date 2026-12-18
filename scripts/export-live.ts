@@ -10,6 +10,7 @@
 import fs from "fs";
 import path from "path";
 import { getAllClinics, getLatestScrapeTime, hasWait, toLiveRow, topPosting } from "../src/lib/data/clinics";
+import { longestKey, longestPosting } from "../src/lib/data/wait-logic";
 import { METRIC_ORDER } from "../src/lib/metrics";
 import type { LiveData, LiveReading, LiveTop } from "../src/lib/live";
 
@@ -29,5 +30,7 @@ fs.writeFileSync(file, JSON.stringify(body));
 // The homepage's national lists (urgent care only), same rule as the build.
 const uc = getAllClinics().filter((x) => x.category === "urgent_care");
 const top: LiveTop = Object.fromEntries(METRIC_ORDER.map((m) => [m, topPosting(uc, m).map(toLiveRow)]));
+// The homepage's "longest right now" list (ClockwiseMD estimates only).
+top[longestKey("clockwise_range")] = longestPosting(uc, "clockwise_range").map(toLiveRow);
 fs.writeFileSync(path.join(dir, "live", "top.json"), JSON.stringify(top));
 console.log(`Wrote ${Object.keys(c).length} live readings (latest ${t}) to ${file} (${Math.round(fs.statSync(file).size / 1024)} KB)`);

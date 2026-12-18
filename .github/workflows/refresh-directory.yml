@@ -49,6 +49,10 @@ jobs:
       - name: Rebuild ClockwiseMD + CityMD rows
         run: npm run build-clinics -- "$RUNNER_TEMP/clockwise-groups"
 
+      # About a quarter of the group-page clinics a week: every check-in page is re-read about every 4 weeks.
+      - name: Re-check group-page clinics' check-in pages
+        run: npm run check-group-checkins -- --limit 400
+
       # Clinics in group feeds but on no group page: metadata + check-in page
       # for new ones and due re-checks (at most 450 check-in pages, 1.5 s apart).
       - name: Rebuild hidden-group ClockwiseMD rows
@@ -69,7 +73,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json src/data/clockwise-hidden.json
+          git add src/data/clinics-us.json src/data/active-groups.json src/data/clockwise-chains.json src/data/clockwise-hidden.json src/data/clockwise-checkins.json
           git commit -m "Weekly clinic directory refresh"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
