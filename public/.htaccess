@@ -4,6 +4,8 @@
 
 # ── Force HTTPS ──────────────────────────────────────────────────────────────
 RewriteEngine On
+# Certificate renewals (AutoSSL / Let's Encrypt) fetch over plain HTTP.
+RewriteRule ^\.well-known/ - [L]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
