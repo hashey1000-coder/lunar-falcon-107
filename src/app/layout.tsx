@@ -10,6 +10,7 @@ const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["l
 const body = Public_Sans({ variable: "--font-public-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  verification: { google: "wUcdkz52gU24-hqPBo-iLPVmDMw8DaYNFrZc0ZRP94I" },
   title: {
     default: `${SITE_NAME}: live urgent care wait times near you`,
     template: `%s | ${SITE_NAME}`,
