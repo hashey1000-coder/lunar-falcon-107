@@ -17,9 +17,11 @@ export const JUNK_GROUP = /(\b(demo|sandbox|test|training|template)\b|boot ?camp
  * or that can't be verified as the business they appear to be (gid 65 "Houston
  * Area Locations": unbranded "Urgent care – Baybrook" etc. whose check-in pages
  * carry a "20/20 Express" logo; no such business, address or phone could be
- * found, Dec 2026).
+ * found, Dec 2026), or that aren't urgent care despite a walk-in name (gid 262
+ * "MedStar Walk-in Wednesdays": a once-a-week walk-in session at rehab and
+ * family practice offices).
  */
-export const EXCLUDED_GROUPS = new Set([5, 65]);
+export const EXCLUDED_GROUPS = new Set([5, 65, 262]);
 /** Placeholder addresses/cities used by vendor training accounts. */
 export const JUNK_PLACE = /(\btest\b|snowman|memory ln|immediateville|north pole|yellow (dr|ln)|tencare ave|^1234 st\b)/i;
 /** A placeholder phone number such as 555-555-5555 or 888-888-8888. */

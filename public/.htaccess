@@ -13,6 +13,14 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.urgentwaits\.com$ [NC]
 RewriteRule ^ https://urgentwaits.com%{REQUEST_URI} [R=301,L]
 
+# ── Retired pages (410 Gone) ─────────────────────────────────────────────────
+# Clinics removed from the directory after their pages were deployed (the
+# upload never deletes files). Dec 2026: Elitecare League City is a
+# freestanding ER; MedStar Walk-in Wednesdays isn't urgent care.
+RewriteRule ^clinics/(elitecare\-league\-city\-tx|medstar\-health\-center\-at\-chevy\-chase\-md|medstar\-nrh\-rehab\-network\-harbor\-hospital\-sports\-medicine\-baltimore\-md|medstar\-union\-memorial\-hospital\-rehab\-and\-sports\-medicine\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-federal\-hill\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-good\-samaritan\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-stadium\-place\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-wilkens\-avenue\-baltimore\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-bethesda\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-hyattsville\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-silver\-spring\-md|medstar\-walk\-in\-wednesdays\-mmg\-family\-practice\-at\-camp\-springs\-md)/?$ - [G,L]
+RewriteRule ^brands/medstar-walk-in-wednesdays/?$ - [G,L]
+RewriteRule ^urgent-care/maryland/(baltimore|bethesda|camp-springs|chevy-chase|hyattsville)/?$ - [G,L]
+
 # ── Custom 404 ───────────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html
 

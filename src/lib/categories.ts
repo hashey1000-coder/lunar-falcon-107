@@ -21,8 +21,10 @@ const LAB = /\b(lab|labs|laboratory|laboratories|blood draw|phlebotomy|specimen|
 const OCC = /\b(occupational|occ ?med|occ ?health|worksite|employer services|work ?comp|workers'? comp|concentra|dot physicals?)\b/i;
 const ER = /\b(emergency room|emergency department|freestanding emergency|emergency center|emergency care center|emergency hospital)\b/i;
 const ER_ACRONYM = /(\bER\b|\bED\b|E\.R\.)/;
+/** Freestanding ERs whose ClockwiseMD listing doesn't say so ("Elitecare - League City" is Elitecare Emergency Hospital). */
+const KNOWN_ER = /\belitecare\b/i;
 const OTHER =
-  /\b(covid|testing|testing site|test site|vaccin\w*|flu shot|imaging|radiology|x-?ray only|physical therapy|chiropract\w*|dental|dentist|orthodont\w*|pharmacy|dermatology|primary care only|telehealth|telemedicine|virtual|video visits?|anywhere care|dmv|optometr\w*|eye care|hearing|ob\/?gyn|mammograph\w*|infusion|sleep center|weight loss|med ?spa|tattoo)\b/i;
+  /\b(covid|testing|testing site|test site|vaccin\w*|flu shot|imaging|radiology|x-?ray only|physical therapy|rehab|rehabilitation|sports medicine|chiropract\w*|dental|dentist|orthodont\w*|pharmacy|dermatology|primary care only|telehealth|telemedicine|virtual|video visits?|anywhere care|dmv|optometr\w*|eye care|hearing|ob\/?gyn|mammograph\w*|infusion|sleep center|weight loss|med ?spa|tattoo)\b/i;
 const URGENT = /\b(urgent|walk-?in|immediate care|express ?care|care ?now|prompt care|quick ?care|after ?hours|convenient care|minor (emergency|injury)|fast ?med|afc|medexpress|next ?care|ready ?care|first choice|patient first)\b/i;
 
 /**
@@ -34,6 +36,7 @@ export function classify(name: string, groupTitle: string): Category {
   for (const text of [name, groupTitle]) {
     if (VET.test(text)) return "vet";
   }
+  if (KNOWN_ER.test(name) || KNOWN_ER.test(groupTitle)) return "er";
   if (URGENT.test(name)) return "urgent_care";
   if (OCC.test(name)) return "occ_health";
   if (LAB.test(name)) return "lab";
