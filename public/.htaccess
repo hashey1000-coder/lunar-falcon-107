@@ -20,6 +20,11 @@ RewriteRule ^ https://urgentwaits.com%{REQUEST_URI} [R=301,L]
 RewriteRule ^clinics/(elitecare\-league\-city\-tx|medstar\-health\-center\-at\-chevy\-chase\-md|medstar\-nrh\-rehab\-network\-harbor\-hospital\-sports\-medicine\-baltimore\-md|medstar\-union\-memorial\-hospital\-rehab\-and\-sports\-medicine\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-federal\-hill\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-good\-samaritan\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-stadium\-place\-baltimore\-md|medstar\-walk\-in\-wednesdays\-medstar\-nrh\-rehab\-network\-wilkens\-avenue\-baltimore\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-bethesda\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-hyattsville\-md|medstar\-walk\-in\-wednesdays\-mmg\-at\-silver\-spring\-md|medstar\-walk\-in\-wednesdays\-mmg\-family\-practice\-at\-camp\-springs\-md)/?$ - [G,L]
 RewriteRule ^brands/medstar-walk-in-wednesdays/?$ - [G,L]
 RewriteRule ^urgent-care/maryland/(baltimore|bethesda|camp-springs|chevy-chase|hyattsville)/?$ - [G,L]
+# Dec 2026: CareNow virtual-care listings (no waiting room) removed; CityMD
+# Chelsea's city was misread as "Street New York".
+RewriteRule ^clinics/carenow-(georgia|virginia)-virtual-care-(ga|va)/?$ - [G,L]
+RewriteRule ^urgent-care/new-york/street-new-york/?$ - [G,L]
+RewriteRule ^clinics/citymd-chelsea-urgent-care-street-new-york-ny/?$ /clinics/citymd-chelsea-urgent-care-new-york-ny/ [R=301,L]
 
 # ── Custom 404 ───────────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html

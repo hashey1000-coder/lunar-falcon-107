@@ -52,17 +52,20 @@ export async function fetchCityMdWaits(): Promise<Record<string, number>> {
   return out;
 }
 
-/** "\r\n31-11 Steinway Street\r\nAstoria, NY 11103\r\n" → parts. */
+/**
+ * "\r\n31-11 Steinway Street\r\nAstoria, NY 11103\r\n" → parts. The last line is
+ * "City, ST 12345"; every line before it is street (CityMD sometimes breaks
+ * one street over two lines: "400 West 23rd\r\nStreet\r\nNew York, NY 10011").
+ */
 export function parseCityMdAddress(raw: string): { street: string; city: string; state: string; zip: string } | null {
   const lines = raw
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
   if (lines.length < 2) return null;
-  const rest = lines.slice(1).join(" ");
-  const m = rest.match(/^(.*?),?\s+([A-Z]{2}),?\s*(\d{5})/);
+  const m = lines[lines.length - 1].match(/^(.*?),?\s+([A-Z]{2}),?\s*(\d{5})/);
   if (!m) return null;
-  return { street: lines[0], city: m[1].trim(), state: m[2], zip: m[3] };
+  return { street: lines.slice(0, -1).join(" "), city: m[1].trim(), state: m[2], zip: m[3] };
 }
 
 function toMinutes(t: string): number | null {

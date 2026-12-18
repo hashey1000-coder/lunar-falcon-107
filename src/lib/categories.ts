@@ -21,6 +21,7 @@ const LAB = /\b(lab|labs|laboratory|laboratories|blood draw|phlebotomy|specimen|
 const OCC = /\b(occupational|occ ?med|occ ?health|worksite|employer services|work ?comp|workers'? comp|concentra|dot physicals?)\b/i;
 const ER = /\b(emergency room|emergency department|freestanding emergency|emergency center|emergency care center|emergency hospital)\b/i;
 const ER_ACRONYM = /(\bER\b|\bED\b|E\.R\.)/;
+const VIRTUAL = /\b(virtual|telehealth|telemedicine|video visits?)\b/i;
 /** Freestanding ERs whose ClockwiseMD listing doesn't say so ("Elitecare - League City" is Elitecare Emergency Hospital). */
 const KNOWN_ER = /\belitecare\b/i;
 const OTHER =
@@ -37,6 +38,8 @@ export function classify(name: string, groupTitle: string): Category {
     if (VET.test(text)) return "vet";
   }
   if (KNOWN_ER.test(name) || KNOWN_ER.test(groupTitle)) return "er";
+  // A virtual visit has no waiting room, whatever the brand name says ("CareNow - Georgia Virtual Care").
+  if (VIRTUAL.test(name)) return "other";
   if (URGENT.test(name)) return "urgent_care";
   if (OCC.test(name)) return "occ_health";
   if (LAB.test(name)) return "lab";
