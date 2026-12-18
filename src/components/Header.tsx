@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SITE_NAME } from "@/lib/site";
 
 const NAV_ITEMS = [
@@ -15,6 +15,12 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
   return (
     <header className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
       <div className="bg-rose-700 text-white text-xs sm:text-sm text-center py-1.5 px-4">

@@ -62,7 +62,7 @@ export default function HomePage() {
     <div className="space-y-16 pb-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <section className="relative overflow-hidden border-b border-line bg-gradient-to-br from-brand-soft via-paper to-accent-soft/60">
+      <section className="relative border-b border-line bg-gradient-to-br from-brand-soft via-paper to-accent-soft/60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid gap-10 lg:grid-cols-[1.3fr_1fr] items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-line px-3 py-1 text-xs font-semibold text-brand">

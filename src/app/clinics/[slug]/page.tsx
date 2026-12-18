@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageAlternates, SITE_URL } from "@/lib/site";
-import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait, clinicWaitText, toLiveRow } from "@/lib/data/clinics";
+import { getAllClinics, getClinicBySlug, getClinicReadings, getHourly, getNearby, getCity, hasWait, clinicWaitText, toLiveRow, getBrandBySlug } from "@/lib/data/clinics";
 import { STATE_BY_CODE } from "@/lib/states";
 import { clinicMetric, isCountMetric, METRICS } from "@/lib/metrics";
 import { CATEGORY_LABEL } from "@/lib/categories";
@@ -184,7 +184,7 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
         <h1 className="mt-3 text-3xl md:text-4xl font-bold">{c.name}</h1>
         <p className="mt-1 text-ink/65">
           {CATEGORY_LABEL[c.category]} · {c.city}, {state.name}
-          {c.brand_name && c.brand_slug && !c.name.toLowerCase().startsWith(c.brand_name.toLowerCase()) ? (
+          {c.brand_name && c.brand_slug && getBrandBySlug(c.brand_slug) && !c.name.toLowerCase().startsWith(c.brand_name.toLowerCase()) ? (
             <>
               {" "}· Part of{" "}
               <Link href={`/brands/${c.brand_slug}/`} className="link">
