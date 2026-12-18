@@ -2,7 +2,7 @@
 
 Live urgent care wait estimates for US clinics, taken from each clinic's own online check-in system or its health system's MyChart On My Way page, plus a separate emergency-vet section. Next.js 16 static export (`out/`), SQLite (`data/ucwaits.db`, not committed).
 
-Site URL: `https://urgentwaits.com` (set in `src/lib/site.ts`). Code at github.com/hashey1000-coder/lunar-falcon-107 (public). Not deployed: both workflows disabled until the domain and cPanel secrets exist.
+Site URL: `https://urgentwaits.com` (set in `src/lib/site.ts`). Code at github.com/hashey1000-coder/lunar-falcon-107 (public). Live at https://urgentwaits.com since 2026-12-18 (juliaspl cPanel, ~/urgentwaits.com/).
 
 ## Sources
 
