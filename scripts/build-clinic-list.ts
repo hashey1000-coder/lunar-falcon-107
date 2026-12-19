@@ -214,7 +214,7 @@ async function main() {
   try {
     const locs = await fetchCityMdLocations();
     for (const l of locs) {
-      const a = parseCityMdAddress(l.address);
+      const a = parseCityMdAddress(decodeEntities(l.address));
       const lat = Number(l.latitude);
       const lng = Number(l.longitude);
       if (!a || !normalizeState(a.state) || !Number.isFinite(lat) || !Number.isFinite(lng)) {
