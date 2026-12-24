@@ -33,7 +33,8 @@ export interface Clinic {
   wait_metric: string | null;
 }
 
-export type Status = "open" | "closed" | "unavailable" | "hidden";
+/** past_closing: a wait is posted, but it would end after the clinic closes, so its minutes aren't shown. */
+export type Status = "open" | "closed" | "unavailable" | "hidden" | "past_closing";
 
 export interface ClinicWithWait extends Clinic {
   metric: string | null;
@@ -127,6 +128,8 @@ export function statusText(c: WaitFields): string {
       return "Closed now";
     case "hidden":
       return "Wait not published";
+    case "past_closing":
+      return "Posted wait runs past closing";
     case "unavailable":
       return "No wait posted right now";
     default:

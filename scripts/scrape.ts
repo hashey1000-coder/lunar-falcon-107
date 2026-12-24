@@ -24,9 +24,9 @@
  */
 import { getDb } from "../src/lib/db";
 import { seed } from "./seed";
-import { makeRecorder, type Reading } from "../src/lib/scrape/record";
+import { makeRecorder, relabelPastClosing, type Reading } from "../src/lib/scrape/record";
 import { fetchGroup, readState } from "../src/lib/scrape/clockwise";
-import { fetchHospitalWaits, fetchGroupWaits, feedAsWaits, readApiWaits, inQuietHours, ClockwiseApiError, type ClockwiseChain, type GroupFeedHospital } from "../src/lib/scrape/clockwise-api";
+import { fetchHospital, fetchHospitalWaits, fetchGroupWaits, feedAsWaits, readApiWaits, inQuietHours, ClockwiseApiError, type ClockwiseChain, type GroupFeedHospital } from "../src/lib/scrape/clockwise-api";
 import { fetchCityMdLocations, fetchCityMdWaits, cityMdStatus, todaysHours, CITYMD_TZ } from "../src/lib/scrape/citymd";
 import { openOmw, fetchOmwDepartments, collectDepartments, readOmwState, OmwHttpError, type OmwOrg } from "../src/lib/scrape/epic";
 import { fetchPmpLocations, readPmpState } from "../src/lib/scrape/pmp";
@@ -42,6 +42,10 @@ import hiddenJson from "../src/data/clockwise-hidden.json";
 import type { DirectoryClinic } from "./build-clinic-list";
 
 const MIN_INTERVAL_MS = 1000;
+/** Feed clinics come without hours: look them up when the wait is at least this long. */
+const HOURS_CHECK_MINUTES = 60;
+/** Most hours lookups in one round (longest waits first). */
+const MAX_HOURS_CHECKS = 150;
 
 type ClinicRow = { id: string; source: string; source_id: string; tz: string; wait_metric: string | null };
 
@@ -63,6 +67,11 @@ async function main() {
   console.log(`  Directory: ${s.clinics} clinics, ${s.brands} brands${s.removed ? `, removed ${s.removed}` : ""}`);
 
   const db = getDb();
+  // Once per database: apply the closing-time rule to the readings already kept.
+  if ((db.pragma("user_version", { simple: true }) as number) < 1) {
+    console.log(`  Closing-time rule: ${relabelPastClosing(db)} earlier readings relabelled`);
+    db.pragma("user_version = 1");
+  }
   const rec = makeRecorder(db);
   const clinics = db.prepare("SELECT id, source, source_id, tz, wait_metric FROM clinics").all() as ClinicRow[];
   const bySource = (src: string) => new Map(clinics.filter((c) => c.source === src).map((c) => [c.source_id, c]));
@@ -150,6 +159,22 @@ async function main() {
         n++;
       } else if (res.reason) errors.push(`${c.id}: ${res.reason}`);
     };
+    // Hours we already looked up today (kept on the clinic's latest reading).
+    const day = (tz: string, at: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(at);
+    const knownHours = new Map(
+      (db.prepare("SELECT clinic_id, hours_text, scraped_at FROM latest WHERE hours_text IS NOT NULL").all() as { clinic_id: string; hours_text: string; scraped_at: string }[]).map((r) => [r.clinic_id, r]),
+    );
+    const hoursToday = (c: ClinicRow) => {
+      const k = knownHours.get(c.id);
+      return k && day(c.tz, new Date(k.scraped_at.replace(" ", "T") + "Z")) === day(c.tz, new Date()) ? k.hours_text : null;
+    };
+    // Long waits with no hours yet: recorded after the feeds, once we've asked for the hours.
+    const needHours: { c: ClinicRow; st: ReturnType<typeof readApiWaits> }[] = [];
+    const putWait = (c: ClinicRow, st: ReturnType<typeof readApiWaits>) => {
+      if (done.has(c.id)) return;
+      if (st.status === "open" && !st.hours && clinicMetric(c) === "clockwise_range" && (st.low ?? 0) >= HOURS_CHECK_MINUTES) needHours.push({ c, st });
+      else put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+    };
     const closed = { status: "closed" as const, waitLow: null, waitHigh: null, queueLength: null, hoursText: null };
     // Feeds that carry only chain clinics can be skipped while every clinic of the chain is quiet.
     const feedGroupsWithRows = new Set(feedRowGid.values());
@@ -182,21 +207,24 @@ async function main() {
             quietN++;
             continue;
           }
-          const st = readApiWaits(feedAsWaits(h), null);
+          const st = readApiWaits(feedAsWaits(h), hoursToday(c));
           // The clinic's check-in page stopped showing its wait: don't publish the feed's figure.
           if (hidden.checks[c.source_id]?.[0] === "listed-not-shown") {
             put(c, { status: st.status === "open" ? "hidden" : st.status, waitLow: null, waitHigh: null, queueLength: null, hoursText: null });
             continue;
           }
-          put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+          putWait(c, st);
         }
       })();
     }
 
+    // Clinics waiting for their hours count as read, so step 2 doesn't ask again.
+    const queued = new Set(needHours.map((x) => x.c.id));
+
     // 2. Chain-site clinics no feed carried: one request each (quiet hours: closed, no request).
     let single = 0;
     for (const c of chainClinics) {
-      if (done.has(c.id)) continue;
+      if (done.has(c.id) || queued.has(c.id)) continue;
       if (quiet(c)) {
         put(c, closed);
         quietN++;
@@ -206,15 +234,36 @@ async function main() {
       try {
         const w = await pace(() => fetchHospitalWaits(c.source_id));
         single++;
-        const st = readApiWaits(w, null);
-        put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: st.hours });
+        const st = readApiWaits(w, hoursToday(c));
+        putWait(c, st);
       } catch (e) {
         if (e instanceof ClockwiseApiError && e.status === 429) {
           errors.push(`${c.id}: 429 rate limited — stopping the ClockwiseMD API for this round`);
+          stopped = true;
           break;
         }
         errors.push(`${c.id}: ${(e as Error).message}`);
       }
+    }
+
+    // 3. Today's hours for the long waits, so a wait that runs past closing is caught.
+    let lookups = 0;
+    needHours.sort((a, b) => (b.st.low ?? 0) - (a.st.low ?? 0));
+    for (const { c, st } of needHours) {
+      if (done.has(c.id)) continue;
+      let hours: string | null = null;
+      if (!stopped && lookups < MAX_HOURS_CHECKS) {
+        lookups++;
+        try {
+          const h = (await pace(() => fetchHospital(c.source_id))).todays_business_hours?.trim() ?? "";
+          // "Closed" next to a live wait means the hours aren't set up (see readState).
+          hours = h && !/^closed$/i.test(h) ? h : null;
+        } catch (e) {
+          if (e instanceof ClockwiseApiError && e.status === 429) stopped = true;
+          errors.push(`${c.id} hours: ${(e as Error).message}`);
+        }
+      }
+      put(c, { status: st.status, waitLow: st.low, waitHigh: st.high, queueLength: st.queue, hoursText: hours });
     }
     const missing = list.length - done.size;
     return {
@@ -225,7 +274,7 @@ async function main() {
       requests: pace.count,
       seconds: (Date.now() - ts) / 1000,
       message: [
-        `${list.length} clinics (${feedRowGid.size} hidden-group, ${chainClinics.length} chain-site); ${feeds} group feeds, ${single} single-clinic reads, ${quietN} in quiet hours`,
+        `${list.length} clinics (${feedRowGid.size} hidden-group, ${chainClinics.length} chain-site); ${feeds} group feeds, ${single} single-clinic reads, ${lookups} hours lookups, ${quietN} in quiet hours`,
         ...(missing ? [`${missing} clinics not found in any feed`] : []),
         ...errors,
       ]

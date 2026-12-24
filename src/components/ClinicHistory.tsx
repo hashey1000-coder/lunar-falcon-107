@@ -11,7 +11,7 @@ function clock(dateStr: string, tz: string): string {
   return new Date(iso).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: tz });
 }
 
-const STATUS: Record<string, string> = { closed: "Closed", unavailable: "Nothing posted", hidden: "Not published" };
+const STATUS: Record<string, string> = { closed: "Closed", unavailable: "Nothing posted", hidden: "Not published", past_closing: "Past closing" };
 
 /** The reading's figure as one number: the middle of the posted range, or the number in line. */
 function value(r: WaitReading, count: boolean): number | null {
@@ -56,7 +56,7 @@ export function ClinicHistory({ readings, tz, showQueue, countMetric = false }: 
                 <td className="py-2 pl-3 text-right font-medium tabular-nums">
                   {r.status === "open" ? waitText(r.metric, r.wait_low, r.wait_high, r.wait_text, r.queue_length) : <span className="text-ink/45 font-normal">{STATUS[r.status] ?? "—"}</span>}
                 </td>
-                {showQueue && <td className="py-2 pl-3 text-right text-ink/70 tabular-nums">{r.status === "open" ? (r.queue_length ?? "—") : "—"}</td>}
+                {showQueue && <td className="py-2 pl-3 text-right text-ink/70 tabular-nums">{r.status === "open" || r.status === "past_closing" ? (r.queue_length ?? "—") : "—"}</td>}
                 <td className={`py-2 pl-3 text-right tabular-nums whitespace-nowrap ${deltas[i] === null || Math.round(deltas[i]!) === 0 ? "text-ink/45" : deltas[i]! > 0 ? "text-rose-700" : "text-emerald-700"}`}>
                   {deltas[i] === null ? "—" : change(deltas[i]!, countMetric)}
                 </td>

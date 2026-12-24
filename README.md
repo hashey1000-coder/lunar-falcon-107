@@ -38,6 +38,10 @@ The metrics are never ranked together: tables split by metric and "shortest" lis
 - EDs (`IsEDDep`), labs, imaging and virtual queues are dropped; `WaitTimeFormat` 3 ("patients currently waiting") is not a time: it is published only for orgs marked `"metric": "patients_in_line"`, as a count.
 - Discovery was a polite probe (at most 2 requests per host, ≥3 s apart, stop on 403/429). Many large systems were not found at guessed MyChart hostnames, so the list is not exhaustive.
 
+### Waits that run past closing
+
+ClockwiseMD works the wait out from the queue and doesn't stop at closing time ("504 - 519" at 10 AM, closing 5 PM). When the low end of a posted wait is later than today's published closing time, `record.ts` stores status `past_closing` with no minutes (rule and hours parsing: `src/lib/scrape/closing.ts`), so it is left out of rankings, averages and charts and the page says "Posted wait runs past closing". Group feeds carry no hours, so the scrape asks `/v1/hospitals/{id}` for `todays_business_hours` when a feed wait is 60+ minutes (once per clinic per day, at most 150 a round). Without a published closing time the wait is shown as posted. `npm test` covers the rule.
+
 ## Scripts
 
 - `npm run build-clinics -- <crawl-dir>` — rebuild the directory from a crawl of ClockwiseMD group pages (`{gid}.json` files, `{gid, title, hospitals}`) plus a live fetch of CityMD's location list. Writes `src/data/clinics-us.json` (published clinics: urgent care + vet) and `src/data/active-groups.json` (the smallest set of groups whose pages cover every published clinic), and `data/directory-all.json` (every classified clinic, for inspection; not committed). Prints counts by category and state.

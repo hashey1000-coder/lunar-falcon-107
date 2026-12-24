@@ -1,6 +1,7 @@
 import type Database from "better-sqlite3";
 import { isCountMetric, type MetricType } from "../metrics";
 import type { Status } from "../data/clinics";
+import { runsPastClosing } from "./closing";
 
 /** Waits above 12 hours are treated as a source glitch and not stored. */
 export const PLAUSIBLE_MAX_MINUTES = 12 * 60;
@@ -19,7 +20,7 @@ export interface Reading {
 }
 
 export interface Recorder {
-  record(r: Reading, tz: string): { inserted: boolean; reason?: string };
+  record(r: Reading, tz: string, at?: Date): { inserted: boolean; reason?: string };
 }
 
 function localHour(tz: string, at: Date): number {
@@ -45,7 +46,13 @@ export function makeRecorder(db: Database.Database): Recorder {
   );
 
   return {
-    record(r, tz) {
+    record(input, tz, now = new Date()) {
+      // A wait that ends after the clinic closes can't happen: keep the reading
+      // and the number in line, but not the minutes. Checked before the 12-hour
+      // limit, which skips the reading and so leaves the previous one showing.
+      const past =
+        input.status === "open" && !isCountMetric(input.metric) && runsPastClosing(input.waitLow ?? input.waitHigh, input.hoursText, tz, now);
+      const r: Reading = past ? { ...input, status: "past_closing", waitLow: null, waitHigh: null } : input;
       let { waitLow, waitHigh } = r;
       for (const v of [waitLow, waitHigh]) {
         if (v !== null && (!Number.isFinite(v) || v < 0)) return { inserted: false, reason: `invalid wait ${v}` };
@@ -67,7 +74,6 @@ export function makeRecorder(db: Database.Database): Recorder {
         waitHigh = null;
       }
       const text = status === "open" ? (r.waitText ?? null) : null;
-      const now = new Date();
       const ts = now.toISOString().replace("T", " ").slice(0, 19);
       ins.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
       latest.run(r.clinicId, r.metric, status, waitLow, waitHigh, q, r.hoursText, text, ts);
@@ -80,4 +86,34 @@ export function makeRecorder(db: Database.Database): Recorder {
       return { inserted: true };
     },
   };
+}
+
+/**
+ * Applies the closing-time rule to readings recorded before it existed: their
+ * minutes are removed and taken back out of the hour-of-day averages. Changed
+ * rows are no longer "open", so running it again changes nothing. Returns the
+ * number of readings changed.
+ */
+export function relabelPastClosing(db: Database.Database): number {
+  const rows = db
+    .prepare(
+      `SELECT r.id, r.clinic_id, r.metric, r.wait_low, r.wait_high, r.hours_text, r.scraped_at, c.tz
+       FROM wait_readings r JOIN clinics c ON c.id = r.clinic_id
+       WHERE r.status = 'open' AND r.hours_text IS NOT NULL AND COALESCE(r.wait_low, r.wait_high) > 0`
+    )
+    .all() as { id: number; clinic_id: string; metric: MetricType; wait_low: number | null; wait_high: number | null; hours_text: string; scraped_at: string; tz: string }[];
+  const reading = db.prepare("UPDATE wait_readings SET status = 'past_closing', wait_low = NULL, wait_high = NULL, wait_text = NULL WHERE id = ?");
+  const hourly = db.prepare("UPDATE hourly_stats SET n = n - 1, sum_mid = sum_mid - ? WHERE clinic_id = ? AND hour = ?");
+  let changed = 0;
+  db.transaction(() => {
+    for (const r of rows) {
+      const at = new Date(r.scraped_at.replace(" ", "T") + "Z");
+      if (isCountMetric(r.metric) || !runsPastClosing(r.wait_low ?? r.wait_high, r.hours_text, r.tz, at)) continue;
+      reading.run(r.id);
+      hourly.run(((r.wait_low ?? r.wait_high)! + (r.wait_high ?? r.wait_low)!) / 2, r.clinic_id, localHour(r.tz, at));
+      changed++;
+    }
+    db.prepare("DELETE FROM hourly_stats WHERE n <= 0").run();
+  })();
+  return changed;
 }

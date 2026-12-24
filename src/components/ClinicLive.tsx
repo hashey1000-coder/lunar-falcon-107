@@ -23,6 +23,8 @@ export function ClinicLiveStatus({ c: built }: { c: LiveClinic }) {
         <p className="text-sm text-ink/70 max-w-2xl">
           {c.fresh && c.status === "closed"
             ? "The clinic's own system or website shows it as closed right now."
+            : c.fresh && c.status === "past_closing"
+              ? "The clinic's system is posting a wait that would end after today's closing time, so we don't show it as a wait. The clinic may be very busy, or may have stopped taking patients for today: call before you go."
             : c.fresh
               ? `${statusText(c)}: the clinic isn't publishing an estimate at the moment (it may be closed, at capacity, or have online check-in switched off).`
               : "We don't have a recent reading for this clinic. Call the clinic or check its own website."}
@@ -40,7 +42,7 @@ export function ClinicLiveFacts({ c: built, showQueue }: { c: LiveClinic; showQu
       {showQueue && (
         <div>
           <dt className="text-ink/55">Patients in line</dt>
-          <dd className="font-semibold">{c.fresh && c.status === "open" && c.queue_length !== null ? c.queue_length : "—"}</dd>
+          <dd className="font-semibold">{c.fresh && (c.status === "open" || c.status === "past_closing") && c.queue_length !== null ? c.queue_length : "—"}</dd>
         </div>
       )}
       <div>

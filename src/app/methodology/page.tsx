@@ -122,6 +122,12 @@ export default function MethodologyPage() {
       <h2>Checks</h2>
       <ul>
         <li>Waits below zero or above {PLAUSIBLE_MAX_MINUTES / 60} hours are rejected as source errors.</li>
+        <li>
+          Check-in systems work a wait out from the number of people in line and can keep counting past closing time. When
+          even the low end of a posted wait would end after the clinic&apos;s published closing time today, we say so
+          instead of showing the minutes, and leave it out of rankings and averages. We can only check this where the
+          clinic&apos;s hours are published.
+        </li>
         <li>A reading more than two hours old is not shown as current.</li>
         <li>When a clinic isn&apos;t posting an estimate, we say so instead of showing an old number.</li>
         <li>An Exer patient count whose own timestamp is more than 90 minutes old is not used.</li>

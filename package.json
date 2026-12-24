@@ -8,6 +8,7 @@
     "build": "next build && tsx scripts/export-live.ts",
     "start": "next start",
     "lint": "eslint",
+    "test": "tsx --test src/lib/scrape/closing.test.ts",
     "scrape": "NODE_OPTIONS=--max-http-header-size=65536 tsx scripts/scrape.ts",
     "build-clinics": "tsx scripts/build-clinic-list.ts",
     "build-hidden-clinics": "tsx scripts/build-hidden-list.ts",

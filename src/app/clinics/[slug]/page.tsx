@@ -99,6 +99,8 @@ export default async function ClinicPage({ params }: { params: Promise<{ slug: s
       question: `What is the ${isCount ? "line" : "wait"} at ${c.name} right now?`,
       answer: builtNow
         ? `When we last checked${checkedAt ? ` (${checkedAt})` : ""}, ${c.name} was posting ${clinicWaitText(c)}. This page updates about every 30 minutes, and the figure at the top is the latest one. ${isCount ? "It is a head count, not a time." : "It is the clinic's own estimate, not a promise."}`
+        : c.fresh && c.status === "past_closing"
+          ? `When we last checked${checkedAt ? ` (${checkedAt})` : ""}, the wait ${c.name} was posting would have ended after today's closing time, so we don't show it as a wait. The clinic may be very busy, or may have stopped taking patients for today: call before you go. The top of this page shows the latest reading, updated about every 30 minutes.`
         : `${c.name} wasn't posting a figure when we last checked${checkedAt ? ` (${checkedAt})` : ""}: it may have been closed, or not publishing at that moment. The top of this page shows the latest reading, updated about every 30 minutes.`,
     },
     { question: `What are ${c.name}'s hours?`, answer: hoursAnswer },
