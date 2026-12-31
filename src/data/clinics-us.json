@@ -13001,6 +13001,32 @@
   "metric": "patients_in_line"
  },
  {
+  "id": "cw-16838",
+  "source": "clockwise",
+  "sourceId": "16838",
+  "gid": 3552,
+  "name": "CareNow - Dunvale Road",
+  "slug": "carenow-dunvale-road-houston-tx",
+  "category": "urgent_care",
+  "brand": {
+   "name": "CareNow Urgent Care - Houston",
+   "slug": "carenow-urgent-care-houston"
+  },
+  "address": "2727 Dunvale Road, Unit D",
+  "city": "Houston",
+  "citySlug": "houston",
+  "state": "TX",
+  "zip": "77063",
+  "phone": "(713) 830-2500",
+  "lat": 29.7354809,
+  "lng": -95.5122176,
+  "tz": "America/Chicago",
+  "checkinUrl": "https://www.clockwisemd.com/hospitals/16838/visits/new",
+  "website": null,
+  "weeklyHours": null,
+  "metric": "patients_in_line"
+ },
+ {
   "id": "cw-13409",
   "source": "clockwise",
   "sourceId": "13409",
@@ -18506,6 +18532,32 @@
   "lng": -76.8320603,
   "tz": "America/New_York",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/15520/visits/new",
+  "website": null,
+  "weeklyHours": null,
+  "metric": "patients_in_line"
+ },
+ {
+  "id": "cw-20924",
+  "source": "clockwise",
+  "sourceId": "20924",
+  "gid": 1059,
+  "name": "Carolina QuickCare - Harrisburg",
+  "slug": "carolina-quickcare-harrisburg-nc",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Carolina QuickCare",
+   "slug": "carolina-quickcare"
+  },
+  "address": "4650 State Highway 49 S",
+  "city": "Harrisburg",
+  "citySlug": "harrisburg",
+  "state": "NC",
+  "zip": "28075",
+  "phone": "(910) 828-1131",
+  "lat": 35.3219913,
+  "lng": -80.65431579999999,
+  "tz": "America/New_York",
+  "checkinUrl": "https://www.clockwisemd.com/hospitals/20924/visits/new",
   "website": null,
   "weeklyHours": null,
   "metric": "patients_in_line"
@@ -38999,11 +39051,11 @@
   "website": "https://fastpacehealth.com/location/rockwood/",
   "weeklyHours": {
    "sunday": "Closed",
-   "monday": "8:00 am - 6:00 pm",
-   "tuesday": "8:00 am - 6:00 pm",
+   "monday": "8:00 am - 5:30 pm",
+   "tuesday": "8:00 am - 5:30 pm",
    "wednesday": "Closed",
-   "thursday": "8:00 am - 6:00 pm",
-   "friday": "8:00 am - 6:00 pm",
+   "thursday": "8:00 am - 5:30 pm",
+   "friday": "8:00 am - 5:30 pm",
    "saturday": "Closed"
   }
  },
@@ -47485,7 +47537,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19345/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19342",
@@ -47510,7 +47563,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19342/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19343",
@@ -47535,7 +47589,34 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19343/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
+ },
+ {
+  "id": "cw-20167",
+  "source": "clockwise",
+  "sourceId": "20167",
+  "gid": 6025,
+  "name": "Greater Mobile Urgent Care – GMUC of Tillman's Corner",
+  "slug": "greater-mobile-urgent-care-gmuc-of-tillmans-corner-al",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Greater Mobile Urgent Care",
+   "slug": "greater-mobile-urgent-care"
+  },
+  "address": "5100 Rangeline Service Road N",
+  "city": "Mobile",
+  "citySlug": "mobile",
+  "state": "AL",
+  "zip": "36619",
+  "phone": "(251) 266-4944",
+  "lat": 30.5978209,
+  "lng": -88.1627566,
+  "tz": "America/Chicago",
+  "checkinUrl": "https://www.clockwisemd.com/hospitals/20167/visits/new",
+  "website": null,
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19307",
@@ -47560,7 +47641,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19307/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-19344",
@@ -47585,7 +47667,8 @@
   "tz": "America/Chicago",
   "checkinUrl": "https://www.clockwisemd.com/hospitals/19344/visits/new",
   "website": null,
-  "weeklyHours": null
+  "weeklyHours": null,
+  "metric": "patients_in_line"
  },
  {
   "id": "cw-4611",
@@ -49821,6 +49904,181 @@
   "weeklyHours": null
  },
  {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-airport-beltway",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-airport-beltway",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Airport Beltway",
+  "slug": "jeffexpress-urgent-care-airport-beltway-hazle-township-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "384 Airport Rd",
+  "city": "Hazle Township",
+  "citySlug": "hazle-township",
+  "state": "PA",
+  "zip": "18202",
+  "phone": "(570) 501-7700",
+  "lat": 40.9919,
+  "lng": -76.00231,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-airport-road",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-airport-road",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Airport Road",
+  "slug": "jeffexpress-urgent-care-airport-road-allentown-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "1791 Airport Road",
+  "city": "Allentown",
+  "citySlug": "allentown",
+  "state": "PA",
+  "zip": "18109",
+  "phone": "(484) 658-3010",
+  "lat": 40.637132,
+  "lng": -75.435088,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-bangor",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-bangor",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Bangor",
+  "slug": "jeffexpress-urgent-care-bangor-pen-argyl-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "1337 Blue Valley Dr, Ste 8",
+  "city": "Pen Argyl",
+  "citySlug": "pen-argyl",
+  "state": "PA",
+  "zip": "18072",
+  "phone": "(610) 654-1200",
+  "lat": 40.87444,
+  "lng": -75.23462,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-bethlehem-township",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-bethlehem-township",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Bethlehem Township",
+  "slug": "jeffexpress-urgent-care-bethlehem-township-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "2101 Emrick Blvd, Ste 101",
+  "city": "Bethlehem",
+  "citySlug": "bethlehem",
+  "state": "PA",
+  "zip": "18020",
+  "phone": "(484) 895-3360",
+  "lat": 40.65167,
+  "lng": -75.29185,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-cedar-crest",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-cedar-crest",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Cedar Crest",
+  "slug": "jeffexpress-urgent-care-cedar-crest-allentown-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "1101 S Cedar Crest Blvd",
+  "city": "Allentown",
+  "citySlug": "allentown",
+  "state": "PA",
+  "zip": "18103",
+  "phone": "(484) 240-4073",
+  "lat": 40.57285,
+  "lng": -75.51914,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-easton",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-easton",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Easton",
+  "slug": "jeffexpress-urgent-care-easton-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "2401 Northampton St",
+  "city": "Easton",
+  "citySlug": "easton",
+  "state": "PA",
+  "zip": "18045",
+  "phone": "(484) 591-7430",
+  "lat": 40.68776,
+  "lng": -75.24968,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-fogelsville",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-fogelsville",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Fogelsville",
+  "slug": "jeffexpress-urgent-care-fogelsville-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "1431 Nursery St, Ste 101b",
+  "city": "Fogelsville",
+  "citySlug": "fogelsville",
+  "state": "PA",
+  "zip": "18051",
+  "phone": "(484) 273-4343",
+  "lat": 40.59286,
+  "lng": -75.6313,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
   "id": "epic-jeffersonlv-jeffexpress-urgent-care-lehighton",
   "source": "epic",
   "sourceId": "jeffersonlv:jeffexpress-urgent-care-lehighton",
@@ -49840,6 +50098,306 @@
   "phone": "(484) 224-9300",
   "lat": 40.81631,
   "lng": -75.73164,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-macarthur-road",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-macarthur-road",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - MacArthur Road",
+  "slug": "jeffexpress-urgent-care-macarthur-road-whitehall-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "2741 Macarthur Road",
+  "city": "Whitehall",
+  "citySlug": "whitehall",
+  "state": "PA",
+  "zip": "18052",
+  "phone": "(610) 403-6000",
+  "lat": 40.647122,
+  "lng": -75.494723,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-middle-smithfield",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-middle-smithfield",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Middle Smithfield",
+  "slug": "jeffexpress-urgent-care-middle-smithfield-east-stroudsburg-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "4541 Milford Rd",
+  "city": "East Stroudsburg",
+  "citySlug": "east-stroudsburg",
+  "state": "PA",
+  "zip": "18302",
+  "phone": "(570) 395-2530",
+  "lat": 41.0492,
+  "lng": -75.11147,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-moselem-springs",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-moselem-springs",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Moselem Springs",
+  "slug": "jeffexpress-urgent-care-moselem-springs-fleetwood-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "14351 Kutztown Road",
+  "city": "Fleetwood",
+  "citySlug": "fleetwood",
+  "state": "PA",
+  "zip": "19522",
+  "phone": "(610) 944-8800",
+  "lat": 40.487362,
+  "lng": -75.837942,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-palmer-township",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-palmer-township",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Palmer Township",
+  "slug": "jeffexpress-urgent-care-palmer-township-easton-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "3701 Corriere Rd, Ste 14",
+  "city": "Easton",
+  "citySlug": "easton",
+  "state": "PA",
+  "zip": "18045",
+  "phone": "(484) 591-7010",
+  "lat": 40.71234,
+  "lng": -75.2836,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-palmerton",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-palmerton",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Palmerton",
+  "slug": "jeffexpress-urgent-care-palmerton-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "528 Delaware Ave",
+  "city": "Palmerton",
+  "citySlug": "palmerton",
+  "state": "PA",
+  "zip": "18071",
+  "phone": "(610) 900-4950",
+  "lat": 40.80387,
+  "lng": -75.60348,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-pennsburg",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-pennsburg",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Pennsburg",
+  "slug": "jeffexpress-urgent-care-pennsburg-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "101 W 7th St",
+  "city": "Pennsburg",
+  "citySlug": "pennsburg",
+  "state": "PA",
+  "zip": "18073",
+  "phone": "(484) 763-5440",
+  "lat": 40.39285,
+  "lng": -75.49555,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-pocono",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-pocono",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Pocono",
+  "slug": "jeffexpress-urgent-care-pocono-east-stroudsburg-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "200 East Brown Street",
+  "city": "East Stroudsburg",
+  "citySlug": "east-stroudsburg",
+  "state": "PA",
+  "zip": "18301",
+  "phone": "(570) 476-3700",
+  "lat": 40.99269,
+  "lng": -75.17575,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-richland-township",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-richland-township",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Richland Township",
+  "slug": "jeffexpress-urgent-care-richland-township-quakertown-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "320 W Pumping Station Rd, Ste 3",
+  "city": "Quakertown",
+  "citySlug": "quakertown",
+  "state": "PA",
+  "zip": "18951",
+  "phone": "(215) 529-4267",
+  "lat": 40.45822,
+  "lng": -75.36842,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-schuylkill-medical-plaza",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-schuylkill-medical-plaza",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Schuylkill Medical Plaza",
+  "slug": "jeffexpress-urgent-care-schuylkill-medical-plaza-pottsville-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "200 Schuylkill Medical Plz, Ste 200",
+  "city": "Pottsville",
+  "citySlug": "pottsville",
+  "state": "PA",
+  "zip": "17901",
+  "phone": "(570) 621-9200",
+  "lat": 40.68214,
+  "lng": -76.18822,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-tobyhanna",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-tobyhanna",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Tobyhanna",
+  "slug": "jeffexpress-urgent-care-tobyhanna-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "100 Community Drive, Ste 102",
+  "city": "Tobyhanna",
+  "citySlug": "tobyhanna",
+  "state": "PA",
+  "zip": "18466",
+  "phone": "(570) 839-1400",
+  "lat": 41.14748,
+  "lng": -75.37334,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-tower-place",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-tower-place",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - Tower Place",
+  "slug": "jeffexpress-urgent-care-tower-place-bethlehem-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "1490 8th Ave, Ste 130",
+  "city": "Bethlehem",
+  "citySlug": "bethlehem",
+  "state": "PA",
+  "zip": "18018",
+  "phone": "(484) 884-8146",
+  "lat": 40.63361,
+  "lng": -75.39539,
+  "tz": "America/New_York",
+  "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
+  "id": "epic-jeffersonlv-jeffexpress-urgent-care-west-end",
+  "source": "epic",
+  "sourceId": "jeffersonlv:jeffexpress-urgent-care-west-end",
+  "gid": null,
+  "name": "JeffExpress Urgent Care - West End",
+  "slug": "jeffexpress-urgent-care-west-end-brodheadsville-pa",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Jefferson Health (Lehigh Valley)",
+   "slug": "jefferson-health-lehigh-valley"
+  },
+  "address": "120 Burrus Blvd",
+  "city": "Brodheadsville",
+  "citySlug": "brodheadsville",
+  "state": "PA",
+  "zip": "18322",
+  "phone": "(570) 992-7777",
+  "lat": 40.927278,
+  "lng": -75.385576,
   "tz": "America/New_York",
   "checkinUrl": "https://my.lvhn.org/MyChart/scheduling/onmyway",
   "website": null,
@@ -64173,6 +64731,31 @@
   "weeklyHours": null
  },
  {
+  "id": "epic-advocate-pediatrust-immediate-care-libertyville",
+  "source": "epic",
+  "sourceId": "advocate:pediatrust-immediate-care-libertyville",
+  "gid": null,
+  "name": "PediaTrust Immediate Care - Libertyville",
+  "slug": "pediatrust-immediate-care-libertyville-il",
+  "category": "urgent_care",
+  "brand": {
+   "name": "Advocate Health",
+   "slug": "advocate-health"
+  },
+  "address": "1800 Hollister Drive",
+  "city": "Libertyville",
+  "citySlug": "libertyville",
+  "state": "IL",
+  "zip": "60048",
+  "phone": "(847) 362-5707",
+  "lat": 42.250452,
+  "lng": -87.94372,
+  "tz": "America/Chicago",
+  "checkinUrl": "https://livewell.aah.org/chart/scheduling/onmyway",
+  "website": null,
+  "weeklyHours": null
+ },
+ {
   "id": "cw-4387",
   "source": "clockwise",
   "sourceId": "4387",
@@ -64829,8 +65412,8 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -64862,9 +65445,9 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "9:00 AM - 11:00 PM",
    "wednesday": "9:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "7:00 AM - 11:00 PM"
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
+   "saturday": "9:00 AM - 9:00 PM"
   }
  },
  {
@@ -64895,8 +65478,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -64928,8 +65511,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -64961,8 +65544,8 @@
    "monday": "7:00 AM - 11:00 PM",
    "tuesday": "7:00 AM - 11:00 PM",
    "wednesday": "7:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 8:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
    "saturday": "7:00 AM - 11:00 PM"
   }
  },
@@ -64994,8 +65577,8 @@
    "monday": "9:00 AM - 9:00 PM",
    "tuesday": "9:00 AM - 9:00 PM",
    "wednesday": "9:00 AM - 9:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "11:00 AM - 9:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "9:00 AM - 9:00 PM",
    "saturday": "9:00 AM - 9:00 PM"
   }
  },
@@ -65027,8 +65610,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "8:00 AM - 2:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65060,8 +65643,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "11:00 AM - 11:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -65093,8 +65676,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65126,8 +65709,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -65159,8 +65742,8 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "9:00 AM - 11:00 PM",
    "wednesday": "9:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -65192,8 +65775,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 8:00 PM",
+   "thursday": "8:00 AM - 10:00 AM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -65225,8 +65808,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -65258,8 +65841,8 @@
    "monday": "7:00 AM - 11:00 PM",
    "tuesday": "7:00 AM - 11:00 PM",
    "wednesday": "7:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "7:00 AM - 9:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
    "saturday": "7:00 AM - 11:00 PM"
   }
  },
@@ -65291,8 +65874,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "10:00 AM - Midnight",
    "wednesday": "10:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "11:00 AM - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -65322,10 +65905,10 @@
   "weeklyHours": {
    "sunday": "8:00 AM - 10:00 PM",
    "monday": "10:00 AM - 10:00 PM",
-   "tuesday": "8:00 AM - 10:00 PM",
+   "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "8:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -65357,8 +65940,8 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "9:00 AM - 11:00 PM",
    "wednesday": "9:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -65390,8 +65973,8 @@
    "monday": "9:00 AM - Midnight",
    "tuesday": "9:00 AM - Midnight",
    "wednesday": "9:00 AM - Midnight",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - Midnight",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - Midnight",
    "saturday": "9:00 AM - Midnight"
   }
  },
@@ -65423,8 +66006,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "11:00 AM - 11:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -65453,12 +66036,12 @@
   "website": "https://pmpediatriccare.com/location/maryland-district-heights/",
   "weeklyHours": {
    "sunday": "10:00 AM - 10:00 PM",
-   "monday": "8:00 AM - 10:00 PM",
+   "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "8:00 AM - 10:00 PM"
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
+   "saturday": "10:00 AM - 10:00 PM"
   }
  },
  {
@@ -65489,8 +66072,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65522,8 +66105,8 @@
    "monday": "9:00 AM - 9:00 PM",
    "tuesday": "9:00 AM - 9:00 PM",
    "wednesday": "9:00 AM - 9:00 PM",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "9:00 AM - 9:00 PM",
    "saturday": "9:00 AM - 9:00 PM"
   }
  },
@@ -65555,8 +66138,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "11:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65588,9 +66171,9 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
    "friday": "8:00 AM - 10:00 PM",
-   "saturday": "8:00 AM - 10:00 PM"
+   "saturday": "10:00 AM - 10:00 PM"
   }
  },
  {
@@ -65621,9 +66204,9 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "8:00 AM - 10:00 PM"
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
+   "saturday": "10:00 AM - 10:00 PM"
   }
  },
  {
@@ -65654,8 +66237,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65687,8 +66270,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "8:00 AM - Midnight",
    "wednesday": "8:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "11:00 AM - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -65720,8 +66303,8 @@
    "monday": "7:00 AM - 11:00 PM",
    "tuesday": "7:00 AM - 11:00 PM",
    "wednesday": "7:00 AM - 11:00 PM",
-   "thursday": "7:00 AM - 4:00 PM",
-   "friday": "Noon - 11:00 PM",
+   "thursday": "7:00 AM - 9:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
    "saturday": "7:00 AM - 11:00 PM"
   }
  },
@@ -65753,8 +66336,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -65783,11 +66366,11 @@
   "website": "https://pmpediatriccare.com/location/florida-kissimmee/",
   "weeklyHours": {
    "sunday": "8:00 AM - 10:00 PM",
-   "monday": "8:00 AM - 10:00 PM",
+   "monday": "8:00 AM - 11:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -65819,9 +66402,9 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "9:00 AM - 11:00 PM"
+   "thursday": "11:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
+   "saturday": "11:00 AM - 11:00 PM"
   }
  },
  {
@@ -65852,8 +66435,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65881,12 +66464,12 @@
   "checkinUrl": "https://pmpediatriccare.com/location/westchester-mamaroneck/",
   "website": "https://pmpediatriccare.com/location/westchester-mamaroneck/",
   "weeklyHours": {
-   "sunday": "10:00 AM - 10:00 PM",
+   "sunday": "8:00 AM - 10:00 PM",
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -65918,7 +66501,7 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
    "friday": "Closed",
    "saturday": "Closed"
   }
@@ -65947,13 +66530,13 @@
   "checkinUrl": "https://pmpediatriccare.com/location/florida-mandarin-jacksonville/",
   "website": "https://pmpediatriccare.com/location/florida-mandarin-jacksonville/",
   "weeklyHours": {
-   "sunday": "8:00 PM - 10:00 PM",
+   "sunday": "8:00 AM - 10:00 PM",
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
-   "saturday": "8:00 PM - 10:00 PM"
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
+   "saturday": "8:00 AM - 10:00 PM"
   }
  },
  {
@@ -65984,8 +66567,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -66017,8 +66600,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "8:00 PM - 2:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 PM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -66050,8 +66633,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - 11:00 PM",
+   "thursday": "11:00 AM - 10:00 PM",
+   "friday": "11:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -66083,8 +66666,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 8:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "11:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -66116,8 +66699,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "8:00 AM - Midnight",
    "wednesday": "8:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -66145,12 +66728,12 @@
   "checkinUrl": "https://pmpediatriccare.com/location/ny-nanuet/",
   "website": "https://pmpediatriccare.com/location/ny-nanuet/",
   "weeklyHours": {
-   "sunday": "10:00 AM - 10:00 PM",
+   "sunday": "8:00 AM - 10:00 PM",
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66182,8 +66765,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66215,8 +66798,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "10:00 AM - 6:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -66248,8 +66831,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -66281,8 +66864,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -66314,8 +66897,8 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "9:00 AM - 11:00 PM",
    "wednesday": "9:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 8:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -66347,8 +66930,8 @@
    "monday": "7:00 AM - 11:00 PM",
    "tuesday": "7:00 AM - 11:00 PM",
    "wednesday": "7:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "7:00 AM - 9:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
    "saturday": "7:00 AM - 11:00 PM"
   }
  },
@@ -66380,8 +66963,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "8:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -66413,9 +66996,9 @@
    "monday": "Noon - Midnight",
    "tuesday": "Noon - Midnight",
    "wednesday": "Noon - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "10:00 AM - Midnight"
+   "thursday": "Noon - 10:00 PM",
+   "friday": "10:00 AM - Midnight",
+   "saturday": "Noon - Midnight"
   }
  },
  {
@@ -66446,8 +67029,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 PM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66479,8 +67062,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66512,8 +67095,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "9:00 AM - 9:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66545,8 +67128,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "9:00 AM - 9:00 PM"
   }
  },
@@ -66578,8 +67161,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "11:00 AM - 10:00 PM",
+   "friday": "11:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 8:00 PM"
   }
  },
@@ -66607,13 +67190,13 @@
   "checkinUrl": "https://pmpediatriccare.com/location/virginia-herndon/",
   "website": "https://pmpediatriccare.com/location/virginia-herndon/",
   "weeklyHours": {
-   "sunday": "8:00 AM - 8:00 PM",
-   "monday": "8:00 AM - 8:00 PM",
-   "tuesday": "8:00 AM - 8:00 PM",
+   "sunday": "Closed",
+   "monday": "Closed",
+   "tuesday": "Closed",
    "wednesday": "Closed",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "8:00 AM - 8:00 PM"
+   "thursday": "8:00 AM - 8:00 PM",
+   "friday": "Closed",
+   "saturday": "Closed"
   }
  },
  {
@@ -66644,8 +67227,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -66677,8 +67260,8 @@
    "monday": "9:00 AM - 9:00 PM",
    "tuesday": "9:00 AM - 9:00 PM",
    "wednesday": "9:00 AM - 9:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 9:00 PM",
+   "thursday": "9:00 AM - 5:00 PM",
+   "friday": "9:00 AM - 9:00 PM",
    "saturday": "9:00 AM - 9:00 PM"
   }
  },
@@ -66710,8 +67293,8 @@
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "8:00 AM - 11:00 PM"
   }
  },
@@ -66743,8 +67326,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "8:00 AM - Midnight",
    "wednesday": "8:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "11:00 AM - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -66776,8 +67359,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "Closed",
+   "thursday": "Closed",
+   "friday": "11:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -66809,8 +67392,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "8:00 AM - Midnight",
    "wednesday": "8:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "2:00 PM - Midnight",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -66842,8 +67425,8 @@
    "monday": "7:00 AM - 11:00 PM",
    "tuesday": "7:00 AM - 11:00 PM",
    "wednesday": "7:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "7:00 AM - 9:00 PM",
+   "friday": "7:00 AM - 11:00 PM",
    "saturday": "7:00 AM - 11:00 PM"
   }
  },
@@ -66871,13 +67454,13 @@
   "checkinUrl": "https://pmpediatriccare.com/location/pennsylvania-springfield/",
   "website": "https://pmpediatriccare.com/location/pennsylvania-springfield/",
   "weeklyHours": {
-   "sunday": "8:00 AM - 10:00 PM",
+   "sunday": "8:00 AM - 11:00 PM",
    "monday": "8:00 AM - 11:00 PM",
    "tuesday": "8:00 AM - 11:00 PM",
    "wednesday": "8:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "8:00 AM - 10:00 PM"
+   "thursday": "8:00 AM - 8:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
+   "saturday": "8:00 AM - 11:00 PM"
   }
  },
  {
@@ -66908,8 +67491,8 @@
    "monday": "8:00 AM - Midnight",
    "tuesday": "8:00 AM - Midnight",
    "wednesday": "8:00 AM - Midnight",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - Midnight",
    "saturday": "8:00 AM - Midnight"
   }
  },
@@ -66941,8 +67524,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "9:00 AM - 9:00 PM"
   }
  },
@@ -66974,8 +67557,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -67007,8 +67590,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 11:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -67040,9 +67623,9 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
-   "saturday": "8:00 AM - 10:00 PM"
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
+   "saturday": "10:00 AM - 10:00 PM"
   }
  },
  {
@@ -67074,7 +67657,7 @@
    "tuesday": "8:00 AM - 10:00 PM",
    "wednesday": "8:00 AM - 10:00 PM",
    "thursday": "8:00 AM - 10:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "friday": "8:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -67106,8 +67689,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "9:00 AM - 5:00 PM",
-   "friday": "Noon - 4:00 PM",
+   "thursday": "11:00 AM - 10:00 PM",
+   "friday": "11:00 AM - 11:00 PM",
    "saturday": "11:00 AM - 11:00 PM"
   }
  },
@@ -67138,9 +67721,9 @@
    "sunday": "10:00 AM - 10:00 PM",
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
-   "wednesday": "2:00 PM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "wednesday": "10:00 AM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -67172,8 +67755,8 @@
    "monday": "9:00 AM - 11:00 PM",
    "tuesday": "9:00 AM - 11:00 PM",
    "wednesday": "9:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "8:00 AM - 10:00 PM",
+   "friday": "8:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -67205,8 +67788,8 @@
    "monday": "10:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -67238,8 +67821,8 @@
    "monday": "8:00 AM - 10:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "9:00 AM - 3:00 PM",
-   "friday": "2:00 PM - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "8:00 AM - 10:00 PM"
   }
  },
@@ -67271,8 +67854,8 @@
    "monday": "11:00 AM - 11:00 PM",
    "tuesday": "11:00 AM - 11:00 PM",
    "wednesday": "11:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 6:00 PM",
-   "friday": "11:00 AM - 11:00 PM",
+   "thursday": "9:00 AM - 10:00 PM",
+   "friday": "9:00 AM - 11:00 PM",
    "saturday": "9:00 AM - 11:00 PM"
   }
  },
@@ -67304,8 +67887,8 @@
    "monday": "10:00 AM - 11:00 PM",
    "tuesday": "10:00 AM - 10:00 PM",
    "wednesday": "10:00 AM - 10:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 10:00 PM",
    "saturday": "10:00 AM - 10:00 PM"
   }
  },
@@ -67337,8 +67920,8 @@
    "monday": "10:00 AM - 11:00 PM",
    "tuesday": "10:00 AM - 11:00 PM",
    "wednesday": "10:00 AM - 11:00 PM",
-   "thursday": "8:00 AM - 4:00 PM",
-   "friday": "Noon - 10:00 PM",
+   "thursday": "10:00 AM - 10:00 PM",
+   "friday": "10:00 AM - 11:00 PM",
    "saturday": "10:00 AM - 11:00 PM"
   }
  },
@@ -82774,12 +83357,12 @@
   "weeklyHours": null
  },
  {
-  "id": "cw-10444",
+  "id": "cw-16997",
   "source": "clockwise",
-  "sourceId": "10444",
+  "sourceId": "16997",
   "gid": 1867,
-  "name": "Wylie Walk In Urgent Care",
-  "slug": "wylie-walk-in-urgent-care-tx",
+  "name": "Wylie Walk In Primary Care",
+  "slug": "wylie-walk-in-primary-care-tx",
   "category": "urgent_care",
   "brand": {
    "name": "Wylie Walk-in Urgent Care",
@@ -82794,7 +83377,7 @@
   "lat": 33.0233537,
   "lng": -96.51267539999999,
   "tz": "America/Chicago",
-  "checkinUrl": "https://www.clockwisemd.com/hospitals/10444/visits/new",
+  "checkinUrl": "https://www.clockwisemd.com/hospitals/16997/visits/new",
   "website": null,
   "weeklyHours": null
  },
